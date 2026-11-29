@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CaretDown, MapPin, MagnifyingGlass, Phone, X } from '@phosphor-icons/react';
 import { directionBySlug, rowsOf, works } from '../seo.js';
-import { serviceCatalog } from '../data/service-catalog.js';
+import { serviceCatalog, symptomRoutes } from '../data/service-catalog.js';
 import '../price-page.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -29,6 +29,9 @@ const catalogSections = serviceCatalog.map(({ id, title, navTitle, services }) =
   id, title, navTitle, services: services.map(item => directionBySlug(item.slug)),
 }));
 
+const workName = name => name.replace(/\s+[-–]\s+/g, ' — ');
+const exampleCount = 3;
+
 function StartingPrice({ direction }) {
   return <p className="service-starting-price">
     <strong>{direction.from ? `от ${direction.from.toLocaleString('ru-RU')} ₽` : 'После осмотра'}</strong>
@@ -38,28 +41,23 @@ function StartingPrice({ direction }) {
 
 function matchingService(direction, terms) {
   if (!terms.length) return { direction };
-  const matches = text => matchesTerms(text, terms);
-  const serviceLabel = `${direction.catalogTitle} ${direction.h1} ${direction.name}`;
-  let fallback;
-  for (const [groupIndex, group] of direction.groups.entries()) {
-    const rowIndex = group.rows.findIndex(row => matches(`${group.name} ${row.name}`));
-    if (rowIndex !== -1) {
-      return {
-        direction,
-        work: group.rows[rowIndex],
-        group: group.name.replace(/:\s*$/, ''),
-        anchor: workId(groupIndex, rowIndex),
-      };
-    }
-    if (!fallback) {
-      const fallbackIndex = group.rows.findIndex(row => matches(`${serviceLabel} ${group.name} ${row.name}`));
-      if (fallbackIndex !== -1) {
-        fallback = { direction, work: group.rows[fallbackIndex], group: group.name.replace(/:\s*$/, ''), anchor: workId(groupIndex, fallbackIndex) };
-      }
-    }
+  const label = `${direction.catalogTitle} ${direction.h1} ${direction.name} ${direction.catalogDescription}`;
+  if (matchesTerms(label, terms)) {
+    const hasExactRows = direction.groups.some(group => group.rows.some(row => matchesTerms(row.name, terms)));
+    if (!hasExactRows) return { direction };
   }
-  if (matches(`${serviceLabel} ${direction.catalogDescription}`)) return { direction };
-  return fallback || null;
+  const exact = [];
+  const contextual = [];
+  direction.groups.forEach((group, groupIndex) => {
+    group.rows.forEach((row, rowIndex) => {
+      const rowLabel = `${group.name} ${row.name}`;
+      const result = { ...row, group: group.name.replace(/:\s*$/, ''), anchor: workId(groupIndex, rowIndex) };
+      if (matchesTerms(rowLabel, terms)) exact.push(result);
+      else if (matchesTerms(`${label} ${rowLabel}`, terms)) contextual.push(result);
+    });
+  });
+  const matches = exact.length ? exact : contextual;
+  return matches.length ? { direction, matches } : null;
 }
 
 function DirectionPriceList({ direction, onSelect, priceList }) {
@@ -80,10 +78,10 @@ function DirectionPriceList({ direction, onSelect, priceList }) {
     return <div className="price-group" key={group.groupIndex}>
       {groupName && <h3>{groupName}</h3>}
       <div className="price-table">{group.rows.map(row => {
-        const name = row.name.replace(/\s+[-–]\s+/g, ' — ');
+        const name = workName(row.name);
         const work = [...new Set([direction.name, groupName, name].filter(Boolean))].join(' — ');
         return <button type="button" key={row.id} className="price-work" id={row.id}
-          onClick={() => onSelect(work)} aria-label={`${name}: ${row.price}. Уточнить цену`}>
+          onClick={() => onSelect(work, false, true)} aria-label={`${name}: ${row.price}. Уточнить цену`}>
           <span>{name}</span><strong>{row.price}</strong><ArrowUpRight size={15} aria-hidden="true" />
         </button>;
       })}</div>
@@ -123,8 +121,11 @@ export function ServiceCatalog({ onSelect }) {
   }
 
   const terms = searchTerms(query);
+  const symptom = symptomRoutes.find(({ pattern }) => pattern.test(normalize(query)));
   const sections = catalogSections.map(section => ({
-    ...section, services: section.services.map(direction => matchingService(direction, terms)).filter(Boolean),
+    ...section, services: section.services.map(direction => symptom
+      ? direction.slug === symptom.slug ? { direction, symptom } : null
+      : matchingService(direction, terms)).filter(Boolean),
   })).filter(section => section.services.length > 0);
   const count = sections.reduce((total, section) => total + section.services.length, 0);
 
@@ -133,34 +134,52 @@ export function ServiceCatalog({ onSelect }) {
     <h1>Все услуги и цены</h1>
     <div className="price-tools">
       <div className="price-search" role="search"><MagnifyingGlass size={20} aria-hidden="true" /><label className="sr-only" htmlFor="catalog-search">Поиск по услугам и работам</label>
-        <input id="catalog-search" type="search" ref={searchInput} value={query} onChange={event => changeQuery(event.target.value)} placeholder="Например, колодки или ГРМ" />
+        <input id="catalog-search" type="search" ref={searchInput} value={query} onChange={event => changeQuery(event.target.value)} placeholder="Колодки, стук на кочках" />
         {query && <button type="button" className="icon-button" onClick={() => { changeQuery(''); searchInput.current?.focus(); }} aria-label="Очистить поиск"><X size={18} /></button>}
       </div>
     </div>
     {terms.length > 0
-      ? <p className="price-count" role="status">Найдено услуг: {count}</p>
+      ? <p className="price-count" role="status">{symptom ? 'С какой проверки начать' : count > 0 ? `Найдено услуг: ${count}` : 'По этому запросу услуг не нашли'}</p>
       : <nav className="catalog-index" aria-label="Разделы каталога">{catalogSections.map(section => <a key={section.id} href={`#${section.id}`}>{section.navTitle || section.title}</a>)}</nav>}
     {sections.map(section => <section className="catalog-section" id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
       <h2 id={`${section.id}-title`}>{section.title}</h2>
       <ul className="catalog-grid" role="list">
-        {section.services.map(({ direction, work, group, anchor }) => <li key={direction.id} id={direction.id}>
-          <a className="catalog-service" href={`${BASE}${direction.path}${anchor ? `#${anchor}` : ''}`}>
-            <img src={`${BASE}assets/${direction.photo?.file || `service-${direction.image}.webp`}`} width={96} height={72} alt="" loading="lazy" decoding="async" />
-            <div className="catalog-service-copy">
+        {section.services.map(({ direction, matches, symptom: suggestion }) => {
+          const url = BASE + direction.path;
+          const image = direction.photo?.file || `service-${direction.image}.webp`;
+          if (matches) return <li className="catalog-result" key={direction.id} id={direction.id}>
+            <div className="catalog-result-heading">
+              <img src={`${BASE}assets/${image}`} width={96} height={72} alt="" loading="lazy" decoding="async" />
               <h3>{direction.catalogTitle}</h3>
-              {!work && <p>{direction.catalogDescription}</p>}
-              {!work && <StartingPrice direction={direction} />}
-              {work && <p className="catalog-match">{[group, work.name.replace(/\s+[-–]\s+/g, ' — ')].filter(Boolean).join(' · ')} <strong>{work.price}</strong></p>}
             </div>
-            <ArrowRight className="catalog-service-arrow" size={17} aria-hidden="true" />
-          </a>
-        </li>)}
+            <ul className="catalog-works">
+              {matches.slice(0, exampleCount).map(work => <li key={work.anchor}>
+                <a href={`${url}#${work.anchor}`}>
+                  <span>{workName(work.name)}{work.group && <small>{work.group}</small>}</span>
+                  <strong>{work.price}</strong><ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </li>)}
+            </ul>
+            <a className="text-link catalog-full-price" href={`${url}#direction-prices`}>Все работы по услуге <ArrowRight size={16} aria-hidden="true" /></a>
+          </li>;
+          return <li key={direction.id} id={direction.id}>
+            <a className="catalog-service" href={url}>
+              <img src={`${BASE}assets/${image}`} width={96} height={72} alt="" loading="lazy" decoding="async" />
+              <div className="catalog-service-copy">
+                <h3>{suggestion?.next || direction.catalogTitle}</h3>
+                <p>{direction.catalogDescription}</p>
+                {!suggestion && <StartingPrice direction={direction} />}
+              </div>
+              <ArrowRight className="catalog-service-arrow" size={17} aria-hidden="true" />
+            </a>
+          </li>;
+        })}
       </ul>
     </section>)}
     <div className="catalog-help">
       <div>
-        <h2>{count ? 'Не знаете, какую услугу выбрать?' : 'По запросу ничего не нашли'}</h2>
-        <p>{count ? 'Расскажите, что беспокоит в машине.' : 'Попробуйте название детали или работы.'}</p>
+        <h2>{count ? 'Не знаете, какую услугу выбрать?' : 'Нужна помощь с поиском?'}</h2>
+        <p>{count ? 'Расскажите, что беспокоит в машине.' : 'Попробуйте название детали или опишите симптом мастеру.'}</p>
       </div>
       <button className="button secondary" type="button" onClick={() => onSelect(count ? '' : query.trim(), true)}>Задать вопрос мастеру<ArrowUpRight size={18} aria-hidden="true" /></button>
     </div>
@@ -199,32 +218,34 @@ export function DirectionPrices({ direction, onSelect, contact }) {
         <img src={`${BASE}assets/${media.file}`} width={512} height={320} alt={media.alt} decoding="async" />
       </figure>
     </header>
-    <div className="direction-content">
-      <section id="direction-prices">
-        <h2>Работы и цены</h2>
-        <p>{direction.priceNote || 'Точную стоимость согласуем перед ремонтом.'}</p>
-        <p className="price-instruction">Чтобы уточнить стоимость, выберите строку прайса.</p>
-        <DirectionPriceList direction={direction} onSelect={onSelect} priceList={priceList} />
+    <div className="direction-body">
+      <div className="direction-content">
+        <section id="direction-prices">
+          <h2>Работы и цены</h2>
+          <p>{direction.priceNote || 'Точную стоимость согласуем перед ремонтом.'}</p>
+          <p className="price-instruction">Нажмите на работу, чтобы уточнить цену для вашей машины.</p>
+          <DirectionPriceList direction={direction} onSelect={onSelect} priceList={priceList} />
+        </section>
+        {direction.heading && direction.text && <section>
+          <h2>{direction.heading}</h2>
+          <p>{direction.text}</p>
+        </section>}
+        {direction.question && direction.answer && <section>
+          <h2>{direction.question}</h2>
+          <p>{direction.answer}</p>
+        </section>}
+      </div>
+      <section className="direction-contact">
+        <div>
+          <h2>Стоимость и время визита</h2>
+          <p><a href={contact.maps} target="_blank" rel="noreferrer">{contact.address}</a>{contact.hours && <> · {contact.hours.toLowerCase()}</>}</p>
+        </div>
+        <div className="direction-actions">
+          <button className="button primary" type="button" onClick={() => onSelect(direction.name)}>Оставить заявку<ArrowUpRight size={19} /></button>
+          <a className="button secondary" href={contact.phone}><Phone size={18} />{contact.phoneLabel}</a>
+        </div>
       </section>
-      {direction.heading && direction.text && <section>
-        <h2>{direction.heading}</h2>
-        <p>{direction.text}</p>
-      </section>}
-      {direction.question && direction.answer && <section>
-        <h2>{direction.question}</h2>
-        <p>{direction.answer}</p>
-      </section>}
     </div>
-    <section className="direction-contact">
-      <div>
-        <h2>Обсудить работу с мастером</h2>
-        <p><a href={contact.maps} target="_blank" rel="noreferrer">{contact.address}</a>{contact.hours && <> · {contact.hours.toLowerCase()}</>}</p>
-      </div>
-      <div className="direction-actions">
-        <button className="button primary" type="button" onClick={() => onSelect(direction.name)}>Оставить заявку<ArrowUpRight size={19} /></button>
-        <a className="button secondary" href={contact.phone}><Phone size={18} />{contact.phoneLabel}</a>
-      </div>
-    </section>
     <nav className="other-directions" aria-label="Смежные услуги">
       <h2>Смежные услуги</h2>
       <ul>{related.map(item => <li key={item.id}><a href={BASE + item.path}>{item.h1}<ArrowRight size={17} /></a></li>)}

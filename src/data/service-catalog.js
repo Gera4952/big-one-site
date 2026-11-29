@@ -21,7 +21,7 @@ export const serviceCatalog = [
       { slug: 'remont-dvigatelya', description: 'Ремень и цепь ГРМ, течи масла, замер компрессии.', quote: { row: 'Осмотр двигателя' } },
       { slug: 'avtoelektrika', description: 'Аккумулятор, стартер, генератор и проводка.', quote: { row: 'Осмотр наружного освещения', label: 'Проверка наружного освещения' } },
       { slug: 'rulevoe-upravlenie', description: 'Рулевая рейка, тяги, наконечники и гидроусилитель.', quote: { row: 'Наконечник рулевой - замена', label: 'Замена рулевого наконечника' } },
-      { slug: 'remont-transmissii', description: 'Коробка передач, сцепление и приводы.', quote: { row: 'Осмотр трансмисии', label: 'Осмотр трансмиссии' } },
+      { slug: 'remont-transmissii', description: 'Коробка передач, сцепление и приводы.', quote: { row: 'Осмотр трансмиссии' } },
       { slug: 'otoplenie-i-ohlazhdenie', title: 'Отопление и охлаждение', description: 'Печка, радиаторы, термостат, помпа и утечки антифриза.', quote: { row: 'Осмотр системы охлаждения' } },
       { slug: 'vyhlopnaya-sistema', title: 'Выхлопная система', description: 'Глушитель, резонатор, гофра и крепления выхлопа.', quote: { row: 'Хомут глушителя - замена', label: 'Замена хомута глушителя' } },
       { slug: 'toplivnaya-sistema', title: 'Топливная система', description: 'Проверка подачи топлива, датчики и промывка бака.', quote: { row: 'Осмотр топливной системы' } },
@@ -39,4 +39,12 @@ export const serviceCatalog = [
       { slug: 'himchistka-salona', description: 'Чистка обивки и поверхностей салона.' },
     ],
   },
+];
+
+// Symptom shortcuts point to a first check, not to a diagnosis.
+export const symptomRoutes = [
+  { slug: 'remont-podveski', label: 'Стучит на кочках', next: 'Диагностика подвески', pattern: /(?:стук|стуч)[а-я]*.*(?:кочк|неровност|подвеск|спереди|сзади)/u },
+  { slug: 'diagnostika-avtomobilya', label: 'Горит Check Engine', next: 'Диагностика автомобиля', pattern: /check\s*engine|горит\s+чек|загорелся\s+чек/u },
+  { slug: 'remont-tormozov', label: 'Скрежет при торможении', next: 'Проверка тормозной системы', pattern: /(?:скрежет|скрип|вибраци|бь[её]т).*тормож/u },
+  { slug: 'avtoelektrika', label: 'Не заводится', next: 'Проверка запуска и питания', pattern: /не\s+(?:заводи[тл]ся|запускается|крутит\s+стартер)|стартер\s+не\s+крутит/u },
 ];

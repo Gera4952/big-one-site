@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, useId } from 'react';
 import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, TelegramLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench } from '@phosphor-icons/react';
 import { ServiceCatalog, DirectionPrices } from './components/FullPriceList.jsx';
+import { symptomRoutes } from './data/service-catalog.js';
 import { PersonalData } from './components/PersonalData.jsx';
 import { consentVersion, personalDataPages } from './personal-data.js';
 import { LeadCaptcha } from './components/LeadCaptcha.jsx';
-import { directionById, directions, pageOf, rowsOf, works } from './seo.js';
+import { directionById, directions, pageOf } from './seo.js';
 import { yandexReviews } from './data/yandex-reviews.js';
 import { site, whatsappUrl, telegramUrl, maxUrl, vkUrl, hoursText, openStatus } from './site.js';
 
@@ -18,14 +19,7 @@ const address = 'Москва, 9-я улица Соколиной Горы, 8, �
 const contact = { phone, phoneLabel, address, maps, hours: hoursText() };
 const mapWidget = 'https://yandex.ru/map-widget/v1/org/the_big_one_garage/152908357603/';
 const trustIcons = { shield: ShieldCheck, eye: Eye, handshake: Handshake, card: CreditCard, chat: ChatCircleDots, star: Star, list: ListChecks, wrench: Wrench, clock: Clock };
-/* Promises the site already makes (steps and form notes); owner-confirmed items from site.json are added after them. */
-const workCount = directions.flatMap(rowsOf).length;
 const photoCredits = directions.filter(({ photo }) => photo?.credit);
-const baseTrust = [
-  { icon: 'list', title: `Прайс на ${works(workCount)} есть на сайте` },
-  { icon: 'handshake', title: 'Цену называем до начала работ' },
-  { icon: 'eye', title: 'Показываем, что сломалось и почему' },
-];
 const mainServices = [
   { id: 'modal-412277', title: 'Сварка кузова', text: 'Пороги, днище и арки', image: 'welding' },
   { id: 'modal-412248', title: 'Техническое обслуживание', text: 'Масло, фильтры и осмотр', image: 'maintenance' },
@@ -95,16 +89,10 @@ function OpenStatus({ className = '' }) {
   return <small className={`open-status ${status.open ? 'is-open' : ''} ${className}`.trim()}><i aria-hidden="true" />{status.text}</small>;
 }
 
-const problems = [
-  ['Стучит на кочках', 'modal-412321'],
-  ['Горит Check Engine', 'modal-412250'],
-  ['Скрежет при торможении', 'modal-412324'],
-  ['Не заводится', 'modal-413086'],
-];
 const steps = [
-  ['Принимаем машину', 'Запишем жалобу и уточним, когда она проявляется.'],
-  ['Показываем, что нашли', 'Объясним, что нужно сделать сейчас и что можно отложить.'],
-  ['Согласуем работы и цену', 'Если появятся дополнительные работы, обсудим их с вами до ремонта.'],
+  ['Уточняем, что беспокоит', 'Когда появился звук, ошибка или вибрация? От этого зависит, с чего начнём проверку.'],
+  ['Показываем причину', 'Объясним, какие работы нужны сейчас и что можно отложить.'],
+  ['Согласуем цену', 'Если найдём ещё одну неисправность, свяжемся с вами до дополнительных работ.'],
 ];
 export const faq = [
   ['Как записаться на ремонт?', 'Позвоните или оставьте заявку. Назовите марку и модель, расскажите, что беспокоит. Подберём удобное время визита и скажем, с какой проверки начнём.'],
@@ -179,7 +167,7 @@ function PhoneInput({ label = false }) {
 }
 
 /* The same form sends from the homepage, service dialogs and price pages. */
-function useLead(service) {
+function useLead(service, selectedWork) {
   const [status, setStatus] = useState('idle'), [error, setError] = useState(''), [started] = useState(Date.now());
   const [captchaToken, setCaptchaToken] = useState(''), [captchaAttempt, setCaptchaAttempt] = useState(0);
   const key = useRef(null);
@@ -189,6 +177,7 @@ function useLead(service) {
     const form = e.currentTarget; const fields = Object.fromEntries(new FormData(form));
     if (!/^[78]\d{10}$/.test(fields.phone.replace(/\D/g, ''))) { setError('Введите российский номер: +7 и ещё 10 цифр.'); form.elements.phone.focus(); return; }
     for (const name of ['name', 'make', 'model', 'plate', 'message']) fields[name] = fields[name].trim();
+    if (!fields.message && selectedWork) fields.message = `Уточнить стоимость: ${selectedWork}`;
     const missing = ['name', 'make', 'model', 'message'].find(name => !fields[name]);
     if (missing) { setError('Заполните обязательные поля.'); form.elements[missing].focus(); return; }
     if (captchaSiteKey && !captchaToken) { setError('Дождитесь завершения проверки безопасности.'); return; }
@@ -210,9 +199,9 @@ function useLead(service) {
   return { status, error, submit, setCaptchaToken, captchaAttempt, resetCaptcha };
 }
 
-function LeadForm({ service = '' }) {
+function LeadForm({ service = '', selectedWork = false }) {
   const [visit, setVisit] = useState('');
-  const { status, error, submit, setCaptchaToken, captchaAttempt, resetCaptcha } = useLead(leadLabel(service, visit && `удобно: ${visit.toLowerCase()}`));
+  const { status, error, submit, setCaptchaToken, captchaAttempt, resetCaptcha } = useLead(leadLabel(service, visit && `удобно: ${visit.toLowerCase()}`), selectedWork && service);
   if (status === 'success') return <div className="success" role="status"><CheckCircle size={36} weight="light" /><h3>Заявка отправлена</h3><p>Перезвоним по указанному номеру.</p><a href={phone}>Если вопрос срочный: {phoneLabel}</a></div>;
   return <form onSubmit={submit} className="lead-form">
     {service && <p className="selected-service">{service}</p>}
@@ -222,7 +211,9 @@ function LeadForm({ service = '' }) {
       <label>Марка<input name="make" maxLength={40} required /></label>
       <label>Модель<input name="model" maxLength={50} required /></label>
     </div>
-    <label>Что нужно сделать или что беспокоит?<textarea name="message" placeholder="Например, стучит спереди на кочках" maxLength={2000} rows={3} required /></label>
+    <label>{selectedWork ? <>Комментарий <span className="optional">необязательно</span></> : 'Что нужно сделать или что беспокоит?'}
+      <textarea name="message" placeholder={selectedWork ? 'Например, год выпуска или двигатель' : 'Например, стучит спереди на кочках'} maxLength={2000} rows={selectedWork ? 2 : 3} required={!selectedWork} />
+    </label>
     <details className="lead-extra">
       <summary>Время визита и госномер <span>необязательно</span><CaretDown size={18} /></summary>
       <div className="lead-extra-fields">
@@ -376,7 +367,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
     setMenu(false);
     menuButton.current?.focus();
   };
-  const ask = (service = '', consultation = false) => { setMenu(false); setModal({ service, consultation }); window.dispatchEvent(new CustomEvent('bigone:lead-open', { detail: { service } })); };
+  const ask = (service = '', consultation = false, selectedWork = false) => { setMenu(false); setModal({ service, consultation, selectedWork }); window.dispatchEvent(new CustomEvent('bigone:lead-open', { detail: { service } })); };
   const nav = [['#reviews', 'Отзывы'], ['#about', 'Как работаем'], ['#contacts', 'Контакты']];
   return <>
     <a className="skip" href="#main">Перейти к содержанию</a>
@@ -387,7 +378,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
           <a href={`${BASE}prices.html`} aria-current={page.type === 'prices' ? 'page' : undefined} onClick={() => setMenu(false)}>Услуги и цены</a>
           {nav.map(([hash, label]) => <a key={hash} href={`${home ? '' : BASE}${hash}`} onClick={() => setMenu(false)}>{label}</a>)}
         </nav>
-        <a className="header-phone" href={phone} aria-label={`Позвонить: ${phoneLabel}`}><Phone size={20} /><span>{phoneLabel}</span></a>
+        <a className="header-phone" href={phone} aria-label={`Позвонить: ${phoneLabel}`}><Phone size={20} aria-hidden="true" /><span className="header-phone-number">{phoneLabel}</span><span className="header-phone-action">Позвонить</span></a>
         <button ref={menuButton} className="menu-toggle icon-button" type="button" aria-label={menu ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={menu} aria-controls="site-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={24} /> : <List size={24} />}</button>
       </div>
     </header>
@@ -400,7 +391,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
           {site.rating && <a className="hero-rating" href="#reviews"><Star size={18} weight="fill" /><b>{ratingText}</b><span>{site.rating.count} {reviewWord(site.rating.count)} на Яндекс Картах</span></a>}
           <p className="hero-location">Автосервис на Соколиной Горе</p>
           <h1>Ремонт и обслуживание автомобилей</h1>
-          <p className="hero-intro">Диагностика, ремонт и сварка кузова. Работаем с любыми марками.</p>
+          <p className="hero-intro">Диагностика, ремонт и сварка кузова. Работы и цену согласуем заранее.</p>
           <div className="hero-actions">
             <button className="button primary" onClick={() => ask('', true)}>Консультация<ArrowUpRight size={20} /></button>
             <a className="button secondary" href={`${BASE}prices.html`}>Услуги и цены</a>
@@ -410,14 +401,24 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         <Photo className="hero-photo" name="hero" full={1254} width={1254} height={1254} sizes="(max-width: 759px) calc(100vw - 32px), (max-width: 1300px) 50vw, 620px" alt="Механик за работой в автомобильной мастерской — иллюстрация" priority />
       </section>
 
+      <nav className="home-proof wrap" id="trust" aria-label="Мастерская и отзывы">
+        <a href="#about">Фото мастерской <ArrowRight size={16} aria-hidden="true" /></a>
+        <a href="#reviews">Отзывы из Яндекс Карт <ArrowRight size={16} aria-hidden="true" /></a>
+      </nav>
+
       <section className="services wrap section" id="prices">
         <Heading title="Услуги и цены" link={<a className="heading-link" href={`${BASE}prices.html`}>Все услуги<ArrowRight size={18} /></a>} />
         <form className="finder-search" action={`${BASE}prices.html`} method="get" role="search">
           <MagnifyingGlass size={20} /><label className="sr-only" htmlFor="finder-q">Найти работу и цену</label>
-          <input id="finder-q" name="q" type="search" placeholder="Колодки, ГРМ, R16…" enterKeyHint="search" />
+          <input id="finder-q" name="q" type="search" placeholder="Колодки или стук" enterKeyHint="search" />
           <button className="button secondary" type="submit">Найти</button>
         </form>
-        <a className="text-link symptom-link" href="#problems">Не знаете, что сломалось?<ArrowRight size={16} aria-hidden="true" /></a>
+        <div className="symptom-shortcuts" id="problems">
+          <h3>Если знаете только симптом</h3>
+          <ul>{symptomRoutes.map(({ label, slug }) => <li key={slug}>
+            <a href={`${BASE}prices.html?q=${encodeURIComponent(label)}`}>{label}<ArrowRight size={16} aria-hidden="true" /></a>
+          </li>)}</ul>
+        </div>
         <div className="service-grid">{mainServices.map(({ id, title, text, image }) => {
           const direction = directionById(id);
           return <a className="service-card" key={id} href={directionLink(id)}>
@@ -428,23 +429,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
             </div>
           </a>;
         })}</div>
-        <p className="services-note">Стоимость для вашей машины согласуем до начала работ.</p>
       </section>
-
-      <section className="trust wrap" id="trust" aria-labelledby="trust-title">
-        <h2 id="trust-title">До начала ремонта</h2>
-        <div className="trust-grid">{[...baseTrust, ...(site.trust || [])].map(item => { const Icon = trustIcons[item.icon] || CheckCircle; return <div className="trust-item" key={item.title}><Icon size={24} /><div><h3>{item.title}</h3>{item.text && <p>{item.text}</p>}</div></div>; })}</div>
-        <a className="trust-reviews" href="#reviews">{site.rating ? <><Star size={18} weight="fill" /><b>{ratingText}</b>{site.rating.count} {reviewWord(site.rating.count)} на Яндекс Картах</> : <><Star size={18} weight="fill" />Читать отзывы клиентов на Яндекс Картах</>}<ArrowRight size={16} /></a>
-      </section>
-
-      <section className="problems wrap section" id="problems">
-        <Heading title="Что беспокоит в машине?" />
-        <div className="problem-grid">
-          {problems.map(([title, id]) => <a className="problem-card" key={title} href={directionLink(id)}><h3>{title}</h3><ArrowRight size={20} aria-hidden="true" /></a>)}
-          <button className="problem-card problem-unknown" type="button" onClick={() => ask('', true)}><span className="problem-text"><span className="problem-title">Проконсультироваться</span><p>Если не знаете причину</p></span><ArrowUpRight size={20} aria-hidden="true" /></button>
-        </div>
-      </section>
-
 
       {site.promo?.title && <Promo promo={site.promo} onAsk={ask} />}
 
@@ -454,6 +439,10 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
             <div className="about-copy">
               <h2 id="masters-title">Как проходит ремонт</h2>
               <ol className="steps" role="list">{steps.map(([title, text]) => <li key={title}><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+              {site.trust?.length > 0 && <ul className="workshop-notes">{site.trust.map(item => {
+                const Icon = trustIcons[item.icon] || CheckCircle;
+                return <li key={item.title}><Icon size={18} aria-hidden="true" /><div>{item.title}{item.text && <p>{item.text}</p>}</div></li>;
+              })}</ul>}
             </div>
             <figure className="about-photo"><Photo name="workshop" full={1280} width={1280} height={853} sizes="(max-width: 759px) calc(100vw - 32px), (max-width: 1300px) 50vw, 620px" alt="Рабочая зона автосервиса Big One Garage" /></figure>
           </section>
@@ -497,8 +486,8 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
       </div>
     </div></footer>
 
-    {modal && <Dialog title={modal.consultation ? 'Задать вопрос мастеру' : 'Узнать стоимость ремонта'} onClose={() => setModal(null)}>
-      {modal.consultation ? <Consultation key={modal.service} service={modal.service} /> : <LeadForm key={modal.service} service={modal.service} />}
+    {modal && <Dialog title={modal.consultation ? 'Задать вопрос мастеру' : modal.selectedWork ? 'Уточнить стоимость работы' : 'Оставить заявку'} onClose={() => setModal(null)}>
+      {modal.consultation ? <Consultation key={modal.service} service={modal.service} /> : <LeadForm key={modal.service} service={modal.service} selectedWork={modal.selectedWork} />}
     </Dialog>}
   </>;
 }

@@ -37,7 +37,6 @@
 .service-starting-price strong { color: var(--red-text); white-space: nowrap; }
 .service-starting-price span { color: var(--muted); font-size: .86em; }
 .catalog-service-copy > .service-starting-price { margin-top: 8px; }
-.catalog-service-copy .catalog-match { margin-top: 8px; color: var(--text); font-size: 13px; }
 .catalog-help { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; padding: 16px; border-radius: var(--radius); background: var(--surface); }
 .catalog-help h2 { font-size: 19px; text-wrap: initial; }
 .catalog-help p { margin-top: 4px; font-size: 14px; color: var(--muted); }
@@ -120,7 +119,6 @@
   .direction-page .breadcrumbs [aria-current], .direction-page .breadcrumb-current-separator { display: none; }
 }
 
-.catalog-match strong { display: block; margin-top: 3px; color: var(--red-text); }
 .price-instruction { margin-top: 6px; font-size: 14px; }
 .price-work:target { background: var(--surface-2); box-shadow: inset 3px 0 var(--red-text); }
 
@@ -131,4 +129,28 @@
 @media (max-width: 759px) {
   .direction-photo img { aspect-ratio: 2 / 1; }
   .direction-hero { padding-bottom: 8px; }
+}
+
+
+.catalog-result { min-width: 0; align-self: start; padding: 12px; border-radius: var(--radius); background: var(--surface); }
+.catalog-result-heading { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.catalog-result-heading img { width: 64px; height: 48px; object-fit: cover; border-radius: var(--radius-sm); }
+.catalog-result-heading h3 { font-size: 17px; text-wrap: initial; }
+.catalog-works { list-style: none; padding: 0; margin: 0; }
+.catalog-works a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; min-height: 48px; padding-block: 10px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.catalog-works a small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.catalog-works a strong { font-size: 14px; color: var(--red-text); text-align: right; max-width: 13ch; }
+.catalog-works a > svg { color: var(--muted); }
+.catalog-works a:hover { background: var(--surface-2); }
+.catalog-full-price { white-space: normal; }
+@media (max-width: 359px) {
+  .catalog-works a { gap: 5px; }
+  .catalog-works a strong { font-size: 13px; max-width: 9ch; }
+}
+
+/* On desktop the contact actions stay beside the long price list. */
+@media (min-width: 1024px) {
+  .direction-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .direction-contact { position: sticky; top: calc(var(--header-height) + 20px); }
+  .direction-contact .direction-actions { display: grid; width: 100%; }
 }
