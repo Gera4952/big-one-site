@@ -41,7 +41,7 @@ function StartingPrice({ direction }) {
 
 function matchingService(direction, terms) {
   if (!terms.length) return { direction };
-  const label = `${direction.catalogTitle} ${direction.h1} ${direction.name} ${direction.catalogDescription}`;
+  const label = `${direction.catalogTitle} ${direction.h1} ${direction.name} ${direction.catalogDescription} ${direction.searchAliases || ''}`;
   if (matchesTerms(label, terms)) {
     const hasExactRows = direction.groups.some(group => group.rows.some(row => matchesTerms(row.name, terms)));
     if (!hasExactRows) return { direction };

@@ -25,8 +25,8 @@ const mainServices = [
   { id: 'modal-412248', title: 'Техническое обслуживание', text: 'Масло, фильтры и осмотр', image: 'maintenance' },
   { id: 'modal-412250', title: 'Диагностика', text: 'Поиск причины неисправности', image: 'diagnostics' },
   { id: 'modal-412249', title: 'Шиномонтаж', text: 'Замена шин и балансировка', image: 'tires' },
-  { id: 'modal-412321', title: 'Ремонт подвески', text: 'Амортизаторы, рычаги и ступицы', image: 'suspension' },
-  { id: 'modal-412324', title: 'Ремонт тормозов', text: 'Колодки, диски и суппорты', image: 'brakes' },
+  { id: 'modal-412321', text: 'Амортизаторы, рычаги и ступицы', image: 'suspension' },
+  { id: 'modal-412324', text: 'Колодки, диски и суппорты', image: 'brakes' },
 ];
 const visits = ['Сегодня', 'Завтра', 'На этой неделе', 'Пока только узнать цену'];
 const leadLabel = (...parts) => parts.filter(Boolean).join(' · ');
@@ -423,7 +423,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
           const direction = directionById(id);
           return <a className="service-card" key={id} href={directionLink(id)}>
             <span className="service-card-photo"><img src={`${BASE}assets/service-${image}.webp`} width={512} height={320} alt="" loading="lazy" decoding="async" /></span>
-            <div className="service-card-copy"><h3>{title}</h3><p>{text}</p>
+            <div className="service-card-copy"><h3>{title || direction.catalogTitle}</h3><p>{text}</p>
               <p className="home-service-price"><strong>{direction.from ? `от ${direction.from.toLocaleString('ru-RU')} ₽` : 'После осмотра'}</strong>{direction.priceFor && <span>{direction.priceFor}</span>}</p>
               <ArrowRight size={18} aria-hidden="true" />
             </div>
