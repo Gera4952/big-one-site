@@ -97,7 +97,7 @@ for (const { path: route, title } of Object.values(personalDataPages)) {
 }
 
 writeFileSync(path.join(client, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(loc => `  <url><loc>${escape(loc)}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(path.join(client, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${base}api/\nClean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid\nClean-param: q ${base}prices.html\n\nSitemap: ${siteUrl}sitemap.xml\n`);
+writeFileSync(path.join(client, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${base}api/\nClean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&utm_referer&utm_ya_campaign&yclid\nClean-param: q ${base}prices.html\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 if (base === '/') copyFileSync(path.join(root, 'deploy', 'apache.htaccess'), path.join(client, '.htaccess'));
 // The 404 page is plain HTML: point its links at the current base path.
 const notFound = path.join(client, '404.html');

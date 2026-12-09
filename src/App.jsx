@@ -5,7 +5,7 @@ import { symptomRoutes } from './data/service-catalog.js';
 import { PersonalData } from './components/PersonalData.jsx';
 import { consentVersion, personalDataPages } from './personal-data.js';
 import { LeadCaptcha } from './components/LeadCaptcha.jsx';
-import { directionById, directions, pageOf } from './seo.js';
+import { directionById, directionBySlug, directions, pageOf } from './seo.js';
 import { yandexReviews } from './data/yandex-reviews.js';
 import { site, whatsappUrl, telegramUrl, maxUrl, vkUrl, hoursText, openStatus } from './site.js';
 
@@ -22,7 +22,7 @@ const trustIcons = { shield: ShieldCheck, eye: Eye, handshake: Handshake, card: 
 const photoCredits = directions.filter(({ photo }) => photo?.credit);
 const mainServices = [
   { id: 'modal-412277', title: 'Сварка кузова', text: 'Пороги, днище и арки', image: 'welding' },
-  { id: 'modal-412248', title: 'Техническое обслуживание', text: 'Масло, фильтры и осмотр', image: 'maintenance' },
+  { id: 'modal-412248', title: 'Техническое обслуживание', text: 'Замена масла и фильтров, осмотр', image: 'maintenance' },
   { id: 'modal-412250', title: 'Диагностика', text: 'Поиск причины неисправности', image: 'diagnostics' },
   { id: 'modal-412249', title: 'Шиномонтаж', text: 'Замена шин и балансировка', image: 'tires' },
   { id: 'modal-412321', text: 'Амортизаторы, рычаги и ступицы', image: 'suspension' },
@@ -416,7 +416,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         <div className="symptom-shortcuts" id="problems">
           <h3>Если знаете только симптом</h3>
           <ul>{symptomRoutes.map(({ label, slug }) => <li key={slug}>
-            <a href={`${BASE}prices.html?q=${encodeURIComponent(label)}`}>{label}<ArrowRight size={16} aria-hidden="true" /></a>
+            <a href={`${BASE}${directionBySlug(slug).path}`}>{label}<ArrowRight size={16} aria-hidden="true" /></a>
           </li>)}</ul>
         </div>
         <div className="service-grid">{mainServices.map(({ id, title, text, image }) => {

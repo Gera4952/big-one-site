@@ -221,7 +221,7 @@ export function DirectionPrices({ direction, onSelect, contact }) {
     <div className="direction-body">
       <div className="direction-content">
         <section id="direction-prices">
-          <h2>Работы и цены</h2>
+          <h2>{direction.priceHeading || 'Работы и цены'}</h2>
           <p>{direction.priceNote || 'Точную стоимость согласуем перед ремонтом.'}</p>
           <p className="price-instruction">Нажмите на работу, чтобы уточнить цену для вашей машины.</p>
           <DirectionPriceList direction={direction} onSelect={onSelect} priceList={priceList} />
