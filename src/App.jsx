@@ -11,7 +11,7 @@ import { site, whatsappUrl, telegramUrl, maxUrl, vkUrl, hoursText, openStatus } 
 
 const BASE = import.meta.env.BASE_URL;
 const leadsUrl = import.meta.env.VITE_SITE_LEADS_URL || site.leadsUrl;
-const captchaSiteKey = leadsUrl ? import.meta.env.VITE_SITE_TURNSTILE_KEY : '';
+const captchaSiteKey = leadsUrl ? (import.meta.env.VITE_SITE_TURNSTILE_KEY?.trim() || site.turnstileSiteKey?.trim()) : '';
 const phone = 'tel:+79160981891';
 const phoneLabel = '8 916 098 18 91';
 const maps = 'https://yandex.ru/maps/org/the_big_one_garage/152908357603/';

@@ -4,7 +4,7 @@ const scriptUrl = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=
 let pendingScript;
 
 function loadTurnstile() {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (window.turnstile?.render) return Promise.resolve(window.turnstile);
   if (!pendingScript) {
     pendingScript = new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -12,8 +12,8 @@ function loadTurnstile() {
       script.async = true;
       const failed = () => { script.remove(); reject(new Error('Turnstile failed to load')); };
       script.onload = () => {
-        if (!window.turnstile) { failed(); return; }
-        window.turnstile.ready(() => resolve(window.turnstile));
+        if (!window.turnstile?.render) { failed(); return; }
+        resolve(window.turnstile);
       };
       script.onerror = failed;
       document.head.append(script);

@@ -5,6 +5,8 @@
   "_siteUrl_help": "Адрес сайта со слешем в конце, например https://example.ru/. Из него собираются canonical, sitemap.xml, robots.txt и разметка для поиска. При переезде на свой домен поменяйте здесь и соберите сайт с SITE_BASE_PATH=/ .",
   "leadsUrl": "https://big-one.envacrm.ru/api/leads/site",
   "_leadsUrl_help": "Куда форма отправляет заявки: раздел «Заявки» в CRM (адрес вашего кабинета + /api/leads/site). Работает с любого домена и обычного статического хостинга. Пусто (null) — на почту через Node-сервер сайта (server/, нужен SMTP).",
+  "turnstileSiteKey": "0x4AAAAAAGqiV7oPqt371c9u",
+  "_turnstileSiteKey_help": "Публичный ключ виджета Cloudflare Turnstile для формы заявки в CRM. Секретный ключ задаётся в окружении API CRM.",
   "yandexVerification": null,
   "_yandexVerification_help": "Код из Яндекс Вебмастера (Права доступа → Мета-тег), только значение content.",
   "googleVerification": null,
