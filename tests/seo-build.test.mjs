@@ -6,8 +6,8 @@ import test from 'node:test';
 const root = process.env.SEO_BUILD_DIR || 'dist/client';
 const read = file => readFile(path.join(root, file), 'utf8');
 const bodywork = [
-  { route: 'uslugi/svarochnye-raboty.html', start: 'от 2 500 ₽', count: 12 },
-  { route: 'uslugi/pokraska-avtomobilya.html', start: 'от 4 500 ₽', count: 6 },
+  { route: 'uslugi/svarochnye-raboty.html', start: 'от 2 500 ₽', count: 12, faqCount: 8 },
+  { route: 'uslugi/pokraska-avtomobilya.html', start: 'от 4 500 ₽', count: 6, faqCount: 4 },
 ];
 
 test('each sitemap address has its own complete, indexable HTML document', async () => {
@@ -115,13 +115,39 @@ test('service pages have crawlable content, linked prices and a consultation but
   }
 });
 
+test('service metadata matches visible starting prices, headings and incoming service links', async () => {
+  const sitemap = await read('sitemap.xml');
+  const routes = [...sitemap.matchAll(/<loc>[^<]+\/(uslugi\/[a-z0-9-]+\.html)<\/loc>/g)].map(m => m[1]);
+  assert.equal(routes.length, 19);
+  const linked = new Set();
+  const headings = new Set();
+  for (const route of routes) {
+    const html = (await read(route)).replace(/\s+/g, ' ');
+    const heading = html.match(/<h1>([^<]+)<\/h1>/)?.[1];
+    const price = html.match(/class="service-starting-price"><strong>([^<]+)<\/strong>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(heading && !headings.has(heading), route);
+    headings.add(heading);
+    assert.ok(price && description?.includes(price), route);
+    assert.ok(html.includes(`property="og:description" content="${description}"`), route);
+    assert.doesNotMatch(html, /<h2>Работы и цены<\/h2>|\{price\}/);
+    assert.match(html, /<section id="direction-prices"><h2>[^<]+<\/h2>/);
+    const related = html.match(/<nav class="other-directions".*?<\/nav>/)?.[0];
+    for (const [, target] of related.matchAll(/href="\/(uslugi\/[^"]+\.html)"/g)) {
+      assert.notEqual(target, route);
+      linked.add(target);
+    }
+  }
+  assert.deepEqual(linked, new Set(routes));
+});
+
 test('bodywork prices, questions and links agree across the home page, catalog and search markup', async () => {
   const clean = text => text.replaceAll('<!-- -->', '').replace(/\s+/g, ' ');
   const home = clean(await read('index.html')).match(/<nav class="body-services".*?<\/nav>/)?.[0];
   assert.ok(home);
   const catalog = clean(await read('prices.html'));
   const sitemap = await read('sitemap.xml');
-  for (const { route, start, count } of bodywork) {
+  for (const { route, start, count, faqCount } of bodywork) {
     const html = clean(await read(route));
     const content = html.match(/<main\b.*?<\/main>/)[0];
     const link = `href="/${route}"`;
@@ -147,7 +173,21 @@ test('bodywork prices, questions and links agree across the home page, catalog a
       assert.equal(priceSpecification.minPrice, Number(price.replaceAll(' ', '')), name);
     });
     const questions = ld.find(item => item['@type'] === 'FAQPage').mainEntity;
-    assert.equal(questions.length, 4);
+    assert.equal(questions.length, faqCount);
+    if (route.includes('svarochnye-raboty')) {
+      assert.match(content, /<h1>Сварка кузова автомобиля<\/h1>/);
+      for (const anchor of ['porogi', 'dnishche', 'arki', 'podramnik']) {
+        assert.ok(content.includes(`href="#${anchor}"`) && content.includes(`id="${anchor}"`));
+      }
+      for (const [name, question] of [['Замена обоих наружных порогов', 0], ['Замена одного наружного порога', 0], ['Сварка участка днища до 20 × 20 см', 2]]) {
+        const price = rows.find(([, work]) => work === name)?.[2];
+        assert.ok(price && questions[question].acceptedAnswer.text.includes('от ' + price + ' ₽'), name);
+      }
+      for (const [source, anchor] of [['antikor', 'dnishche'], ['pokraska-avtomobilya', 'arki']]) {
+        const sourceHtml = await read(`uslugi/${source}.html`);
+        assert.ok(sourceHtml.includes(`href="/${route}#${anchor}"`));
+      }
+    }
     for (const question of questions) {
       assert.ok(content.includes(`<summary>${question.name}`));
       assert.ok(content.includes(`<p>${question.acceptedAnswer.text}</p>`));

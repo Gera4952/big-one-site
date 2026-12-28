@@ -70,6 +70,7 @@
 .direction-content > section { padding-block: 20px; }
 .direction-content h2, .direction-contact h2, .other-directions h2 { font-size: clamp(20px, 3vw, 27px); margin-bottom: 10px; }
 .direction-content p, .direction-contact p { max-width: 68ch; color: var(--muted); }
+.direction-content .text-link { white-space: normal; line-height: 1.4; }
 .direction-content .price-groups, .direction-content .price-expander { margin-top: 16px; }
 .price-expander summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; gap: 8px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-weight: 550; cursor: pointer; list-style: none; }
 .price-expander summary::-webkit-details-marker { display: none; }

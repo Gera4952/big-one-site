@@ -5,7 +5,6 @@ import catalog from './data/services.json';
 import { directionCopy } from './data/direction-copy.js';
 import { serviceCatalog } from './data/service-catalog.js';
 
-const AREA = 'на Соколиной Горе';
 const categoryRoutes = {
   'modal-412249': ['shinomontazh', 'Шиномонтаж и балансировка'],
   'modal-412311': ['peretyazhka-salona', 'Перетяжка салона'],
@@ -43,7 +42,7 @@ const categoriesWithPages = catalog.categories.map(category => {
 const individualServices = [
   ['modal-412248', 'tehnicheskoe-obsluzhivanie', 'Техническое обслуживание автомобиля'],
   ['modal-412250', 'diagnostika-avtomobilya', 'Диагностика автомобиля'],
-  ['modal-412277', 'svarochnye-raboty', 'Сварка порогов, днища и арок'],
+  ['modal-412277', 'svarochnye-raboty', 'Сварка кузова'],
   ['body-paint', 'pokraska-avtomobilya', 'Покраска автомобиля'],
   ['modal-412276', 'shumoizolyatsiya', 'Шумоизоляция автомобиля'],
   ['modal-412278', 'antikor', 'Антикоррозийная обработка днища'],
@@ -58,16 +57,22 @@ const individualServices = [
 export const directions = [...categoriesWithPages, ...individualServices].map(direction => {
   const copy = directionCopy[direction.slug];
   const item = catalogInfo.get(direction.slug);
+  // Resolve price references once for both the visible answers and FAQPage.
+  const questions = copy.questions?.map(([question, answer]) => [
+    question, answer.replace(/\{([^{}]+)\}/g, (_, name) => {
+      const row = rowsOf(direction).find(row => row.name === name);
+      if (!row?.price) throw new Error(`Missing FAQ price for ${direction.slug}: ${name}`);
+      return row.price;
+    }),
+  ]);
   return {
-    ...direction, ...copy,
+    ...direction, ...copy, questions,
     catalogTitle: item.title || direction.h1,
     catalogDescription: item.description,
     searchAliases: item.searchAliases,
     from: startingPrice(direction.groups, item.quote),
     priceFor: item.quote?.label || item.quote?.row,
     path: `uslugi/${direction.slug}.html`,
-    title: `${direction.h1} ${AREA} | Big One Garage`,
-    description: copy.lead,
   };
 });
 export const directionBySlug = (slug) => directions.find(direction => direction.slug === slug);

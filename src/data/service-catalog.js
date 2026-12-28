@@ -35,7 +35,7 @@ export const serviceCatalog = [
       { slug: 'pokraska-avtomobilya', title: 'Покраска автомобиля', description: 'Локальная покраска, отдельные детали или весь кузов.', searchAliases: 'малярные работы покрасочные работы кузовной ремонт покрасить авто окраска бампер дверь крыло полная покраска кузова царапина притёртость', quote: { row: 'Локальная покраска бампера' } },
       { slug: 'antikor', title: 'Антикор днища', description: 'Защита днища от коррозии после осмотра металла.' },
       { slug: 'peretyazhka-salona', description: 'Сиденья, руль, потолок и дверные вставки.', quote: { row: 'Перетяжка руля' } },
-      { slug: 'shumoizolyatsiya', description: 'Обработка дверей и других зон, откуда идёт шум.', quote: { label: 'Шумоизоляция четырёх дверей' } },
+      { slug: 'shumoizolyatsiya', description: 'Шумоизоляция четырёх дверей, проверка обшивки и креплений.', quote: { label: 'Шумоизоляция четырёх дверей' } },
       { slug: 'avtozvuk', description: 'Установка магнитол, динамиков и усилителей.' },
       { slug: 'himchistka-salona', description: 'Чистка обивки и поверхностей салона.' },
     ],

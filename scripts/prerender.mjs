@@ -86,9 +86,13 @@ urls.push(page({
 }));
 for (const direction of directions) {
   const metadata = searchMetadata[direction.slug];
+  const description = metadata.description.replace('{price}', () => {
+    if (!direction.from) throw new Error('Missing starting price for ' + direction.slug);
+    return `от ${direction.from.toLocaleString('ru-RU').replace(/\s/g, ' ')} ₽`;
+  });
   urls.push(page({
     file: direction.path, route: direction.path, preview: direction.preview,
-    title: `${metadata.title} | Big One Garage`, description: metadata.description,
+    title: `${metadata.title} | Big One Garage`, description,
     ld: [breadcrumbs([['Главная', siteUrl], ['Все услуги', siteUrl + 'prices.html'], [direction.name, siteUrl + direction.path]]),
       serviceData(direction), ...(direction.questions ? [faqData(direction.questions)] : [])],
   }));

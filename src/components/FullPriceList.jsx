@@ -15,12 +15,14 @@ const searchForms = [
   [/^гофр(?:а|ы|у|ой|е)$/, 'гофра'],
   [/^замен(?:а|ы|у|ить|ой|е)$/, 'замена'],
   [/^порог(?:а|и|ов|е|ам|ами)?$/, 'порог'],
+  [/^днищ(?:е|а|у|ем)$/, 'днище'],
+  [/^поддомкратник(?:а|и|ов|е|ам|ами)?$/, 'поддомкратник'],
   [/^арк(?:а|у|и|е|ой|ах|ами)$|^арок$/, 'арка'],
   [/^бампер(?:а|ов|ы|е)?$/, 'бампер'],
   [/^двер(?:ь|и|ей|цу|ка|ку)$/, 'дверь'],
   [/^крыл(?:а|о|ьев|у|е)$/, 'крыло'],
   [/^(?:по|о)?крас(?:ка|ить|ки|ку)$/, 'покраска'],
-  [/^(?:сварк[аиу]|(?:пере|за)вар(?:ить|ка|ки|ку))$/, 'сварка'],
+  [/^(?:сварк[аиу]|сварочн(?:ые|ая|ых|ую)|(?:пере|за)вар(?:ить|ка|ки|ку))$/, 'сварка'],
   [/^авто(?:мобил(?:ь|я|е|ей))?$/, 'авто'],
 ];
 const searchTerms = text => (normalize(text).match(/[a-zа-я0-9]+/g) || []).map(word =>
@@ -61,17 +63,19 @@ function matchingService(direction, terms) {
     const hasExactRows = direction.groups.some(group => group.rows.some(row => matchesTerms(row.name, terms)));
     if (!hasExactRows) return { direction };
   }
+  const byName = [];
   const exact = [];
   const contextual = [];
   direction.groups.forEach((group, groupIndex) => {
     group.rows.forEach((row, rowIndex) => {
       const rowLabel = `${group.name} ${row.name}`;
       const result = { ...row, group: group.name.replace(/:\s*$/, ''), anchor: workId(groupIndex, rowIndex) };
-      if (matchesTerms(rowLabel, terms)) exact.push(result);
+      if (matchesTerms(row.name, terms)) byName.push(result);
+      else if (matchesTerms(rowLabel, terms)) exact.push(result);
       else if (matchesTerms(`${label} ${rowLabel}`, terms)) contextual.push(result);
     });
   });
-  const matches = exact.length ? exact : contextual;
+  const matches = byName.length ? byName : exact.length ? exact : contextual;
   return matches.length ? { direction, matches } : null;
 }
 
@@ -211,6 +215,7 @@ export function DirectionPrices({ direction, onSelect, contact, messengers }) {
     if (row) row.scrollIntoView({ behavior: 'instant', block: 'start' });
   }, []);
   const related = direction.related.map(directionBySlug);
+  const { workLink } = direction;
   const media = direction.photo || (direction.image && { file: `service-${direction.image}.webp`, alt: '' });
   const consult = () => onSelect(direction.name, true);
   const sections = direction.groups.filter(group => group.anchor);
@@ -250,6 +255,9 @@ export function DirectionPrices({ direction, onSelect, contact, messengers }) {
         {direction.heading && direction.text && <section>
           <h2>{direction.heading}</h2>
           <p>{direction.text}</p>
+          {workLink && <a className="text-link" href={`${BASE}${directionBySlug(workLink.slug).path}#${workLink.anchor}`}>
+            {workLink.label}<ArrowRight size={17} aria-hidden="true" />
+          </a>}
         </section>}
         {direction.question && direction.answer && <section>
           <h2>{direction.question}</h2>
@@ -281,7 +289,7 @@ export function DirectionPrices({ direction, onSelect, contact, messengers }) {
     </div>
     <nav className="other-directions" aria-label="Смежные услуги">
       <h2>Смежные услуги</h2>
-      <ul>{related.map(item => <li key={item.id}><a href={BASE + item.path}>{item.h1}<ArrowRight size={17} /></a></li>)}
+      <ul>{related.map(item => <li key={item.id}><a href={BASE + item.path}>{item.catalogTitle}<ArrowRight size={17} /></a></li>)}
         <li><a href={`${BASE}prices.html`}>Все услуги<ArrowRight size={17} /></a></li>
       </ul>
     </nav>
