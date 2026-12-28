@@ -1,0 +1,85 @@
+/* Keep the photo link on the film so the two main actions stay together. */
+.photo-action {
+  position: absolute; display: inline-flex; align-items: center; gap: 9px; color: #fff;
+  min-height: 44px; padding: 9px 15px; font-size: 14px; font-weight: 550; border: 1px solid #ffffff55;
+  border-radius: 30px; background: #161716bb; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.hero .photo-action { top: 12px; left: var(--gutter); }
+.direction-photo { position: relative; }
+.direction-photo .photo-action { bottom: 12px; left: 12px; }
+@media (min-width: 760px) {
+  .hero .photo-action { left: auto; top: auto; bottom: 32px; right: calc(max(var(--gutter), (100% - 1240px) / 2) + 56px); }
+  .hero-copy { padding-block: clamp(50px, 5.4vw, 88px); }
+}
+@media (min-width: 880px) {
+  .direction-photo .photo-action { display: none; }
+}
+.button.primary { background-image: linear-gradient(155deg,#ffffff0b,transparent 50%,#6d150e26); box-shadow: inset 0 1px #ffffff27; }
+.consultation .selected-service { margin-bottom: 14px; }
+dialog { overscroll-behavior-y: contain; }
+:is(a,button,summary) { touch-action: manipulation; }
+.catalog-grid a { scroll-margin-top: 72px; }
+.price-work strong, .catalog-works strong, .home-service-price strong { font-variant-numeric: tabular-nums; }
+.body-services a, .catalog-service, .service-card, .price-work { position: relative; }
+.service-card::before, .header nav a::after {
+  content: ''; position: absolute; pointer-events: none; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: #ef594a; transform: scaleX(0); transform-origin: left;
+}
+.header nav a { position: relative; }
+.header nav a::after { bottom: 3px; }
+@media (min-width: 960px) {
+  .header nav a[aria-current]::after { transform: scaleX(1); }
+}
+.price-work::before {
+  content: ''; position: absolute; width: 3px; left: 0; inset-block: 0; transform: scaleY(0); background: var(--red-text);
+}
+:is(.body-services a,.catalog-service,.price-work,.photo-action,.part-options button):active { background-color: #45312d; }
+:is(.body-services a,.catalog-service,.price-work):focus-visible { background-color: var(--surface-2); }
+.service-card:focus-visible::before, .header nav a:focus-visible::after,
+.price-work:focus-visible::before { transform: none; }
+.review-progress { align-self: center; flex: 1; height: 2px; border-radius: 2px; background: var(--line); margin-right: 12px; }
+.review-progress div { height: 100%; background: var(--red-text); transform: scaleX(0); transform-origin: left; }
+@media (hover: hover) and (pointer: fine) {
+  .header nav a:hover::after, .service-card:hover::before, .price-work:hover::before { transform: none; }
+  .photo-action:hover { background: #20211efa; border-color: #ffffffcb; }
+  .price-work:hover svg, .catalog-works a:hover svg, .bodywork-faq summary:hover { color: var(--red-text); }
+  .icon-button:hover:not([aria-disabled=true]) { color: white; background-color: #353631; }
+  .consultation-phone:hover, .contact-phone:hover, .header-phone:hover, .guide-work:hover svg { color: var(--red-text); }
+  .catalog-service:hover, .body-services a:hover { box-shadow: inset 0 0 0 1px #ed7d684f; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-location::before { animation: accent-in .5s var(--ease-out); transform-origin: left; }
+  .hero h1, .hero-intro, .hero-actions, .hero .photo-action, .direction-hero > div {
+    animation: rise-in .52s var(--ease-out) backwards;
+  }
+  .hero-intro { animation-delay: .05s; }
+  .hero-actions { animation-delay: .10s; }
+  .hero .photo-action { animation-delay: .15s; }
+  .bodywork-faq details[open] p, .lead-extra[open] .lead-extra-fields, #consultation-form:not([hidden]) { animation: answer-in .22s var(--ease-out); }
+  .price-group:target h3 { animation: rise-in .35s var(--ease-out); }
+  .bodywork-faq summary svg, .lead-extra summary svg, .consultation-request button svg { transition: transform .22s var(--ease-out); }
+  .consultation-request button[aria-expanded=true] svg { transform: rotate(180deg); }
+  dialog[open]:not(.dialog-fallback) { animation: panel-in .28s var(--ease-out); }
+  dialog[open]::backdrop { animation: dim-in .24s ease-out; }
+  :is(.body-services a,.catalog-service,.photo-action,.messenger,.icon-button):active { transform: scale(.98); }
+  .in-view { animation: rise-in .48s var(--ease-out); }
+  .car-figure.in-view .part-point[aria-pressed=true]::before { animation: locate-part .65s .15s var(--ease-out); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .body-services a, .catalog-service, .photo-action, .messenger, .icon-button { transition: transform .25s var(--ease-out), background-color .18s, border-color .18s; }
+  .body-services a:hover, .catalog-service:hover, .button:hover:not(:disabled), .photo-action:hover, .messenger:hover { transform: translateY(-2px); }
+  :is(.body-services a,.catalog-service,.button,.photo-action,.messenger):hover:active:not(:disabled) { transform: scale(.985); }
+  .work-thumb img, .catalog-service img { transition: transform .52s var(--ease-out); }
+  .body-services a:hover .work-thumb img { transform: scale(1.09); }
+  .catalog-service:hover img { transform: scale(1.045); }
+  .service-card::before, .header nav a::after, .price-work::before { transition: transform .27s var(--ease-out); }
+  :is(.photo-action,.guide-work,.price-work,.catalog-works a,.button,.home-proof a,.symptom-shortcuts a) > svg:last-child,
+  .body-services h2 svg { transition: transform .24s var(--ease-out); }
+  :is(.button.primary,.guide-work,.price-work):hover > svg:last-child, .body-services a:hover h2 svg { transform: translate(2px,-2px); }
+  :is(.photo-action,.catalog-works a,.home-proof a,.symptom-shortcuts a):hover > svg:last-child { transform: translateX(3px); }
+}
+@keyframes rise-in { from { opacity: .65; transform: translateY(10px); } }
+@keyframes accent-in { from { transform: scaleX(0); } }
+@keyframes panel-in { from { opacity: .4; transform: translateY(24px); } }
+@keyframes dim-in { from { opacity: 0; } }
+@keyframes locate-part { 50% { transform: scale(1.35); } }

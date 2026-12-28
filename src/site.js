@@ -54,7 +54,16 @@ export function startAnalytics() {
   const id = Number(site.metrikaId);
   if (!id || typeof window.ym !== 'function') return;
   // Goals: create them in Metrika as JavaScript events with these identifiers.
-  const goals = [['a[href^="tel:"]', 'phone_click'], ['a[href^="https://wa.me/"]', 'whatsapp_click'], ['a[href^="https://t.me/"]', 'telegram_click'], ['a[href*="yandex.ru/maps"]', 'route_click']];
+  const goals = [
+    ['a[href^="tel:"]', 'phone_click'],
+    ['a[href^="https://wa.me/"]', 'whatsapp_click'],
+    ['a[href^="https://t.me/"]', 'telegram_click'],
+    ['a[href*="yandex.ru/maps"]:not([href*="/reviews/"])', 'route_click'],
+    ['a[href*="yandex.ru/maps"][href*="/reviews/"]', 'reviews_click'],
+    ['a[href$="#photo-estimate"]', 'photo_guide_open'],
+    ['.body-guide .messenger, .photo-estimate .messenger, .consultation .messenger[href*="?text="]', 'photo_chat_click'],
+    ['.price-work', 'price_question'],
+  ];
   document.addEventListener('click', event => {
     for (const [selector, goal] of goals) if (event.target.closest?.(selector)) window.ym(id, 'reachGoal', goal);
   }, true);

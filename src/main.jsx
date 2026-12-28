@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App.jsx";
 import "@fontsource-variable/golos-text";
 import "./styles.css";
+import "./interactions.css";
 import { startAnalytics } from "./site.js";
 
 startAnalytics();

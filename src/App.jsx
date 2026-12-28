@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useId } from 'react';
-import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, TelegramLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench } from '@phosphor-icons/react';
+import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, TelegramLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench, Camera } from '@phosphor-icons/react';
 import { ServiceCatalog, DirectionPrices } from './components/FullPriceList.jsx';
 import { WorkshopVideo } from './components/WorkshopVideo.jsx';
+import { BodyGuide } from './components/BodyGuide.jsx';
 import { symptomRoutes } from './data/service-catalog.js';
 import { PersonalData } from './components/PersonalData.jsx';
 import { consentVersion, personalDataPages } from './personal-data.js';
@@ -22,6 +23,7 @@ const mapWidget = 'https://yandex.ru/map-widget/v1/org/the_big_one_garage/152908
 const trustIcons = { shield: ShieldCheck, eye: Eye, handshake: Handshake, card: CreditCard, chat: ChatCircleDots, star: Star, list: ListChecks, wrench: Wrench, clock: Clock };
 const photoCredits = directions.filter(({ photo }) => photo?.credit);
 const bodyServices = ['svarochnye-raboty', 'pokraska-avtomobilya'].map(directionBySlug);
+const canSendPhoto = Boolean(whatsappUrl || telegramUrl || maxUrl);
 const mainServices = ['modal-412248', 'modal-412250', 'modal-412249', 'modal-412318', 'modal-412321', 'modal-412324'].map(directionById);
 const visits = ['Сегодня', 'Завтра', 'На этой неделе', 'Пока только узнать цену'];
 const leadLabel = (...parts) => parts.filter(Boolean).join(' · ');
@@ -70,7 +72,7 @@ function BodyServices() {
   return <nav className="body-services" aria-label="Кузовные работы">
     {bodyServices.map(direction =>
       <a key={direction.slug} href={BASE + direction.path}>
-        {direction.photo?.thumb && <img src={`${BASE}assets/${direction.photo.thumb}`} width={160} height={120} alt="" decoding="async" />}
+        {direction.photo?.thumb && <div className="work-thumb"><img src={`${BASE}assets/${direction.photo.thumb}`} width={160} height={120} alt="" decoding="async" /></div>}
         <h2>{direction.catalogTitle}<ArrowUpRight size={22} aria-hidden="true" /></h2>
         {rowsOf(direction).filter(row => row.homeLabel).map(row =>
           <span key={row.name}>{row.homeLabel}<strong>{row.price}</strong></span>
@@ -79,11 +81,12 @@ function BodyServices() {
   </nav>;
 }
 
-function Messengers({ className = '' }) {
-  if (!whatsappUrl && !telegramUrl && !maxUrl) return null;
+function Messengers({ className = '', draft }) {
+  if (!canSendPhoto) return null;
+  const suffix = draft ? `?text=${encodeURIComponent(draft)}` : '';
   return <div className={`messengers ${className}`.trim()}>
-    {whatsappUrl && <a className="messenger whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><WhatsappLogo size={22} weight="fill" />WhatsApp</a>}
-    {telegramUrl && <a className="messenger telegram" href={telegramUrl} target="_blank" rel="noreferrer"><TelegramLogo size={22} weight="fill" />Telegram</a>}
+    {whatsappUrl && <a className="messenger whatsapp" href={whatsappUrl + suffix} target="_blank" rel="noreferrer"><WhatsappLogo size={22} weight="fill" aria-hidden="true" />WhatsApp</a>}
+    {telegramUrl && <a className="messenger telegram" href={telegramUrl + suffix} target="_blank" rel="noreferrer"><TelegramLogo size={22} weight="fill" aria-hidden="true" />Telegram</a>}
     {maxUrl && <a className="messenger max" href={maxUrl} target="_blank" rel="noreferrer"><ChatCircleDots size={22} weight="fill" />MAX</a>}
   </div>;
 }
@@ -246,18 +249,20 @@ function LeadForm({ service = '', selectedWork = false }) {
   </form>;
 }
 
-function Consultation({ service }) {
-  const [showForm, setShowForm] = useState(false);
-  const guide = (whatsappUrl || telegramUrl || maxUrl) && bodyServices.find(item => item.name === service)?.photoGuide;
+function Consultation({ service, selectedWork }) {
+  // Mount the captcha only on request and keep the draft when switching to the phone.
+  const [formState, setFormState] = useState('unopened');
+  const showForm = formState === 'open';
+  const guide = canSendPhoto && bodyServices.find(item => item.name === service || service.startsWith(item.name + ' — '))?.photoGuide;
   return <div className="consultation">
-    {!showForm && <><p className="consultation-intro">{guide
+    {!showForm && <>{selectedWork && <p className="selected-service">{service}</p>}<p className="consultation-intro">{guide
       ? `Для предварительной оценки отправьте фото в мессенджер. ${guide}`
       : 'Расскажите, что случилось с машиной. Обсудим работу и стоимость — записываться сразу не обязательно.'}</p>
     <a className="consultation-phone" href={phone}><Phone size={22} /><span>{phoneLabel}<small>{hoursText()}</small></span><ArrowUpRight size={19} /></a>
-    <Messengers /></>}
+    <Messengers draft={guide ? `Здравствуйте! Подскажите, пожалуйста, стоимость по фото. Интересует услуга «${service}».` : ''} /></>}
     <div className={`consultation-request${showForm ? ' is-form' : ''}`}>
-      <button className="text-link" type="button" aria-expanded={showForm} aria-controls="consultation-form" onClick={() => setShowForm(value => !value)}>{showForm ? 'Вернуться к телефону и мессенджерам' : 'Удобнее, чтобы мы перезвонили?'}<CaretDown size={18} /></button>
-      {showForm && <div id="consultation-form"><p className="form-note">Оставьте контакты и коротко опишите вопрос.</p><LeadForm service={service} /></div>}
+      <button className="text-link" type="button" aria-expanded={showForm} aria-controls="consultation-form" onClick={() => setFormState(showForm ? 'hidden' : 'open')}>{showForm ? 'Вернуться к телефону и мессенджерам' : 'Удобнее, чтобы мы перезвонили?'}<CaretDown size={18} /></button>
+      <div id="consultation-form" hidden={!showForm}>{formState !== 'unopened' && <LeadForm service={service} selectedWork={selectedWork} />}</div>
     </div>
   </div>;
 }
@@ -295,14 +300,15 @@ function Heading({ eyebrow, title, link }) {
 function Reviews() {
   const track = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: false });
+  const progress = useRef(null);
 
   useEffect(() => {
     const list = track.current;
     function updateEdges() {
-      setEdges({
-        start: list.scrollLeft < 2,
-        end: list.scrollWidth - list.clientWidth - list.scrollLeft < 2,
-      });
+      const { scrollLeft, clientWidth, scrollWidth } = list;
+      const start = scrollLeft < 2, end = scrollWidth - clientWidth - scrollLeft < 2;
+      setEdges(old => old.start === start && old.end === end ? old : { start, end });
+      if (scrollWidth) progress.current.style.transform = `scaleX(${Math.min(1, (clientWidth + Math.max(0, scrollLeft)) / scrollWidth)})`;
     }
     updateEdges();
     list.addEventListener('scroll', updateEdges, { passive: true });
@@ -340,6 +346,7 @@ function Reviews() {
       </li>)}
     </ul>
     <div className="review-controls">
+      <div className="review-progress" aria-hidden="true"><div ref={progress} /></div>
       <button className="icon-button" type="button" aria-label="Предыдущий отзыв" aria-controls="review-track" aria-disabled={edges.start} onClick={() => { if (!edges.start) move(-1); }}><ArrowLeft size={20} aria-hidden="true" /></button>
       <button className="icon-button" type="button" aria-label="Следующий отзыв" aria-controls="review-track" aria-disabled={edges.end} onClick={() => { if (!edges.end) move(1); }}><ArrowRight size={20} aria-hidden="true" /></button>
     </div>
@@ -354,6 +361,20 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
   const header = useRef(null);
   const navigation = useRef(null);
   const menuButton = useRef(null);
+  // Only animate sections as they enter from below. No JS or reduced motion leaves everything visible.
+  useEffect(() => {
+    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (entry.boundingClientRect.top > 0) entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll('.featured-work, .section-heading, .car-figure, .promo-inner, .about-photo, .reviews-heading, .catalog-section h2, .direction-photo img')
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     let previous;
     const update = () => {
@@ -389,6 +410,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         <Brand />
         <nav ref={navigation} id="site-navigation" aria-label="Основная навигация" className={menu ? 'open' : ''}>
           <a href={`${BASE}prices.html`} aria-current={page.type === 'prices' ? 'page' : undefined} onClick={() => setMenu(false)}>Услуги и цены</a>
+          {canSendPhoto && <a href={`${home || page.direction?.photoGuide ? '' : BASE}#photo-estimate`} onClick={() => setMenu(false)}>Оценка по фото</a>}
           {nav.map(([hash, label]) => <a key={hash} href={`${home ? '' : BASE}${hash}`} onClick={() => setMenu(false)}>{label}</a>)}
         </nav>
         <a className="header-phone" href={phone} aria-label={`Позвонить: ${phoneLabel}`}><Phone size={20} aria-hidden="true" /><span className="header-phone-number">{phoneLabel}</span><span className="header-phone-action">Позвонить</span></a>
@@ -399,20 +421,21 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
     <main id="main" className={home ? 'home-page' : undefined}>{page.type === 'legal' ? <PersonalData document={page.document} photoCredits={photoCredits} />
       : page.type === 'prices' ? <ServiceCatalog onSelect={ask} />
       : page.type === 'direction' ? <DirectionPrices direction={page.direction} onSelect={ask} contact={contact}
-          messengers={(whatsappUrl || telegramUrl || maxUrl) ? <Messengers /> : null} /> : <>
+          messengers={canSendPhoto ? <Messengers draft={`Здравствуйте! Подскажите, пожалуйста, стоимость по фото. Интересует услуга «${page.direction.catalogTitle}».`} /> : null} /> : <>
       <section className="hero">
         <WorkshopVideo />
         <div className="hero-copy wrap">
           {site.rating && <a className="hero-rating" href="#reviews"><Star size={18} weight="fill" /><b>{ratingText}</b><span>{site.rating.count} {reviewWord(site.rating.count)} на Яндекс Картах</span></a>}
           <p className="hero-location">Автосервис на Соколиной Горе</p>
-          <h1>Ремонт и обслуживание автомобилей</h1>
-          <p className="hero-intro">Варим пороги, днище и арки. Красим отдельные детали и весь кузов. По фото подскажем примерную стоимость ремонта.</p>
+          <h1>Ремонт авто <br />и сварка кузова</h1>
+          <p className="hero-intro">Варим пороги и днище, красим кузов, обслуживаем авто любых марок. Согласуем цену до начала работ.</p>
           <div className="hero-actions">
             <button className="button primary" onClick={() => ask('', true)}>Консультация<ArrowUpRight size={20} /></button>
             <a className="button secondary" href={`${BASE}prices.html`}>Услуги и цены</a>
           </div>
           <a className="hero-address" href={maps} target="_blank" rel="noreferrer"><MapPin size={20} /><span>{address}<OpenStatus /></span><ArrowUpRight size={16} /></a>
         </div>
+        {canSendPhoto && <a className="photo-action" href="#photo-estimate"><Camera size={19} aria-hidden="true" />Оценить по фото<ArrowRight size={16} aria-hidden="true" /></a>}
       </section>
       <div className="featured-work wrap"><BodyServices /></div>
 
@@ -425,7 +448,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         <Heading title="Услуги и цены" link={<a className="heading-link" href={`${BASE}prices.html`}>Все услуги<ArrowRight size={18} /></a>} />
         <form className="finder-search" action={`${BASE}prices.html`} method="get" role="search">
           <MagnifyingGlass size={20} /><label className="sr-only" htmlFor="finder-q">Найти работу и цену</label>
-          <input id="finder-q" name="q" type="search" placeholder="Покраска, пороги, ТО" enterKeyHint="search" />
+          <input id="finder-q" name="q" type="search" placeholder="Пороги, ТО, колодки…" enterKeyHint="search" />
           <button className="button secondary" type="submit">Найти</button>
         </form>
         <div className="symptom-shortcuts" id="problems">
@@ -444,6 +467,8 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         })}</div>
       </section>
 
+      {canSendPhoto && <BodyGuide Messengers={Messengers} />}
+
       {site.promo?.title && <Promo promo={site.promo} onAsk={ask} />}
 
       <section className="about section" id="about">
@@ -451,7 +476,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
           <section className="about-layout" id="masters" aria-labelledby="masters-title">
             <div className="about-copy">
               <h2 id="masters-title">Как проходит ремонт</h2>
-              <ol className="steps" role="list">{steps.map(([title, text]) => <li key={title}><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+              <ol className="steps" role="list">{steps.map(([title, text], index) => <li key={title}><span className="step-number" aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
               {site.trust?.length > 0 && <ul className="workshop-notes">{site.trust.map(item => {
                 const Icon = trustIcons[item.icon] || CheckCircle;
                 return <li key={item.title}><Icon size={18} aria-hidden="true" /><div>{item.title}{item.text && <p>{item.text}</p>}</div></li>;
@@ -499,8 +524,8 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
       </div>
     </div></footer>
 
-    {modal && <Dialog title={modal.consultation ? 'Задать вопрос мастеру' : modal.selectedWork ? 'Уточнить стоимость работы' : 'Оставить заявку'} onClose={() => setModal(null)}>
-      {modal.consultation ? <Consultation key={modal.service} service={modal.service} /> : <LeadForm key={modal.service} service={modal.service} selectedWork={modal.selectedWork} />}
+    {modal && <Dialog title={modal.selectedWork ? 'Уточнить стоимость работы' : modal.consultation ? 'Задать вопрос мастеру' : 'Оставить заявку'} onClose={() => setModal(null)}>
+      {modal.consultation ? <Consultation key={modal.service} service={modal.service} selectedWork={modal.selectedWork} /> : <LeadForm key={modal.service} service={modal.service} selectedWork={modal.selectedWork} />}
     </Dialog>}
   </>;
 }

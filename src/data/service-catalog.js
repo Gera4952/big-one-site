@@ -3,7 +3,7 @@ export const serviceCatalog = [
     id: 'maintenance',
     title: 'ТО и диагностика',
     services: [
-      { slug: 'tehnicheskoe-obsluzhivanie', title: 'Техническое обслуживание', description: 'Замена масла и фильтров, проверки по пробегу.', searchAliases: 'ТО' },
+      { slug: 'tehnicheskoe-obsluzhivanie', title: 'Техническое обслуживание', description: 'Замена масла и фильтров, проверки по пробегу.', searchAliases: 'ТО моторное моторного двигателе', quote: { label: 'Базовое ТО' } },
       { slug: 'diagnostika-avtomobilya', title: 'Диагностика автомобиля', description: 'Поиск причины стука, вибрации или ошибки на панели.' },
       {
         slug: 'shinomontazh', title: 'Шиномонтаж и балансировка', description: 'Сезонная замена шин и ремонт проколов.',

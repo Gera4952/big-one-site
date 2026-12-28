@@ -1,0 +1,69 @@
+/* The car and its tap targets share one coordinate system. */
+.body-guide { background: #1b1c1a; }
+.guide-layout { display: grid; gap: 24px; }
+.guide-layout h2 { text-wrap: initial; }
+.guide-layout h2 + p, .guide-result > p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+.car-figure { position: relative; margin-block: 12px 16px; background: radial-gradient(ellipse at 50% 67%, #ffffff0c, transparent 72%); }
+.car-figure svg { display: block; width: 100%; }
+.car-figure .panel { opacity: 0; fill: #ef3f31; stroke: #ff8b77; stroke-width: 2; }
+.car-figure .selected { opacity: .92; }
+.car-figure .preview { opacity: .5; fill: #ff977c; stroke: white; }
+.part-options button[data-preview] { border-color: var(--red-text); color: white; }
+.part-point[data-preview]::before { border-color: white; }
+.part-point {
+  position: absolute; translate: -50% -50%; width: clamp(34px, 11vw, 44px); aspect-ratio: 1;
+  display: grid; place-items: center; border-radius: 50%;
+}
+.part-point::before, .part-point::after { content: ''; grid-area: 1 / 1; border-radius: 50%; }
+.part-point::before { width: 24px; height: 24px; background: #151612b3; border: 1px solid #ffffff8c; }
+.part-point::after { width: 8px; height: 8px; background: #fff; }
+.part-point[aria-pressed=true]::before { background: var(--red); border: 2px solid white; box-shadow: 0 0 0 6px #ff422638; }
+.part-options { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.part-options button {
+  min-height: 44px; border-radius: var(--radius-sm); line-height: 1.2; font-weight: 500;
+  font-size: 14px; background: var(--surface); border: 1px solid var(--line); color: #dddcd6;
+}
+.part-options button[aria-pressed=true] { border-color: #ec6657; background: #49251f; color: #fff; }
+.guide-result { background: #242522; border: 1px solid var(--line); padding: clamp(14px, 2vw, 28px); border-radius: 14px; }
+.guide-copy h3 { font-size: clamp(22px, 2.1vw, 28px); margin-bottom: 9px; }
+.guide-work {
+  display: grid; grid-template-columns: minmax(0,1fr) auto 16px; align-items: center; gap: 7px;
+  min-height: 51px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.35;
+}
+.guide-work strong { font-variant-numeric: tabular-nums; color: var(--red-text); white-space: nowrap; }
+.guide-work svg { color: var(--muted); }
+.guide-copy p { margin-top: 20px; display: flex; gap: 10px; font-size: 15px; }
+.guide-copy p svg { color: var(--red-text); margin-top: 1px; }
+.guide-result > p { font-size: 14px; margin: 10px 0 18px 31px; }
+.guide-result .messengers { gap: 8px; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); }
+.guide-result .messenger { padding-inline: 5px; font-size: 14px; }
+@media (min-width: 600px) {
+  .part-options { display: flex; flex-wrap: wrap; }
+  .part-options button { flex: auto; padding: 6px 10px; }
+}
+@media (min-width: 960px) {
+  .guide-layout { grid-template-columns: minmax(0,1.34fr) minmax(380px,1fr); align-items: start; gap: clamp(28px,4vw,72px); }
+  .guide-layout > div:first-child { padding-block: clamp(0px, calc(180px - 13vw), 36px); }
+  .guide-result { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .part-options button { padding-inline: 7px; }
+}
+@media (max-width: 479px) {
+  .part-point::before { width: 19px; height: 19px; }
+  .part-point::after { width: 6px; height: 6px; }
+  .part-point { width: 10.7vw; }
+  .part-options button, .guide-work { font-size: 13px; }
+  .guide-result > p { margin-left: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .part-point:hover::before { background: var(--red); border-color: white; }
+  .part-options button:hover { color: white; border-color: var(--red-text); }
+  .guide-work:hover { color: var(--red-text); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .part-point::before, .part-options button { transition: transform .2s var(--ease-out); }
+  .part-point:is(:hover,:focus-visible)::before { transform: scale(1.17); }
+  .part-options button:active { transform: scale(.96); }
+  .car-figure .panel { transition: opacity .24s; }
+  .guide-copy { animation: guide-change .32s var(--ease-out); }
+}
+@keyframes guide-change { from { opacity: .5; transform: translateY(6px); } }

@@ -2,39 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Camera, CarProfile, CaretDown, MapPin, MagnifyingGlass, PaintBucket, Phone, X } from '@phosphor-icons/react';
 import { directionBySlug, rowsOf, works } from '../seo.js';
 import { serviceCatalog, symptomRoutes } from '../data/service-catalog.js';
+import { matchingService, normalize, queryTerms, matchesTerms, workId } from '../catalog-search.js';
 import '../price-page.css';
 
 const BASE = import.meta.env.BASE_URL;
-const normalize = (text) => text.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/(^|\s)[rр]\s*(?=\d)/g, '$1r');
-// Common inflections and alternate spellings used in customer requests.
-const searchForms = [
-  [/^колод(?:ка|ки|ок|ку|ками|ках|кам)$/, 'колодки'],
-  [/^масл(?:о|а|у|ом|е)$/, 'масло'],
-  [/^фильтр(?:а|ы|ов|ом|у|е)?$/, 'фильтр'],
-  [/^диск(?:а|и|ов|ом|у|е)?$/, 'диск'],
-  [/^гофр(?:а|ы|у|ой|е)$/, 'гофра'],
-  [/^замен(?:а|ы|у|ить|ой|е)$/, 'замена'],
-  [/^порог(?:а|и|ов|е|ам|ами)?$/, 'порог'],
-  [/^днищ(?:е|а|у|ем)$/, 'днище'],
-  [/^поддомкратник(?:а|и|ов|е|ам|ами)?$/, 'поддомкратник'],
-  [/^арк(?:а|у|и|е|ой|ах|ами)$|^арок$/, 'арка'],
-  [/^бампер(?:а|ов|ы|е)?$/, 'бампер'],
-  [/^двер(?:ь|и|ей|цу|ка|ку)$/, 'дверь'],
-  [/^крыл(?:а|о|ьев|у|е)$/, 'крыло'],
-  [/^(?:по|о)?крас(?:ка|ить|ки|ку)$/, 'покраска'],
-  [/^(?:сварк[аиу]|сварочн(?:ые|ая|ых|ую)|(?:пере|за)вар(?:ить|ка|ки|ку))$/, 'сварка'],
-  [/^авто(?:мобил(?:ь|я|е|ей))?$/, 'авто'],
-];
-const searchTerms = text => (normalize(text).match(/[a-zа-я0-9]+/g) || []).map(word =>
-  searchForms.find(([pattern]) => pattern.test(word))?.[1] || word
-);
-function matchesTerms(text, terms) {
-  if (!terms.length) return true;
-  const words = searchTerms(text);
-  return terms.every(term => words.some(word => term === 'то' || /^r\d+$/.test(term) ? word === term : word.includes(term)));
-}
-const workId = (groupIndex, rowIndex) => `work-${groupIndex + 1}-${rowIndex + 1}`;
-
 const catalogSections = serviceCatalog.map(({ id, title, navTitle, services }) => ({
   id, title, navTitle, services: services.map(item => directionBySlug(item.slug)),
 }));
@@ -56,33 +27,10 @@ function CatalogThumbnail({ direction }) {
   return <span className="catalog-symbol" aria-hidden="true"><Icon size={34} weight="light" /></span>;
 }
 
-function matchingService(direction, terms) {
-  if (!terms.length) return { direction };
-  const label = `${direction.catalogTitle} ${direction.h1} ${direction.name} ${direction.catalogDescription} ${direction.searchAliases || ''}`;
-  if (matchesTerms(label, terms)) {
-    const hasExactRows = direction.groups.some(group => group.rows.some(row => matchesTerms(row.name, terms)));
-    if (!hasExactRows) return { direction };
-  }
-  const byName = [];
-  const exact = [];
-  const contextual = [];
-  direction.groups.forEach((group, groupIndex) => {
-    group.rows.forEach((row, rowIndex) => {
-      const rowLabel = `${group.name} ${row.name}`;
-      const result = { ...row, group: group.name.replace(/:\s*$/, ''), anchor: workId(groupIndex, rowIndex) };
-      if (matchesTerms(row.name, terms)) byName.push(result);
-      else if (matchesTerms(rowLabel, terms)) exact.push(result);
-      else if (matchesTerms(`${label} ${rowLabel}`, terms)) contextual.push(result);
-    });
-  });
-  const matches = byName.length ? byName : exact.length ? exact : contextual;
-  return matches.length ? { direction, matches } : null;
-}
-
 function DirectionPriceList({ direction, onSelect, priceList }) {
   const [query, setQuery] = useState('');
   const input = useRef(null);
-  const terms = searchTerms(query);
+  const terms = queryTerms(query);
   const groups = direction.groups.map((group, groupIndex) => ({
     ...group,
     groupIndex,
@@ -101,7 +49,7 @@ function DirectionPriceList({ direction, onSelect, priceList }) {
         const name = workName(row.name);
         const work = [...new Set([direction.name, group.anchor ? '' : groupName, name].filter(Boolean))].join(' — ');
         return <button type="button" key={row.id} className="price-work" id={row.id}
-          onClick={() => onSelect(work, false, true)} aria-label={`${name}: ${row.price}. Уточнить цену`}>
+          onClick={() => onSelect(work, Boolean(direction.photoGuide), true)} aria-label={`${name}: ${row.price}. Уточнить цену`}>
           <span>{name}</span><strong>{row.price}</strong><ArrowUpRight size={15} aria-hidden="true" />
         </button>;
       })}</div>
@@ -114,7 +62,7 @@ function DirectionPriceList({ direction, onSelect, priceList }) {
     <div className="price-search" role="search">
       <MagnifyingGlass size={20} aria-hidden="true" />
       <label className="sr-only" htmlFor="direction-search">Поиск по этому прайсу</label>
-      <input id="direction-search" ref={input} type="search" placeholder={direction.path.endsWith('/shinomontazh.html') ? 'Например, R16' : 'Найти работу'} value={query}
+      <input id="direction-search" ref={input} type="search" name="work" autoComplete="off" placeholder={direction.path.endsWith('/shinomontazh.html') ? 'Например, R16…' : 'Найти работу…'} value={query}
         onChange={event => setQuery(event.target.value)} />
       {query && <button className="icon-button" type="button" aria-label="Очистить поиск по прайсу"
         onClick={() => { setQuery(''); input.current?.focus(); }}><X size={18} /></button>}
@@ -140,7 +88,7 @@ export function ServiceCatalog({ onSelect }) {
     history.replaceState(history.state, '', url);
   }
 
-  const terms = searchTerms(query);
+  const terms = queryTerms(query);
   const symptom = symptomRoutes.find(({ pattern }) => pattern.test(normalize(query)));
   const sections = catalogSections.map(section => ({
     ...section, services: section.services.map(direction => symptom
@@ -154,7 +102,7 @@ export function ServiceCatalog({ onSelect }) {
     <h1>Все услуги и цены</h1>
     <div className="price-tools">
       <div className="price-search" role="search"><MagnifyingGlass size={20} aria-hidden="true" /><label className="sr-only" htmlFor="catalog-search">Поиск по услугам и работам</label>
-        <input id="catalog-search" type="search" ref={searchInput} value={query} onChange={event => changeQuery(event.target.value)} placeholder="Колодки, стук на кочках" />
+        <input id="catalog-search" type="search" name="q" autoComplete="off" ref={searchInput} value={query} onChange={event => changeQuery(event.target.value)} placeholder="Пороги, стук на кочках…" />
         {query && <button type="button" className="icon-button" onClick={() => { changeQuery(''); searchInput.current?.focus(); }} aria-label="Очистить поиск"><X size={18} /></button>}
       </div>
     </div>
@@ -238,6 +186,7 @@ export function DirectionPrices({ direction, onSelect, contact, messengers }) {
       </div>
       {media && <figure className="direction-photo">
         <img src={`${BASE}assets/${media.file}`} width={512} height={320} alt={media.alt} decoding="async" fetchPriority="high" />
+        {photoEstimate && <a className="photo-action" href="#photo-estimate"><Camera size={18} aria-hidden="true" />Оценить по фото<ArrowRight size={16} aria-hidden="true" /></a>}
       </figure>}
     </header>
     <div className="direction-body">
