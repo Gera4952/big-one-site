@@ -3,7 +3,7 @@ export const serviceCatalog = [
     id: 'maintenance',
     title: 'ТО и диагностика',
     services: [
-      { slug: 'tehnicheskoe-obsluzhivanie', title: 'Техническое обслуживание', description: 'Замена масла и фильтров, проверки по пробегу.' },
+      { slug: 'tehnicheskoe-obsluzhivanie', title: 'Техническое обслуживание', description: 'Замена масла и фильтров, проверки по пробегу.', searchAliases: 'ТО' },
       { slug: 'diagnostika-avtomobilya', title: 'Диагностика автомобиля', description: 'Поиск причины стука, вибрации или ошибки на панели.' },
       {
         slug: 'shinomontazh', title: 'Шиномонтаж и балансировка', description: 'Сезонная замена шин и ремонт проколов.',
@@ -31,7 +31,8 @@ export const serviceCatalog = [
     id: 'body-interior',
     title: 'Кузов и салон',
     services: [
-      { slug: 'svarochnye-raboty', title: 'Кузовная сварка', description: 'Пороги, днище, арки и сквозная коррозия.', quote: { row: 'Мелкие сварочные работы' } },
+      { slug: 'svarochnye-raboty', title: 'Сварка кузова', description: 'Пороги, поддомкратники, днище и колёсные арки.', searchAliases: 'кузовная сварка кузовной ремонт переварка авто автомобиля заварить порог ржавчина коррозия подрамник', quote: { row: 'Сварка небольшого участка порога', label: 'Небольшой участок порога' } },
+      { slug: 'pokraska-avtomobilya', title: 'Покраска автомобиля', description: 'Локальная покраска, отдельные детали или весь кузов.', searchAliases: 'малярные работы покрасочные работы кузовной ремонт покрасить авто окраска бампер дверь крыло полная покраска кузова царапина притёртость', quote: { row: 'Локальная покраска бампера' } },
       { slug: 'antikor', title: 'Антикор днища', description: 'Защита днища от коррозии после осмотра металла.' },
       { slug: 'peretyazhka-salona', description: 'Сиденья, руль, потолок и дверные вставки.', quote: { row: 'Перетяжка руля' } },
       { slug: 'shumoizolyatsiya', description: 'Обработка дверей и других зон, откуда идёт шум.', quote: { label: 'Шумоизоляция четырёх дверей' } },

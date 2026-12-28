@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Ready HTML pages for a website builder or any plain hosting (run with `npm run pack:html`).
    Each page becomes one self-contained .html file: styles and script are written inside it, so only the
-   pictures and fonts in assets/ are separate files. Output: dist/html-pack/ and dist/bigone-site-html.zip. */
+   media and fonts in assets/ are separate files. Output: dist/html-pack/ and dist/bigone-site-html.zip. */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +46,7 @@ for (const file of bundled) rmSync(path.join(out, path.relative(client, file)), 
 writeFileSync(path.join(out, 'ИНСТРУКЦИЯ.txt'), `The Big One Garage — сайт в виде готовых HTML-страниц
 
 Каждая страница — один файл: стили и скрипт уже внутри.
-Отдельно лежат только картинки и шрифты (папка assets) и иконки.
+Папка assets содержит фотографии, фоновое видео и шрифты. Иконки и og-image.jpg лежат в корне.
 
 Страницы:
 ${pages.map((file) => '  /' + path.relative(out, file).split(path.sep).join('/')).filter((p) => p !== '/404.html').join('\n')}
@@ -61,7 +61,7 @@ ${pages.map((file) => '  /' + path.relative(out, file).split(path.sep).join('/')
 
 КОНСТРУКТОР (MatroNet и т. п.)
 1. Загрузите папку assets и файлы favicon-120.png, favicon.ico, apple-touch-icon.png, og-image.jpg
-   так, чтобы они открывались по адресам https://ваш-домен/assets/hero-720.jpg, https://ваш-домен/favicon-120.png.
+   так, чтобы файлы открывались по адресам https://ваш-домен/assets/garage-welding.mp4 и https://ваш-домен/favicon-120.png.
 2. Для каждой страницы создайте страницу с тем же адресом (например /prices.html; если конструктор
    не разрешает .html — /prices) и замените весь её код содержимым файла целиком.
 3. Если конструктор добавляет свою шапку, меню или стили — отключите их для этих страниц.

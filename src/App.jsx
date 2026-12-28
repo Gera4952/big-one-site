@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, useId } from 'react';
 import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, TelegramLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench } from '@phosphor-icons/react';
 import { ServiceCatalog, DirectionPrices } from './components/FullPriceList.jsx';
+import { WorkshopVideo } from './components/WorkshopVideo.jsx';
 import { symptomRoutes } from './data/service-catalog.js';
 import { PersonalData } from './components/PersonalData.jsx';
 import { consentVersion, personalDataPages } from './personal-data.js';
 import { LeadCaptcha } from './components/LeadCaptcha.jsx';
-import { directionById, directionBySlug, directions, pageOf } from './seo.js';
+import { directionById, directionBySlug, directions, pageOf, rowsOf } from './seo.js';
 import { yandexReviews } from './data/yandex-reviews.js';
 import { site, whatsappUrl, telegramUrl, maxUrl, vkUrl, hoursText, openStatus } from './site.js';
 
@@ -20,17 +21,10 @@ const contact = { phone, phoneLabel, address, maps, hours: hoursText() };
 const mapWidget = 'https://yandex.ru/map-widget/v1/org/the_big_one_garage/152908357603/';
 const trustIcons = { shield: ShieldCheck, eye: Eye, handshake: Handshake, card: CreditCard, chat: ChatCircleDots, star: Star, list: ListChecks, wrench: Wrench, clock: Clock };
 const photoCredits = directions.filter(({ photo }) => photo?.credit);
-const mainServices = [
-  { id: 'modal-412277', title: 'Сварка кузова', text: 'Пороги, днище и арки', image: 'welding' },
-  { id: 'modal-412248', title: 'Техническое обслуживание', text: 'Замена масла и фильтров, осмотр', image: 'maintenance' },
-  { id: 'modal-412250', title: 'Диагностика', text: 'Поиск причины неисправности', image: 'diagnostics' },
-  { id: 'modal-412249', title: 'Шиномонтаж', text: 'Замена шин и балансировка', image: 'tires' },
-  { id: 'modal-412321', text: 'Амортизаторы, рычаги и ступицы', image: 'suspension' },
-  { id: 'modal-412324', text: 'Колодки, диски и суппорты', image: 'brakes' },
-];
+const bodyServices = ['svarochnye-raboty', 'pokraska-avtomobilya'].map(directionBySlug);
+const mainServices = ['modal-412248', 'modal-412250', 'modal-412249', 'modal-412318', 'modal-412321', 'modal-412324'].map(directionById);
 const visits = ['Сегодня', 'Завтра', 'На этой неделе', 'Пока только узнать цену'];
 const leadLabel = (...parts) => parts.filter(Boolean).join(' · ');
-const directionLink = (id) => `${BASE}${directionById(id)?.path || `prices.html#${id}`}`;
 const ratingText = site.rating ? `${Number(site.rating.value).toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}` : null;
 const reviewWord = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'отзыв' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'отзыва' : 'отзывов'; };
 
@@ -70,6 +64,19 @@ function ContactMap() {
 
 function Brand() {
   return <a className="brand" href={BASE}><img src={`${BASE}assets/big-one-garage-logo.webp`} alt="The Big One Garage" width={299} height={170} /></a>;
+}
+
+function BodyServices() {
+  return <nav className="body-services" aria-label="Кузовные работы">
+    {bodyServices.map(direction =>
+      <a key={direction.slug} href={BASE + direction.path}>
+        {direction.photo?.thumb && <img src={`${BASE}assets/${direction.photo.thumb}`} width={160} height={120} alt="" decoding="async" />}
+        <h2>{direction.catalogTitle}<ArrowUpRight size={22} aria-hidden="true" /></h2>
+        {rowsOf(direction).filter(row => row.homeLabel).map(row =>
+          <span key={row.name}>{row.homeLabel}<strong>{row.price}</strong></span>
+        )}
+      </a>)}
+  </nav>;
 }
 
 function Messengers({ className = '' }) {
@@ -201,6 +208,9 @@ function useLead(service, selectedWork) {
 
 function LeadForm({ service = '', selectedWork = false }) {
   const [visit, setVisit] = useState('');
+  const bodywork = bodyServices.some(item => service === item.name || service.startsWith(item.name + ' — '));
+  const example = bodywork ? 'Например, появилась ржавчина на правой задней арке'
+    : selectedWork ? 'Например, год выпуска или двигатель' : 'Например, стучит спереди на кочках';
   const { status, error, submit, setCaptchaToken, captchaAttempt, resetCaptcha } = useLead(leadLabel(service, visit && `удобно: ${visit.toLowerCase()}`), selectedWork && service);
   if (status === 'success') return <div className="success" role="status"><CheckCircle size={36} weight="light" /><h3>Заявка отправлена</h3><p>Перезвоним по указанному номеру.</p><a href={phone}>Если вопрос срочный: {phoneLabel}</a></div>;
   return <form onSubmit={submit} className="lead-form">
@@ -212,7 +222,7 @@ function LeadForm({ service = '', selectedWork = false }) {
       <label>Модель<input name="model" maxLength={50} required /></label>
     </div>
     <label>{selectedWork ? <>Комментарий <span className="optional">необязательно</span></> : 'Что нужно сделать или что беспокоит?'}
-      <textarea name="message" placeholder={selectedWork ? 'Например, год выпуска или двигатель' : 'Например, стучит спереди на кочках'} maxLength={2000} rows={selectedWork ? 2 : 3} required={!selectedWork} />
+      <textarea name="message" placeholder={example} maxLength={2000} rows={selectedWork ? 2 : 3} required={!selectedWork} />
     </label>
     <details className="lead-extra">
       <summary>Время визита и госномер <span>необязательно</span><CaretDown size={18} /></summary>
@@ -238,8 +248,11 @@ function LeadForm({ service = '', selectedWork = false }) {
 
 function Consultation({ service }) {
   const [showForm, setShowForm] = useState(false);
+  const guide = (whatsappUrl || telegramUrl || maxUrl) && bodyServices.find(item => item.name === service)?.photoGuide;
   return <div className="consultation">
-    {!showForm && <><p className="consultation-intro">Расскажите, что случилось с машиной. Обсудим работу и стоимость — записываться сразу не обязательно.</p>
+    {!showForm && <><p className="consultation-intro">{guide
+      ? `Для предварительной оценки отправьте фото в мессенджер. ${guide}`
+      : 'Расскажите, что случилось с машиной. Обсудим работу и стоимость — записываться сразу не обязательно.'}</p>
     <a className="consultation-phone" href={phone}><Phone size={22} /><span>{phoneLabel}<small>{hoursText()}</small></span><ArrowUpRight size={19} /></a>
     <Messengers /></>}
     <div className={`consultation-request${showForm ? ' is-form' : ''}`}>
@@ -385,21 +398,23 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
 
     <main id="main" className={home ? 'home-page' : undefined}>{page.type === 'legal' ? <PersonalData document={page.document} photoCredits={photoCredits} />
       : page.type === 'prices' ? <ServiceCatalog onSelect={ask} />
-      : page.type === 'direction' ? <DirectionPrices direction={page.direction} onSelect={ask} contact={contact} /> : <>
-      <section className="hero wrap">
-        <div className="hero-copy">
+      : page.type === 'direction' ? <DirectionPrices direction={page.direction} onSelect={ask} contact={contact}
+          messengers={(whatsappUrl || telegramUrl || maxUrl) ? <Messengers /> : null} /> : <>
+      <section className="hero">
+        <WorkshopVideo />
+        <div className="hero-copy wrap">
           {site.rating && <a className="hero-rating" href="#reviews"><Star size={18} weight="fill" /><b>{ratingText}</b><span>{site.rating.count} {reviewWord(site.rating.count)} на Яндекс Картах</span></a>}
           <p className="hero-location">Автосервис на Соколиной Горе</p>
           <h1>Ремонт и обслуживание автомобилей</h1>
-          <p className="hero-intro">Диагностика, ремонт и сварка кузова. Работы и цену согласуем заранее.</p>
+          <p className="hero-intro">Варим пороги, днище и арки. Красим отдельные детали и весь кузов. По фото подскажем примерную стоимость ремонта.</p>
           <div className="hero-actions">
             <button className="button primary" onClick={() => ask('', true)}>Консультация<ArrowUpRight size={20} /></button>
             <a className="button secondary" href={`${BASE}prices.html`}>Услуги и цены</a>
           </div>
           <a className="hero-address" href={maps} target="_blank" rel="noreferrer"><MapPin size={20} /><span>{address}<OpenStatus /></span><ArrowUpRight size={16} /></a>
         </div>
-        <Photo className="hero-photo" name="hero" full={1254} width={1254} height={1254} sizes="(max-width: 759px) calc(100vw - 32px), (max-width: 1300px) 50vw, 620px" alt="Механик за работой в автомобильной мастерской — иллюстрация" priority />
       </section>
+      <div className="featured-work wrap"><BodyServices /></div>
 
       <nav className="home-proof wrap" id="trust" aria-label="Мастерская и отзывы">
         <a href="#about">Фото мастерской <ArrowRight size={16} aria-hidden="true" /></a>
@@ -410,7 +425,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         <Heading title="Услуги и цены" link={<a className="heading-link" href={`${BASE}prices.html`}>Все услуги<ArrowRight size={18} /></a>} />
         <form className="finder-search" action={`${BASE}prices.html`} method="get" role="search">
           <MagnifyingGlass size={20} /><label className="sr-only" htmlFor="finder-q">Найти работу и цену</label>
-          <input id="finder-q" name="q" type="search" placeholder="Колодки или стук" enterKeyHint="search" />
+          <input id="finder-q" name="q" type="search" placeholder="Покраска, пороги, ТО" enterKeyHint="search" />
           <button className="button secondary" type="submit">Найти</button>
         </form>
         <div className="symptom-shortcuts" id="problems">
@@ -419,11 +434,9 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
             <a href={`${BASE}${directionBySlug(slug).path}`}>{label}<ArrowRight size={16} aria-hidden="true" /></a>
           </li>)}</ul>
         </div>
-        <div className="service-grid">{mainServices.map(({ id, title, text, image }) => {
-          const direction = directionById(id);
-          return <a className="service-card" key={id} href={directionLink(id)}>
-            <span className="service-card-photo"><img src={`${BASE}assets/service-${image}.webp`} width={512} height={320} alt="" loading="lazy" decoding="async" /></span>
-            <div className="service-card-copy"><h3>{title || direction.catalogTitle}</h3><p>{text}</p>
+        <div className="service-grid">{mainServices.map(direction => {
+          return <a className="service-card" key={direction.id} href={BASE + direction.path}>
+            <div className="service-card-copy"><h3>{direction.catalogTitle}</h3><p>{direction.catalogDescription}</p>
               <p className="home-service-price"><strong>{direction.from ? `от ${direction.from.toLocaleString('ru-RU')} ₽` : 'После осмотра'}</strong>{direction.priceFor && <span>{direction.priceFor}</span>}</p>
               <ArrowRight size={18} aria-hidden="true" />
             </div>

@@ -1,8 +1,31 @@
 import http from 'node:http';
+import {createReadStream} from 'node:fs';
+import {pipeline} from 'node:stream/promises';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import nodemailer from 'nodemailer';
+
+// Mobile players can probe the first bytes before requesting the rest of the MP4.
+async function serveVideo(req, res, path, size) {
+  const headers = {'Content-Type':'video/mp4', 'Accept-Ranges':'bytes', 'Cache-Control':'public, max-age=3600',
+    'X-Content-Type-Options':'nosniff', 'Referrer-Policy':'strict-origin-when-cross-origin'};
+  const range = req.method === 'GET' && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  let start = 0, end = size - 1;
+  if (range && (range[1] || range[2])) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+    if (start > end) {
+      res.writeHead(416, {...headers, 'Content-Range': `bytes */${size}`});
+      return res.end();
+    }
+    headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  }
+  headers['Content-Length'] = end - start + 1;
+  res.writeHead(headers['Content-Range'] ? 206 : 200, headers);
+  if (req.method === 'HEAD' || !size) return res.end();
+  await pipeline(createReadStream(path, {start, end}), res);
+}
 
 export function createApp({env=process.env,sendMail,now=Date.now}={}){
  const base='/' + (env.SITE_BASE_PATH || '/big-site/').replace(/^\/+|\/+$/g,'') + '/';
@@ -51,6 +74,7 @@ export function createApp({env=process.env,sendMail,now=Date.now}={}){
    const relative=decodeURIComponent(url.pathname.slice(prefix.length))||'index.html';const path=resolve(root,relative);
    if(!path.startsWith(root+sep)||relative.split('/').some(p=>p.startsWith('.')))return json(res,404,{error:'Страница не найдена.'});
    const info=await stat(path);if(!info.isFile())return json(res,404,{error:'Страница не найдена.'});
+   if(extname(path)==='.mp4')return await serveVideo(req,res,path,info.size);
    const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.json':'application/json; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'};
    res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Cache-Control':extname(path)==='.html'?'no-cache':'public, max-age=3600'});res.end(req.method==='HEAD'?undefined:await readFile(path));
   }catch(error){if(!res.headersSent)json(res,error.code==='ENOENT'?404:500,{error:'Не удалось обработать запрос.'});else res.end();}

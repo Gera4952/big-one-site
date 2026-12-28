@@ -5,6 +5,10 @@ import test from 'node:test';
 
 const root = process.env.SEO_BUILD_DIR || 'dist/client';
 const read = file => readFile(path.join(root, file), 'utf8');
+const bodywork = [
+  { route: 'uslugi/svarochnye-raboty.html', start: 'от 2 500 ₽', count: 12 },
+  { route: 'uslugi/pokraska-avtomobilya.html', start: 'от 4 500 ₽', count: 6 },
+];
 
 test('each sitemap address has its own complete, indexable HTML document', async () => {
   const sitemap = await read('sitemap.xml');
@@ -38,6 +42,46 @@ test('each sitemap address has its own complete, indexable HTML document', async
   }
 });
 
+test('the home page has a silent workshop loop, poster and separate mobile video', async () => {
+  const home = await read('index.html');
+  const video = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
+  assert.ok(video);
+  for (const attribute of ['muted', 'loop', 'playsinline']) assert.ok(video.toLowerCase().includes(attribute));
+  assert.match(video, /preload="none"/);
+  const poster = video.match(/poster="\/(assets\/[^"]+\.webp)"/)?.[1];
+  assert.ok(poster && (await readFile(path.join(root, poster))).length);
+  const sources = [...video.matchAll(/<source[^>]*src="\/(assets\/[^"]+\.mp4)"/g)];
+  assert.equal(sources.length, 2);
+  assert.match(sources[0][0], /media="\(max-width:/);
+  const [small, large] = await Promise.all(sources.map(([, file]) => readFile(path.join(root, file))));
+  assert.ok(small.length > 0 && small.length < large.length && large.length < 2 * 1024 * 1024);
+  for (const route of ['prices.html', ...bodywork.map(item => item.route)]) {
+    assert.doesNotMatch(await read(route), /<video\b|\.mp4"/);
+  }
+});
+
+test('bodywork pages use workshop photos, lighter thumbnails and their own share images', async () => {
+  const home = await read('index.html');
+  const catalog = await read('prices.html');
+  const site = home.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const previews = new Set();
+  for (const route of ['index.html', ...bodywork.map(item => item.route)]) {
+    const html = await read(route);
+    const preview = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(preview && !previews.has(preview), route);
+    previews.add(preview);
+    assert.ok(preview.startsWith(site), route);
+    const file = preview.slice(site.length);
+    assert.ok((await readFile(path.join(root, file))).length, file);
+    if (route === 'index.html') continue;
+    const photo = html.match(/class="direction-photo"><img src="\/(assets\/garage-[^"]+)\.webp"[^>]+alt="[^"]+"/)?.[1];
+    assert.ok(photo, route);
+    const thumb = `${photo}-thumb.webp`;
+    for (const page of [home, catalog]) assert.ok(page.includes(`src="/${thumb}"`), thumb);
+    assert.ok((await readFile(path.join(root, thumb))).length > 0, thumb);
+  }
+});
+
 test('service pages have crawlable content, linked prices and a consultation button', async () => {
   const catalog = await read('prices.html');
   const home = await read('index.html');
@@ -56,9 +100,10 @@ test('service pages have crawlable content, linked prices and a consultation but
     assert.match(html, /class="direction-lead"/, route);
     assert.match(html, /class="service-starting-price"><strong>от /, route);
     const photo = html.match(/<figure class="direction-photo"><img src="\/(assets\/[^"]+\.webp)"/);
+    if (bodywork.some(item => item.route === route)) assert.match(html, /id="photo-estimate"/, route);
     assert.ok(photo, `${route} must have a service image`);
-    assert.doesNotMatch(html, /Иллюстрация к услуге/, route);
     assert.ok((await readFile(path.join(root, photo[1]))).length > 0, photo[1]);
+    assert.doesNotMatch(html, /Иллюстрация к услуге/, route);
     assert.match(html, /href="#direction-prices"/, route);
     assert.match(html, /id="direction-prices"/, route);
     assert.match(html, /Консультация/, route);
@@ -67,6 +112,46 @@ test('service pages have crawlable content, linked prices and a consultation but
     const related = [...html.matchAll(/href="\/(uslugi\/[a-z0-9-]+\.html)"/g)];
     assert.ok(related.length >= 2, route);
     for (const [, target] of related) assert.ok(routes.includes(target), `${route} → ${target}`);
+  }
+});
+
+test('bodywork prices, questions and links agree across the home page, catalog and search markup', async () => {
+  const clean = text => text.replaceAll('<!-- -->', '').replace(/\s+/g, ' ');
+  const home = clean(await read('index.html')).match(/<nav class="body-services".*?<\/nav>/)?.[0];
+  assert.ok(home);
+  const catalog = clean(await read('prices.html'));
+  const sitemap = await read('sitemap.xml');
+  for (const { route, start, count } of bodywork) {
+    const html = clean(await read(route));
+    const content = html.match(/<main\b.*?<\/main>/)[0];
+    const link = `href="/${route}"`;
+    assert.ok(sitemap.includes(`/${route}</loc>`));
+    const examples = home.split(link)[1].split('</a>')[0];
+    assert.ok(examples.includes(`<strong>${start}</strong>`));
+    const prices = [...examples.matchAll(/<strong>([^<]+)<\/strong>/g)];
+    assert.equal(prices.length, 2);
+    for (const [, price] of prices) assert.ok(content.includes(`<strong>${price}</strong>`));
+    const startingPrice = `class="service-starting-price"><strong>${start}</strong>`;
+    assert.ok(catalog.split(link)[1].split('</a>')[0].includes(startingPrice));
+    assert.ok(content.includes(startingPrice));
+    assert.ok(content.includes(`href="/${bodywork.find(other => other.route !== route).route}"`));
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const offers = ld.find(item => item['@type'] === 'Service').hasOfferCatalog.itemListElement;
+    const rows = [...content.matchAll(/class="price-work"[^>]*><span>([^<]+)<\/span><strong>от ([\d ]+) ₽<\/strong>/g)];
+    assert.equal(rows.length, count);
+    assert.equal(offers.length, count);
+    rows.forEach(([, name, price], index) => {
+      const { itemOffered, priceSpecification } = offers[index];
+      assert.ok(itemOffered.name.endsWith(name), name);
+      assert.equal(priceSpecification.priceCurrency, 'RUB');
+      assert.equal(priceSpecification.minPrice, Number(price.replaceAll(' ', '')), name);
+    });
+    const questions = ld.find(item => item['@type'] === 'FAQPage').mainEntity;
+    assert.equal(questions.length, 4);
+    for (const question of questions) {
+      assert.ok(content.includes(`<summary>${question.name}`));
+      assert.ok(content.includes(`<p>${question.acceptedAnswer.text}</p>`));
+    }
   }
 });
 

@@ -40,21 +40,19 @@ const categoriesWithPages = catalog.categories.map(category => {
   return { ...category, slug, h1 };
 });
 
-const bodyRepairs = ['Сварка и ремонт порогов', 'Сварка и ремонт днища', 'Сварка колёсных арок', 'Устранение сквозной коррозии кузова'];
 const individualServices = [
   ['modal-412248', 'tehnicheskoe-obsluzhivanie', 'Техническое обслуживание автомобиля'],
   ['modal-412250', 'diagnostika-avtomobilya', 'Диагностика автомобиля'],
-  ['modal-412277', 'svarochnye-raboty', 'Сварка порогов и днища'],
+  ['modal-412277', 'svarochnye-raboty', 'Сварка порогов, днища и арок'],
+  ['body-paint', 'pokraska-avtomobilya', 'Покраска автомобиля'],
   ['modal-412276', 'shumoizolyatsiya', 'Шумоизоляция автомобиля'],
   ['modal-412278', 'antikor', 'Антикоррозийная обработка днища'],
   ['modal-412312', 'avtozvuk', 'Установка автозвука'],
   ['modal-423919', 'himchistka-salona', 'Химчистка салона'],
 ].map(([id, slug, h1]) => {
   const service = catalog.services.find(item => item.sourceId === id);
-  const welding = slug === 'svarochnye-raboty';
-  const rows = [{ name: welding ? 'Мелкие сварочные работы' : service.name, price: service.price }];
-  if (welding) rows.push(...bodyRepairs.map(name => ({ name, price: 'После осмотра' })));
-  return { id, name: service.name, slug, h1, groups: [{ name: '', rows }] };
+  const groups = service.groups.length ? service.groups : [{ name: '', rows: [{ name: service.name, price: service.price }] }];
+  return { id, name: service.name, slug, h1, groups };
 });
 
 export const directions = [...categoriesWithPages, ...individualServices].map(direction => {

@@ -55,7 +55,7 @@ function structuredData() {
         { tag: "link", attrs: { rel: "icon", type: "image/png", sizes: "120x120", href: `${base}favicon-120.png` }, injectTo: "head" },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }, injectTo: "head" },
         { tag: "meta", attrs: { property: "og:url", content: url }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:image", content: `${url}og-image.jpg` }, injectTo: "head" },
+        { tag: "meta", attrs: { property: "og:image", content: data.image }, injectTo: "head" },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" }, injectTo: "head" },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" }, injectTo: "head" },
         { tag: "meta", attrs: { property: "og:locale", content: "ru_RU" }, injectTo: "head" },

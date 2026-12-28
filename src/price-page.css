@@ -30,6 +30,8 @@
 .catalog-section, .catalog-grid > li { scroll-margin-top: 68px; }
 .catalog-service { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: start; gap: 10px; height: 100%; padding: 10px; border-radius: var(--radius); background: var(--surface); }
 .catalog-service img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface-2); }
+.catalog-symbol { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); color: var(--red-text); background: var(--red-soft); }
+.catalog-result-heading .catalog-symbol { width: 64px; flex: none; }
 .catalog-service h3 { font-size: clamp(16px, 2.1vw, 19px); line-height: 1.25; text-wrap: initial; overflow-wrap: anywhere; }
 .catalog-service-copy > p { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .catalog-service-arrow { margin-top: 2px; }
@@ -122,6 +124,65 @@
 .price-instruction { margin-top: 6px; font-size: 14px; }
 .price-work:target { background: var(--surface-2); box-shadow: inset 3px 0 var(--red-text); }
 
+/* Body repairs are quoted by panel or repair area. */
+.bodywork-page .direction-hero h1 { font-size: clamp(31px, 4vw, 56px); line-height: 1.05; }
+.bodywork-page .direction-hero { grid-template-columns: 1fr; gap: 22px; }
+.bodywork-page .direction-photo { max-width: none; }
+.bodywork-page .direction-photo img { aspect-ratio: 5 / 2; object-position: 50% 40%; }
+.bodywork-page .direction-hero .service-starting-price { margin-top: 20px; }
+.bodywork-page .direction-hero .service-starting-price strong { color: var(--text); font-size: 22px; }
+.bodywork-page .direction-body { border-top: 1px solid var(--line-strong); padding-top: 12px; }
+.bodywork-page .price-groups { gap: 28px; }
+.bodywork-page .price-group h3 { margin-top: 0; font-size: clamp(19px, 2vw, 23px); font-weight: 550; line-height: 1.2; color: var(--text); }
+.bodywork-page .price-group p { margin-bottom: 14px; }
+.bodywork-page .price-work strong { max-width: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bodywork-page .price-work:target, .bodywork-page .price-group:target .price-table { border-color: var(--red-text); }
+.bodywork-page .price-group, .photo-estimate { scroll-margin-top: 16px; }
+.work-index { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 10px 0; }
+.work-index a {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 44px; color: var(--red-text);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); font-size: 15px;
+}
+.work-index a:hover { text-decoration-color: currentColor; }
+.bodywork-page .direction-contact { display: grid; align-content: start; padding: clamp(16px, 1.6vw, 22px); gap: 16px; }
+.bodywork-page .direction-contact h2 { font-size: 21px; display: flex; gap: 8px; align-items: center; }
+.bodywork-page .direction-contact p { font-size: 15px; }
+.photo-estimate { padding-bottom: 20px; border-bottom: 1px solid var(--line-strong); }
+.photo-estimate h2 svg { color: var(--red-text); }
+.photo-estimate .messengers { margin: 14px 0 10px; grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap: 8px; }
+.photo-estimate .messenger { padding-inline: 6px; gap: 5px; font-size: 14px; }
+.photo-estimate small { display: block; line-height: 1.4; color: var(--muted); }
+.bodywork-page .direction-contact .direction-actions { margin-top: 0; }
+.bodywork-faq details { border-bottom: 1px solid var(--line); }
+.bodywork-faq summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; cursor: pointer; font-weight: 500; list-style: none; }
+.bodywork-faq summary::-webkit-details-marker { display: none; }
+.bodywork-faq summary svg { color: var(--red-text); }
+.bodywork-faq details[open] summary svg { transform: rotate(180deg); }
+.bodywork-faq details p { padding-bottom: 18px; }
+@media (min-width: 760px) {
+  .bodywork-page .direction-hero .button { padding-inline: clamp(12px, 1.5vw, 20px); }
+}
+@media (min-width: 880px) {
+  .bodywork-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 32%); column-gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .bodywork-page .breadcrumbs, .bodywork-page .other-directions { grid-column: 1 / -1; }
+  .bodywork-page .direction-body { display: contents; }
+  .bodywork-page .direction-content { border-top: 1px solid var(--line-strong); padding-top: 12px; }
+  .bodywork-page .direction-contact { grid-column: 2; grid-row: 2 / 4; position: sticky; top: calc(var(--header-height) + 20px); margin-top: 4px; }
+  .bodywork-page .direction-contact .direction-actions { display: grid; width: 100%; }
+  .work-index a[href="#photo-estimate"] { display: none; }
+}
+@media (min-width: 880px) and (max-height: 720px) {
+  .bodywork-page .direction-contact { position: static; }
+}
+@media (max-width: 759px) {
+  .bodywork-page .direction-hero { padding-bottom: 24px; }
+  .bodywork-page .direction-hero .button { flex: 1 1 auto; padding-inline: 8px; gap: 5px; }
+  .bodywork-page .price-group p, .bodywork-page .direction-content p { font-size: 15px; }
+  .bodywork-page .price-work { padding-inline: 10px; gap: 6px; }
+  .bodywork-page .price-work > span, .bodywork-page .price-work > strong { font-size: 14px; }
+  .bodywork-page .direction-content .price-instruction { font-size: 13px; }
+}
+
 
 .price-work > svg { color: var(--muted); }
 .price-expander .price-search { max-width: 440px; }
@@ -145,7 +206,7 @@
 .catalog-full-price { white-space: normal; }
 @media (max-width: 359px) {
   .catalog-works a { gap: 5px; }
-  .catalog-works a strong { font-size: 13px; max-width: 9ch; }
+  .catalog-works a strong { font-size: 13px; }
 }
 
 /* On desktop the contact actions stay beside the long price list. */

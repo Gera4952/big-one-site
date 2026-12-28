@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, CaretDown, MapPin, MagnifyingGlass, Phone, X } from '@phosphor-icons/react';
+import { ArrowRight, ArrowUpRight, Camera, CarProfile, CaretDown, MapPin, MagnifyingGlass, PaintBucket, Phone, X } from '@phosphor-icons/react';
 import { directionBySlug, rowsOf, works } from '../seo.js';
 import { serviceCatalog, symptomRoutes } from '../data/service-catalog.js';
 import '../price-page.css';
@@ -14,6 +14,14 @@ const searchForms = [
   [/^диск(?:а|и|ов|ом|у|е)?$/, 'диск'],
   [/^гофр(?:а|ы|у|ой|е)$/, 'гофра'],
   [/^замен(?:а|ы|у|ить|ой|е)$/, 'замена'],
+  [/^порог(?:а|и|ов|е|ам|ами)?$/, 'порог'],
+  [/^арк(?:а|у|и|е|ой|ах|ами)$|^арок$/, 'арка'],
+  [/^бампер(?:а|ов|ы|е)?$/, 'бампер'],
+  [/^двер(?:ь|и|ей|цу|ка|ку)$/, 'дверь'],
+  [/^крыл(?:а|о|ьев|у|е)$/, 'крыло'],
+  [/^(?:по|о)?крас(?:ка|ить|ки|ку)$/, 'покраска'],
+  [/^(?:сварк[аиу]|(?:пере|за)вар(?:ить|ка|ки|ку))$/, 'сварка'],
+  [/^авто(?:мобил(?:ь|я|е|ей))?$/, 'авто'],
 ];
 const searchTerms = text => (normalize(text).match(/[a-zа-я0-9]+/g) || []).map(word =>
   searchForms.find(([pattern]) => pattern.test(word))?.[1] || word
@@ -21,7 +29,7 @@ const searchTerms = text => (normalize(text).match(/[a-zа-я0-9]+/g) || []).map
 function matchesTerms(text, terms) {
   if (!terms.length) return true;
   const words = searchTerms(text);
-  return terms.every(term => words.some(word => /^r\d+$/.test(term) ? word === term : word.includes(term)));
+  return terms.every(term => words.some(word => term === 'то' || /^r\d+$/.test(term) ? word === term : word.includes(term)));
 }
 const workId = (groupIndex, rowIndex) => `work-${groupIndex + 1}-${rowIndex + 1}`;
 
@@ -37,6 +45,13 @@ function StartingPrice({ direction }) {
     <strong>{direction.from ? `от ${direction.from.toLocaleString('ru-RU')} ₽` : 'После осмотра'}</strong>
     {direction.priceFor && <> <span>{direction.priceFor}</span></>}
   </p>;
+}
+
+function CatalogThumbnail({ direction }) {
+  const file = direction.photo?.thumb || direction.photo?.file || (direction.image && `service-${direction.image}.webp`);
+  if (file) return <img src={`${BASE}assets/${file}`} width={96} height={72} alt="" loading="lazy" decoding="async" />;
+  const Icon = direction.slug === 'pokraska-avtomobilya' ? PaintBucket : CarProfile;
+  return <span className="catalog-symbol" aria-hidden="true"><Icon size={34} weight="light" /></span>;
 }
 
 function matchingService(direction, terms) {
@@ -75,11 +90,12 @@ function DirectionPriceList({ direction, onSelect, priceList }) {
 
   const list = <div className="price-groups">{groups.map(group => {
     const groupName = group.name.replace(/:\s*$/, '');
-    return <div className="price-group" key={group.groupIndex}>
+    return <div className="price-group" id={group.anchor} key={group.groupIndex}>
       {groupName && <h3>{groupName}</h3>}
+      {group.description && <p>{group.description}</p>}
       <div className="price-table">{group.rows.map(row => {
         const name = workName(row.name);
-        const work = [...new Set([direction.name, groupName, name].filter(Boolean))].join(' — ');
+        const work = [...new Set([direction.name, group.anchor ? '' : groupName, name].filter(Boolean))].join(' — ');
         return <button type="button" key={row.id} className="price-work" id={row.id}
           onClick={() => onSelect(work, false, true)} aria-label={`${name}: ${row.price}. Уточнить цену`}>
           <span>{name}</span><strong>{row.price}</strong><ArrowUpRight size={15} aria-hidden="true" />
@@ -146,10 +162,9 @@ export function ServiceCatalog({ onSelect }) {
       <ul className="catalog-grid" role="list">
         {section.services.map(({ direction, matches, symptom: suggestion }) => {
           const url = BASE + direction.path;
-          const image = direction.photo?.file || `service-${direction.image}.webp`;
           if (matches) return <li className="catalog-result" key={direction.id} id={direction.id}>
             <div className="catalog-result-heading">
-              <img src={`${BASE}assets/${image}`} width={96} height={72} alt="" loading="lazy" decoding="async" />
+              <CatalogThumbnail direction={direction} />
               <h3>{direction.catalogTitle}</h3>
             </div>
             <ul className="catalog-works">
@@ -164,7 +179,7 @@ export function ServiceCatalog({ onSelect }) {
           </li>;
           return <li key={direction.id} id={direction.id}>
             <a className="catalog-service" href={url}>
-              <img src={`${BASE}assets/${image}`} width={96} height={72} alt="" loading="lazy" decoding="async" />
+              <CatalogThumbnail direction={direction} />
               <div className="catalog-service-copy">
                 <h3>{suggestion?.next || direction.catalogTitle}</h3>
                 <p>{direction.catalogDescription}</p>
@@ -186,7 +201,7 @@ export function ServiceCatalog({ onSelect }) {
   </section>;
 }
 
-export function DirectionPrices({ direction, onSelect, contact }) {
+export function DirectionPrices({ direction, onSelect, contact, messengers }) {
   const priceList = useRef(null);
   useEffect(() => {
     const hash = location.hash;
@@ -196,9 +211,11 @@ export function DirectionPrices({ direction, onSelect, contact }) {
     if (row) row.scrollIntoView({ behavior: 'instant', block: 'start' });
   }, []);
   const related = direction.related.map(directionBySlug);
-  const media = direction.photo || { file: `service-${direction.image}.webp`, alt: '' };
+  const media = direction.photo || (direction.image && { file: `service-${direction.image}.webp`, alt: '' });
   const consult = () => onSelect(direction.name, true);
-  return <article className="price-page direction-page wrap">
+  const sections = direction.groups.filter(group => group.anchor);
+  const photoEstimate = direction.photoGuide && messengers;
+  return <article className={`price-page direction-page wrap${direction.photoGuide ? ' bodywork-page' : ''}`}>
     <nav className="breadcrumbs" aria-label="Хлебные крошки">
       <a href={BASE}>Главная</a><span aria-hidden="true">/</span><a href={`${BASE}prices.html`}>Все услуги</a>
       <span className="breadcrumb-current-separator" aria-hidden="true">/</span><span aria-current="page">{direction.name}</span>
@@ -214,15 +231,19 @@ export function DirectionPrices({ direction, onSelect, contact }) {
           <a className="button secondary" href="#direction-prices" onClick={() => { if (priceList.current) priceList.current.open = true; }}>Смотреть цены</a>
         </div>
       </div>
-      <figure className="direction-photo">
-        <img src={`${BASE}assets/${media.file}`} width={512} height={320} alt={media.alt} decoding="async" />
-      </figure>
+      {media && <figure className="direction-photo">
+        <img src={`${BASE}assets/${media.file}`} width={512} height={320} alt={media.alt} decoding="async" fetchPriority="high" />
+      </figure>}
     </header>
     <div className="direction-body">
       <div className="direction-content">
         <section id="direction-prices">
           <h2>{direction.priceHeading || 'Работы и цены'}</h2>
           <p>{direction.priceNote || 'Точную стоимость согласуем перед ремонтом.'}</p>
+          {sections.length > 0 && <nav className="work-index" aria-label="Перейти к ценам">
+            {sections.map(group => <a key={group.anchor} href={`#${group.anchor}`}>{group.label}</a>)}
+            {photoEstimate && <a href="#photo-estimate"><Camera size={17} aria-hidden="true" />Оценка по фото</a>}
+          </nav>}
           <p className="price-instruction">Нажмите на работу, чтобы уточнить цену для вашей машины.</p>
           <DirectionPriceList direction={direction} onSelect={onSelect} priceList={priceList} />
         </section>
@@ -234,10 +255,22 @@ export function DirectionPrices({ direction, onSelect, contact }) {
           <h2>{direction.question}</h2>
           <p>{direction.answer}</p>
         </section>}
+        {direction.questions && <section className="bodywork-faq">
+          <h2>Частые вопросы</h2>
+          <div className="faq-list">{direction.questions.map(([question, answer]) =>
+            <details key={question}><summary>{question}<CaretDown size={19} aria-hidden="true" /></summary><p>{answer}</p></details>
+          )}</div>
+        </section>}
       </div>
       <section className="direction-contact">
+        {photoEstimate && <div className="photo-estimate" id="photo-estimate">
+          <h2><Camera size={22} aria-hidden="true" />Оценка по фото</h2>
+          <p>{direction.photoGuide}</p>
+          {messengers}
+          <small>По снимкам назовём примерную цену. Точную согласуем после осмотра.</small>
+        </div>}
         <div>
-          <h2>Стоимость и время визита</h2>
+          <h2>{photoEstimate ? 'Запись на осмотр' : 'Стоимость и время визита'}</h2>
           <p><a href={contact.maps} target="_blank" rel="noreferrer">{contact.address}</a>{contact.hours && <> · {contact.hours.toLowerCase()}</>}</p>
         </div>
         <div className="direction-actions">

@@ -16,7 +16,9 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Local-only delivery; user publishes through Git. Initial base path /big-site/, configurable to /.
 - Leads go to the service email thebigonegarage@bk.ru via server SMTP, never simulated success.
 - Reviews use Yandex organization 152908357603 with original-source link. Show a dark carousel of attributed review summaries on the home page, with three cards on desktop and a link to all Yandex Maps reviews.
-- Hero keeps the generated illustration (owner's choice, 2026-10-20), not a photograph of the actual business. Real owner-supplied photos: workshop-* and body-* in «Как мы работаем», entrance-* in contacts.
+- On the home page, highlight «Сварка кузова» and «Покраска автомобиля» with direct links and prices from services.json. Welding starts at 2 500 ₽ for a small sill patch. Other bodywork prices follow the owner's Avito listings.
+- Use real photographs only for new content. Prefer the owner's workshop stills in the home page links, service catalog, service pages and share previews. Keep the workshop photo in «Как проходит ремонт». The current paint page shows work at the bumper and wheel arch. Replace that picture when a photo of the actual paintwork is available.
+- The home page uses the owner's welding footage as a muted, looping background. Keep the pause control, the still poster for reduced motion or data saving, and the two price examples for each featured service.
 
 - Emphasize service for all vehicle makes, models and years; use symptom-based entry points and plain-language explanations before the detailed price list.
 
@@ -30,7 +32,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 - Mobile layout uses readable text, quiet separators and clear actions for prices and contact. Prefer plain lists over repeated card grids, and keep decorative labels and effects out of the reading flow.
 
-- Prefer real photographs of a credible service operation or a recognizable stage of the repair. Verify what the image shows and its reuse terms. Use the actual workshop photos where they fit and keep photo credits in the privacy policy (privacy.html), including author, source, license links and the cropping notice. Policy and consent pages stay accessible but use noindex and are excluded from sitemap.xml. For generated illustrations, prefer tight crops of the tool and part, appropriate protective equipment, and as few visible hands as the scene needs. Service page images have no visible caption.
+- Verify what a photograph shows and its reuse terms. Use the actual workshop photos where they fit and keep third-party photo credits in the privacy policy (privacy.html), including author, source, license links and the cropping notice. Policy and consent pages stay accessible but use noindex and are excluded from sitemap.xml. Service page images have no visible caption.
 
 - Use the service logo from Big One CRM and align the header with the shared content width. Prefer warm graphite, a single red accent, shop photos, and simple dividers.
 

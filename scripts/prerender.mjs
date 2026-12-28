@@ -26,7 +26,7 @@ const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').r
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 const amount = (price) => Number(String(price).replace(/\D/g, '')) || 0;
 
-function page({ file, route, title, description, ld = [], noindex = false }) {
+function page({ file, route, title, description, preview, ld = [], noindex = false }) {
   const url = siteUrl + file.replace(/(^|\/)index\.html$/, '');
   let html = template
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
@@ -35,6 +35,7 @@ function page({ file, route, title, description, ld = [], noindex = false }) {
     .replace(/(<meta property="og:description" content=")[^"]*/, (_, start) => start + escape(description))
     .replace(/(<link rel="canonical" href=")[^"]*/, (_, start) => start + escape(url))
     .replace(/(<meta property="og:url" content=")[^"]*/, (_, start) => start + escape(url))
+    .replace(/(<meta property="og:image" content=")[^"]*/, (tag, start) => preview ? start + escape(siteUrl + 'assets/' + preview) : tag)
     .replace('</head>', () => `${noindex ? '<meta name="robots" content="noindex, follow">' : ''}${ld.map(jsonLd).join('')}</head>`);
   const body = render(base + route);
   if (body.length < 2000) throw new Error(`Prerender of ${file} produced almost no content`);
@@ -54,6 +55,7 @@ const serviceData = (direction) => ({
   url: siteUrl + direction.path,
   name: direction.h1,
   description: direction.lead,
+  ...(direction.photo?.file && { image: siteUrl + 'assets/' + direction.photo.file }),
   provider: { '@id': siteUrl + '#garage' },
   areaServed: { '@type': 'City', name: 'Москва' },
   hasOfferCatalog: {
@@ -67,11 +69,15 @@ const serviceData = (direction) => ({
   },
 });
 
+const faqData = questions => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: questions.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
 const urls = [];
 urls.push(page({
   file: 'index.html', route: '',
   ...searchMetadata.home,
-  ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  ld: [faqData(faq)],
 }));
 urls.push(page({
   file: 'prices.html', route: 'prices.html',
@@ -81,9 +87,10 @@ urls.push(page({
 for (const direction of directions) {
   const metadata = searchMetadata[direction.slug];
   urls.push(page({
-    file: direction.path, route: direction.path,
+    file: direction.path, route: direction.path, preview: direction.preview,
     title: `${metadata.title} | Big One Garage`, description: metadata.description,
-    ld: [breadcrumbs([['Главная', siteUrl], ['Все услуги', siteUrl + 'prices.html'], [direction.name, siteUrl + direction.path]]), serviceData(direction)],
+    ld: [breadcrumbs([['Главная', siteUrl], ['Все услуги', siteUrl + 'prices.html'], [direction.name, siteUrl + direction.path]]),
+      serviceData(direction), ...(direction.questions ? [faqData(direction.questions)] : [])],
   }));
 }
 
