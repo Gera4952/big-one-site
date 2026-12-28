@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircl
 import { ServiceCatalog, DirectionPrices, CatalogThumbnail } from './components/FullPriceList.jsx';
 import { WorkshopVideo } from './components/WorkshopVideo.jsx';
 import { BodyGuide } from './components/BodyGuide.jsx';
+import { TopicIcon } from './components/TopicIcon.jsx';
 import { symptomRoutes } from './data/service-catalog.js';
 import { PersonalData } from './components/PersonalData.jsx';
 import { consentVersion, personalDataPages } from './personal-data.js';
@@ -21,7 +22,8 @@ const address = 'Москва, 9-я улица Соколиной Горы, 8, �
 const contact = { phone, phoneLabel, address, maps, hours: hoursText() };
 const mapWidget = 'https://yandex.ru/map-widget/v1/org/the_big_one_garage/152908357603/';
 const trustIcons = { shield: ShieldCheck, eye: Eye, handshake: Handshake, card: CreditCard, chat: ChatCircleDots, star: Star, list: ListChecks, wrench: Wrench, clock: Clock };
-const photoCredits = directions.filter(({ photo }) => photo?.credit);
+const photoCredits = directions.flatMap(({ id, catalogTitle, photo, detailPhoto }) =>
+  [photo, detailPhoto].filter(image => image?.credit).map(image => ({ id: id + image.file, catalogTitle, photo: image })));
 const bodyServices = ['svarochnye-raboty', 'pokraska-avtomobilya'].map(directionBySlug);
 const featuredServices = ['svarochnye-raboty', 'tehnicheskoe-obsluzhivanie'].map(directionBySlug);
 const canSendPhoto = Boolean(whatsappUrl || telegramUrl || maxUrl);
@@ -215,7 +217,7 @@ function useLead(service, selectedWork) {
   return { status, error, submit, setCaptchaToken, captchaAttempt, resetCaptcha };
 }
 
-function LeadForm({ service = '', selectedWork = false }) {
+function LeadForm({ service = '', selectedWork = false, initialMessage = '' }) {
   const [visit, setVisit] = useState('');
   const bodywork = bodyServices.some(item => service === item.name || service.startsWith(item.name + ' — '));
   const example = bodywork ? 'Например, появилась ржавчина на правой задней арке'
@@ -223,7 +225,7 @@ function LeadForm({ service = '', selectedWork = false }) {
   const { status, error, submit, setCaptchaToken, captchaAttempt, resetCaptcha } = useLead(leadLabel(service, visit && `удобно: ${visit.toLowerCase()}`), selectedWork && service);
   if (status === 'success') return <div className="success" role="status"><CheckCircle size={36} weight="light" /><h3>Заявка отправлена</h3><p>Перезвоним по указанному номеру.</p><a href={phone}>Если вопрос срочный: {phoneLabel}</a></div>;
   return <form onSubmit={submit} className="lead-form">
-    {service && <p className="selected-service">{service}</p>}
+    {service && !initialMessage && <p className="selected-service">{service}</p>}
     <div className="lead-fields-grid">
       <label>Имя<input name="name" autoComplete="given-name" maxLength={80} required /></label>
       <label>Телефон<PhoneInput label /></label>
@@ -231,7 +233,7 @@ function LeadForm({ service = '', selectedWork = false }) {
       <label>Модель<input name="model" maxLength={50} required /></label>
     </div>
     <label>{selectedWork ? <>Комментарий <span className="optional">необязательно</span></> : 'Что нужно сделать или что беспокоит?'}
-      <textarea name="message" placeholder={example} maxLength={2000} rows={selectedWork ? 2 : 3} required={!selectedWork} />
+      <textarea name="message" defaultValue={initialMessage} placeholder={example} maxLength={2000} rows={selectedWork ? 2 : 3} required={!selectedWork} />
     </label>
     <details className="lead-extra">
       <summary>Время визита и госномер <span>необязательно</span><CaretDown size={18} /></summary>
@@ -255,22 +257,23 @@ function LeadForm({ service = '', selectedWork = false }) {
   </form>;
 }
 
-function Consultation({ service, selectedWork }) {
+function Consultation({ service, selectedWork, symptom }) {
   // Mount the captcha only on request and keep the draft when switching to the phone.
   const [formState, setFormState] = useState('unopened');
   const showForm = formState === 'open';
   const guide = canSendPhoto && bodyServices.find(item => item.name === service || service.startsWith(item.name + ' — '))?.photoGuide;
-  const draft = guide ? `Здравствуйте! Подскажите, пожалуйста, стоимость по фото. Интересует услуга «${service}».`
+  const draft = symptom ? `Здравствуйте! Нужна консультация. ${symptom}. Подскажите, с чего начать проверку?`
+    : guide ? `Здравствуйте! Подскажите, пожалуйста, стоимость по фото. Интересует услуга «${service}».`
     : selectedWork ? `Здравствуйте! Хочу уточнить стоимость и время визита. ${service}.` : '';
   return <div className="consultation">
-    {!showForm && <>{selectedWork && <p className="selected-service">{service}</p>}<p className="consultation-intro">{guide
+    {!showForm && <>{(selectedWork || symptom) && <p className="selected-service">{symptom || service}</p>}<p className="consultation-intro">{guide
       ? `Для предварительной оценки отправьте фото в мессенджер. ${guide}`
       : 'Расскажите, что случилось с машиной. Обсудим работу и стоимость — записываться сразу не обязательно.'}</p>
     <a className="consultation-phone" href={phone}><Phone size={22} /><span>{phoneLabel}<small>{hoursText()}</small></span><ArrowUpRight size={19} /></a>
     <Messengers className={guide ? 'photo-chat' : ''} draft={draft} /></>}
     <div className={`consultation-request${showForm ? ' is-form' : ''}`}>
       <button className="text-link" type="button" aria-expanded={showForm} aria-controls="consultation-form" onClick={() => setFormState(showForm ? 'hidden' : 'open')}>{showForm ? 'Вернуться к телефону и мессенджерам' : 'Удобнее, чтобы мы перезвонили?'}<CaretDown size={18} /></button>
-      <div id="consultation-form" hidden={!showForm}>{formState !== 'unopened' && <LeadForm service={service} selectedWork={selectedWork} />}</div>
+      <div id="consultation-form" hidden={!showForm}>{formState !== 'unopened' && <LeadForm service={service} selectedWork={selectedWork} initialMessage={symptom} />}</div>
     </div>
   </div>;
 }
@@ -411,7 +414,12 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
     setMenu(false);
     menuButton.current?.focus();
   };
-  const ask = (service = '', consultation = false, selectedWork = false) => { setMenu(false); setModal({ service, consultation, selectedWork }); window.dispatchEvent(new CustomEvent('bigone:lead-open', { detail: { service } })); };
+  const openLead = settings => {
+    setMenu(false);
+    setModal(settings);
+    window.dispatchEvent(new CustomEvent('bigone:lead-open', { detail: { service: settings.service } }));
+  };
+  const ask = (service = '', consultation = false, selectedWork = false) => openLead({ service, consultation, selectedWork });
   const nav = [['#reviews', 'Отзывы'], ['#about', 'Как работаем'], ['#contacts', 'Контакты']];
   return <>
     <a className="skip" href="#main">Перейти к содержанию</a>
@@ -461,12 +469,17 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
           <input id="finder-q" name="q" type="search" placeholder="Пороги, ТО, колодки…" enterKeyHint="search" />
           <button className="button secondary" type="submit">Найти</button>
         </form>
-        <div className="symptom-shortcuts" id="problems">
-          <h3>Если знаете только симптом</h3>
-          <ul>{symptomRoutes.map(({ label, slug }) => <li key={slug}>
-            <a href={`${BASE}${directionBySlug(slug).path}`}>{label}<ArrowRight size={16} aria-hidden="true" /></a>
+        <section className="symptom-shortcuts" id="problems" aria-labelledby="symptom-heading">
+          <h3 id="symptom-heading">Если знаете только симптом</h3>
+          <p>Выберите, что беспокоит, чтобы задать вопрос мастеру.</p>
+          <ul>{symptomRoutes.map(({ label, slug, icon }) => <li key={slug}>
+            <button type="button" aria-haspopup="dialog" onClick={() => openLead({ service: 'Консультация', symptom: label, consultation: true })}>
+              <TopicIcon name={icon} />
+              <span>{label}</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </button>
           </li>)}</ul>
-        </div>
+        </section>
         <div className="service-grid">{mainServices.map(direction => {
           return <a className="service-card" key={direction.id} href={BASE + direction.path}>
             <div className="service-thumb"><CatalogThumbnail direction={direction} /></div>
@@ -527,7 +540,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
     <footer className="site-footer"><div className="wrap footer-grid">
       <div className="footer-brand"><Brand /></div>
       <div className="footer-col"><b>Контакты</b><a href={phone}>{phoneLabel}</a>{hoursText() && <span>{hoursText()}</span>}<a href={maps} target="_blank" rel="noreferrer">{address}</a><a href="mailto:thebigonegarage@bk.ru">thebigonegarage@bk.ru</a></div>
-      <div className="footer-col"><b>Разделы</b><a href={`${BASE}prices.html`}>Все услуги</a>{nav.map(([hash, label]) => <a key={hash} href={`${home ? '' : BASE}${hash}`}>{label}</a>)}</div>
+      <div className="footer-col"><b>Разделы</b><a href={`${BASE}prices.html`}>Все услуги</a><a href={BASE + directionBySlug('avtoelektrika').path}>Автоэлектрика</a>{nav.map(([hash, label]) => <a key={hash} href={`${home ? '' : BASE}${hash}`}>{label}</a>)}</div>
       {(whatsappUrl || telegramUrl || maxUrl || vkUrl) && <div className="footer-col"><b>Мы на связи</b>{whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>}{telegramUrl && <a href={telegramUrl} target="_blank" rel="noreferrer">Telegram</a>}{maxUrl && <a href={maxUrl} target="_blank" rel="noreferrer">MAX</a>}{vkUrl && <a href={vkUrl} target="_blank" rel="noreferrer">ВКонтакте</a>}<a href={`${maps}reviews/`} target="_blank" rel="noreferrer">Отзывы на Яндекс Картах</a></div>}
       <div className="footer-legal">
         <span>© {new Date().getFullYear()} The Big One Garage</span>
@@ -536,7 +549,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
     </div></footer>
 
     {modal && <Dialog title={modal.selectedWork ? 'Уточнить стоимость работы' : modal.consultation ? 'Задать вопрос мастеру' : 'Оставить заявку'} onClose={() => setModal(null)}>
-      {modal.consultation ? <Consultation key={modal.service} service={modal.service} selectedWork={modal.selectedWork} /> : <LeadForm key={modal.service} service={modal.service} selectedWork={modal.selectedWork} />}
+      {modal.consultation ? <Consultation key={modal.symptom || modal.service} {...modal} /> : <LeadForm key={modal.service} service={modal.service} selectedWork={modal.selectedWork} />}
     </Dialog>}
   </>;
 }

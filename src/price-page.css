@@ -216,3 +216,11 @@
   .direction-contact { position: sticky; top: calc(var(--header-height) + 20px); }
   .direction-contact .direction-actions { display: grid; width: 100%; }
 }
+
+.wiring-check { display: grid; gap: 18px; align-items: center; }
+.wiring-check img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.wiring-check p { font-size: 15px; }
+@media (min-width: 700px) {
+  .wiring-check { grid-template-columns: 36% 1fr; gap: 24px; }
+  .wiring-check img { height: 100%; object-fit: cover; }
+}

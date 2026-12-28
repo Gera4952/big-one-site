@@ -1,10 +1,30 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { repairGuide } from '../src/data/repair-picker.js';
+import { repairGuide, electricalMatch } from '../src/data/repair-picker.js';
+import { normalize } from '../src/catalog-search.js';
 
 const catalog = JSON.parse(await readFile(new URL('../src/data/services.json', import.meta.url), 'utf8'));
 const category = (id, slug) => ({ ...catalog.categories.find(d => d.id === id), slug });
+
+test('electrical symptoms link to the same check and quote a current price', () => {
+  const electrical = structuredClone(category('modal-413086', 'avtoelektrika'));
+  const rows = electrical.groups.flatMap(group => group.rows);
+  const symptoms = repairGuide(electrical).choices.flatMap(group => group.symptoms);
+  assert.equal(symptoms.length, 12);
+  assert.equal(new Set(symptoms.map(s => s.id)).size, symptoms.length);
+  for (const { label, id, hint, example } of symptoms) {
+    assert.ok(hint && example.caption);
+    assert.equal(electricalMatch(normalize(label))?.anchor, `symptom-${id}`, label);
+    assert.equal(example.price, rows.find(row => row.name === example.name).price);
+  }
+  assert.equal(electricalMatch('замена лампы'), undefined);
+  const starter = rows.find(row => row.name === 'Стартер (ремонт)');
+  starter.price = 'от 6 250 ₽';
+  assert.equal(repairGuide(electrical).choices[0].symptoms[0].example.price, starter.price);
+  starter.name = 'Нет в прайсе';
+  assert.throws(() => repairGuide(electrical), /Стартер/);
+});
 
 test('welding choices follow price changes and a missing quote cannot silently point to another work', () => {
   const welding = { ...catalog.services.find(d => d.sourceId === 'modal-412277'), slug: 'svarochnye-raboty' };

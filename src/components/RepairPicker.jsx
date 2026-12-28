@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, CaretDown, Check, Minus, Plus } from '@phosphor-icons/react';
 import { TopicIcon } from './TopicIcon.jsx';
 import { repairGuide } from '../data/repair-picker.js';
@@ -70,6 +70,56 @@ function vehicleOptions(choices) {
   }));
 }
 
+function ElectricalPicker({ guide, onSelect }) {
+  const { choices } = guide;
+  const [selected, select] = useState(choices[0].symptoms[0]);
+  const active = choices.find(group => group.symptoms.includes(selected));
+  const { label, hint, example } = selected;
+  useEffect(() => {
+    function fromCatalog() {
+      if (!location.hash.startsWith('#symptom-')) return;
+      const match = choices.flatMap(group => group.symptoms).find(item => `#symptom-${item.id}` === location.hash);
+      if (match) {
+        select(match);
+        document.getElementById('podbor')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }
+    fromCatalog();
+    window.addEventListener('hashchange', fromCatalog);
+    return () => window.removeEventListener('hashchange', fromCatalog);
+  }, [choices]);
+
+  return <div className="electrical-panel">
+    <div className="electrical-groups" role="group" aria-label="Где возникла проблема">
+      {choices.map(group => <button type="button" key={group.label} aria-pressed={group === active}
+        onClick={() => { if (group !== active) select(group.symptoms[0]); }}>
+        <TopicIcon name={group.symbol} />{group.label}
+      </button>)}
+    </div>
+    <div className="picker-panel">
+      {choices.map(group => <div key={group.label} className="electrical-options" role="group" aria-label={group.label} hidden={group !== active}>
+        {group.symptoms.map(item => <button type="button" key={item.id} aria-pressed={item === selected}
+          onClick={() => select(item)}>
+          <span>{item.label}</span><Check weight="bold" aria-hidden="true" size={17} />
+        </button>)}
+      </div>)}
+      <div className="picker-output">
+        <div key={selected.id} aria-live="polite" aria-atomic="true">
+          <h3>Что проверим</h3>
+          <p className="picker-hint">{hint}</p>
+          <small>Пример цены, если работа понадобится</small>
+          <button type="button" className="picker-quote" onClick={() => onSelect(`Автоэлектрика — ${label} — ${example.caption}`, true, true)}>
+            <span>{example.caption}</span><strong>{example.price}</strong><ArrowUpRight aria-hidden="true" size={17} />
+          </button>
+        </div>
+        <button className="button primary" type="button" onClick={() => onSelect(`Автоэлектрика — ${label}`, true, true)}>
+          Спросить автоэлектрика<ArrowUpRight size={18} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </div>;
+}
+
 export function RepairPicker({ direction, onSelect, priceList }) {
   const [guide] = useState(() => repairGuide(direction));
   const [choices] = useState(() => guide?.mode === 'vehicle' ? vehicleOptions(guide.choices) : guide?.choices);
@@ -100,7 +150,7 @@ export function RepairPicker({ direction, onSelect, priceList }) {
         Весь прайс<ArrowDown size={16} aria-hidden="true" />
       </a>
     </div>
-    <div className="picker-panel">
+    {mode === 'electrical' ? <ElectricalPicker guide={guide} onSelect={onSelect} /> : <div className="picker-panel">
       <div className="picker-input">
         {mode === 'vehicle'
           ? <PartSelector areas={choices} area={choice} pick={setChoice} label={title} />
@@ -125,6 +175,6 @@ export function RepairPicker({ direction, onSelect, priceList }) {
         </div>
         <small>Нажмите на цену, чтобы задать вопрос мастеру.</small>
       </div>
-    </div>
+    </div>}
   </section>;
 }

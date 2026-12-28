@@ -19,7 +19,7 @@ export const serviceCatalog = [
       { slug: 'remont-podveski', searchAliases: 'ремонт подвески', description: 'Амортизаторы, рычаги, сайлентблоки и ступицы.', quote: { row: 'Диагностика подвески' } },
       { slug: 'remont-tormozov', searchAliases: 'ремонт тормозов ремонт тормозной системы', description: 'Колодки, диски, суппорты и тормозная жидкость.', quote: { row: 'Диагностика тормозной системы', label: 'Проверка тормозной системы' } },
       { slug: 'remont-dvigatelya', searchAliases: 'ремонт двигателя', description: 'Ремень и цепь ГРМ, течи масла, замер компрессии.', quote: { row: 'Осмотр двигателя' } },
-      { slug: 'avtoelektrika', description: 'Аккумулятор, стартер, генератор и проводка.', quote: { row: 'Осмотр наружного освещения', label: 'Проверка наружного освещения' } },
+      { slug: 'avtoelektrika', description: 'Проверка запуска и зарядки, ремонт проводки, стартера и света.', searchAliases: 'автоэлектрик диагностика электрики автоэлектрики аккумулятор акб генератор предохранитель фары дворники', quote: { row: 'Ремонт электропроводки' } },
       { slug: 'rulevoe-upravlenie', searchAliases: 'ремонт рулевого управления', description: 'Рулевая рейка, тяги, наконечники и гидроусилитель.', quote: { row: 'Наконечник рулевой - замена', label: 'Замена рулевого наконечника' } },
       { slug: 'remont-transmissii', searchAliases: 'ремонт трансмиссии', description: 'Коробка передач, сцепление и приводы.', quote: { row: 'Осмотр трансмиссии' } },
       { slug: 'otoplenie-i-ohlazhdenie', searchAliases: 'ремонт отопления и охлаждения', description: 'Печка, радиаторы, термостат, помпа и утечки антифриза.', quote: { row: 'Осмотр системы охлаждения' } },
@@ -44,8 +44,8 @@ export const serviceCatalog = [
 
 // Symptom shortcuts point to a first check, not to a diagnosis.
 export const symptomRoutes = [
-  { slug: 'remont-podveski', label: 'Стучит на кочках', next: 'Диагностика подвески', pattern: /(?:стук|стуч)[а-я]*.*(?:кочк|неровност|подвеск|спереди|сзади)/u },
-  { slug: 'diagnostika-avtomobilya', label: 'Горит Check Engine', next: 'Диагностика автомобиля', pattern: /check\s*engine|горит\s+чек|загорелся\s+чек/u },
-  { slug: 'remont-tormozov', label: 'Скрежет при торможении', next: 'Проверка тормозной системы', pattern: /(?:скрежет|скрип|вибраци|бь[её]т).*тормож/u },
-  { slug: 'avtoelektrika', label: 'Не заводится', next: 'Проверка запуска и питания', pattern: /не\s+(?:заводи[тл]ся|запускается|крутит\s+стартер)|стартер\s+не\s+крутит/u },
+  { slug: 'remont-podveski', label: 'Стучит на кочках', icon: 'RoadHorizon', next: 'Диагностика подвески', pattern: /(?:стук|стуч)[а-я]*.*(?:кочк|неровност|подвеск|спереди|сзади)/u },
+  { slug: 'diagnostika-avtomobilya', label: 'Горит Check Engine', icon: 'Engine', next: 'Диагностика автомобиля', pattern: /check\s*engine|горит\s+чек|загорелся\s+чек/u },
+  { slug: 'remont-tormozov', label: 'Скрежет при торможении', icon: 'Disc', next: 'Проверка тормозной системы', pattern: /(?:скрежет|скрип|вибраци|бь[её]т).*тормож/u },
+  { slug: 'avtoelektrika', label: 'Не заводится', icon: 'CarBattery', next: 'Проверка запуска и питания', pattern: /не\s+(?:заводи[тл]ся|запускается|крутит\s+стартер)|стартер\s+не\s+крутит/u },
 ];

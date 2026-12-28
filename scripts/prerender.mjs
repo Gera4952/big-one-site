@@ -3,7 +3,7 @@
    the home page, the full price list and one page per direction, each with its own title,
    description, canonical address and structured data; then writes sitemap.xml and robots.txt.
    Every address comes from site.json → siteUrl, so moving to another domain is one edit there. */
-import { searchMetadata } from '../src/data/search-metadata.js';
+import { searchMetadata, serviceAreas } from '../src/data/search-metadata.js';
 import { cards } from './share-cards.mjs';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -45,10 +45,11 @@ function shareTags(file, url, title, description) {
   const image = siteUrl + imagePath;
   const alt = `${card.heading.replace(/\n/g, ' ')}. ${card.alt}`;
   const tags = {
-    'og:type': 'website', 'og:site_name': 'Big One Garage', 'og:locale': 'ru_RU',
-    'og:url': url, 'og:title': title, 'og:description': description,
-    'og:image': image, 'og:image:type': 'image/jpeg', 'og:image:width': '1200',
+    'og:title': title, 'og:type': 'website', 'og:url': url, 'og:description': description,
+    'og:image': image, ...(image.startsWith('https://') && { 'og:image:secure_url': image }),
+    'og:image:type': 'image/jpeg', 'og:image:width': '1200',
     'og:image:height': '630', 'og:image:alt': alt,
+    'og:site_name': 'Big One Garage', 'og:locale': 'ru_RU',
     'twitter:card': 'summary_large_image', 'twitter:title': title,
     'twitter:description': description, 'twitter:image': image, 'twitter:image:alt': alt,
   };
@@ -57,11 +58,12 @@ function shareTags(file, url, title, description) {
   ).join('\n    ');
 }
 
-function page({ file, route, title, description, ld = [], noindex = false }) {
+function page({ file, route, title, description, keywords, ld = [], noindex = false }) {
   const url = siteUrl + file.replace(/(^|\/)index\.html$/, '');
+  const keywordTag = keywords ? `\n    <meta name="keywords" content="${escape(keywords)}">` : '';
   let html = template
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>\n    ${shareTags(file, url, title, description)}`)
-    .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + escape(description))
+    .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${escape(description)}">${keywordTag}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, (_, start) => start + escape(url))
     .replace('</head>', () => `${noindex ? '<meta name="robots" content="noindex, follow">' : ''}${ld.map(jsonLd).join('')}</head>`);
   const body = render(base + route);
@@ -84,7 +86,7 @@ const serviceData = (direction) => ({
   description: direction.lead,
   image: siteUrl + 'assets/' + cards[direction.slug].file,
   provider: { '@id': siteUrl + '#garage' },
-  areaServed: { '@type': 'City', name: 'Москва' },
+  areaServed: serviceAreas,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: direction.name,
@@ -120,6 +122,7 @@ for (const direction of directions) {
   urls.push(page({
     file: direction.path, route: direction.path,
     title: `${metadata.title} | Big One Garage`, description,
+    keywords: metadata.keywords,
     ld: [breadcrumbs([['Главная', siteUrl], ['Все услуги', siteUrl + 'prices.html'], [direction.name, siteUrl + direction.path]]),
       serviceData(direction), ...(direction.questions ? [faqData(direction.questions)] : [])],
   }));
@@ -150,7 +153,7 @@ if (existsSync(notFound)) {
     `${tag}\n<meta name="description" content="${escape(description)}">\n${shareTags('404.html', siteUrl + '404.html', title, description)}`);
   // The same Metrika counter as on the other pages, so visits to missing addresses are counted too.
   const counter = template.match(/<script type="text\/javascript">[\s\S]*?mc\.yandex\.ru\/metrika[\s\S]*?<\/script>/)?.[0];
-  if (counter && !html.includes('mc.yandex.ru/metrika')) html = html.replace('<head>', () => `<head>\n${counter}`);
+  if (counter && !html.includes('mc.yandex.ru/metrika')) html = html.replace('</head>', () => `${counter}\n</head>`);
   writeFileSync(notFound, html);
 }
 console.log(`Prerendered ${urls.length + Object.keys(personalDataPages).length} pages (${urls.length} indexable), sitemap.xml and robots.txt for ${siteUrl}`);

@@ -104,3 +104,36 @@
   .picker-quote:hover svg { transform: translate(2px, -2px); }
   .picker-topics button:hover svg:first-child { transform: translateY(-3px); }
 }
+
+.electrical-panel { border-radius: 14px; border: 1px solid var(--line-strong); background: var(--surface); }
+.electrical-groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-bottom: 1px solid var(--line); padding: 8px; gap: 6px; }
+.electrical-groups button, .electrical-options button {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 500; line-height: 1.35; text-align: left;
+}
+.electrical-groups button { justify-content: center; background: var(--surface-2); border: 1px solid transparent; }
+.electrical-groups svg { width: 23px; height: 23px; color: var(--muted); }
+.electrical-groups button[aria-pressed=true] { border-color: var(--red-text); background: var(--red-soft); }
+.electrical-groups [aria-pressed=true] svg { color: var(--red-text); }
+.electrical-panel .picker-panel { border: 0; }
+.electrical-options { padding: 12px; border-bottom: 1px solid var(--line); }
+.electrical-options button { width: 100%; justify-content: space-between; padding: 10px; }
+.electrical-options button[aria-pressed=true] { color: var(--red-text); background: var(--red-soft); }
+.electrical-options button[aria-pressed=false] svg { visibility: hidden; }
+.electrical-panel .picker-output { align-content: start; }
+.electrical-panel .picker-output h3 { margin-bottom: 6px; }
+.electrical-panel .picker-output small { margin-top: 0; }
+.electrical-panel .picker-quote { border: 0; }
+.electrical-panel .button { font-size: 15px; padding: 12px; min-height: 46px; margin-top: 8px; }
+@container (min-width: 560px) {
+  .electrical-groups { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@container (min-width: 660px) {
+  .electrical-panel .picker-panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .electrical-options { border-bottom: 0; border-right: 1px solid var(--line); padding: 18px 12px; }
+  .electrical-options button { min-height: 56px; }
+  .electrical-panel .picker-output { grid-template-rows: 1fr auto; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .electrical-groups button:hover, .electrical-options button:hover { color: var(--red-text); background: #393531; }
+}

@@ -31,6 +31,9 @@ test('each sitemap address has its own complete, indexable HTML document', async
     assert.doesNotMatch(markup, /<meta name="robots" content="[^"]*noindex/i);
     const title = markup.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = markup.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    const keywords = markup.match(/<meta name="keywords" content="([^"]+)"/)?.[1];
+    assert.match(keywords, /Соколин.+ Гор.+, .+Измайлово, .+Гольяново$/, url);
+    assert.doesNotMatch(markup.split('<body')[1], /Измайлов|Гольянов/i, url);
     assert.ok(title && !titles.has(title), url);
     assert.ok(description && !descriptions.has(description), url);
     titles.add(title); descriptions.add(description);
@@ -46,6 +49,13 @@ test('each sitemap address has its own complete, indexable HTML document', async
   }
 });
 
+test('home symptoms offer consultation dialogs without navigating to a service', async () => {
+  const block = (await read('index.html')).match(/<section class="symptom-shortcuts"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(block);
+  assert.equal([...block.matchAll(/<button\b[^>]*aria-haspopup="dialog"/g)].length, 4);
+  assert.doesNotMatch(block, /<a\b/);
+});
+
 test('each page has a complete static link preview before CSS and a distinct 1200 × 630 JPEG', async () => {
   const urls = [...(await read('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   const origin = urls[0];
@@ -58,7 +68,7 @@ test('each page has a complete static link preview before CSS and a distinct 120
     const meta = key => {
       const values = tags.filter(([, name]) => name === key);
       assert.equal(values.length, 1, `${file}: ${key}`);
-      assert.ok(values[0].index < head.indexOf('<style>'), `${file}: late ${key}`);
+      assert.ok(values[0].index < head.search(/<(?:style|script)\b/), `${file}: late ${key}`);
       return values[0][2];
     };
     const title = meta('og:title'), description = meta('og:description');
@@ -78,6 +88,8 @@ test('each page has a complete static link preview before CSS and a distinct 120
     }
     const asset = 'assets/share/' + path.basename(file, '.html') + '.jpg';
     assert.equal(meta('og:image'), new URL(asset, origin).href);
+    if (origin.startsWith('https://')) assert.equal(meta('og:image:secure_url'), meta('og:image'));
+    assert.ok(Buffer.byteLength(head.slice(0, head.indexOf('property="og:image"'))) < 2048, file);
     assert.equal(meta('og:image:type'), 'image/jpeg');
     assert.equal(meta('og:image:width'), '1200');
     assert.equal(meta('og:image:height'), '630');

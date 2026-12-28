@@ -576,22 +576,43 @@ input[aria-invalid=true] { border-color: #ff7a73 !important; }
 .home-page > .promo + .about { border-top: 0; }
 
 
-/* Proof and symptom links stay simple, with room for a touch target. */
 .home-proof { display: flex; flex-wrap: wrap; column-gap: 24px; padding-bottom: 12px; }
-.home-proof a, .symptom-shortcuts a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-size: 14px; }
+.home-proof a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-size: 14px; }
 .home-proof a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
-.home-proof a svg, .symptom-shortcuts a svg { color: var(--red-text); }
-.symptom-shortcuts { margin-block: 12px 14px; max-width: 640px; }
-.symptom-shortcuts h3 { text-wrap: initial; font-size: 15px; letter-spacing: 0; }
-.symptom-shortcuts ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; padding: 0; margin: 6px 0 0; }
-.symptom-shortcuts a { justify-content: space-between; border-bottom: 1px solid var(--line); padding-block: 4px; }
-@media (min-width: 960px) {
-  .home-page .services { display: grid; grid-template-columns: 1fr 1.05fr; gap: 0 clamp(24px, 4vw, 60px); }
-  .services .section-heading, .services .service-grid { grid-column: 1 / -1; }
-  .services .finder-search { align-self: start; margin-top: 30px; }
-  .services .symptom-shortcuts { margin-top: 0; }
+.home-proof a svg, .home-proof a:hover { color: var(--red-text); }
+
+.services .finder-search { max-width: none; }
+/* A symptom opens a consultation, independently of the service search. */
+.symptom-shortcuts {
+  margin-bottom: 12px; padding: clamp(14px, 1.6vw, 22px);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px;
 }
-.home-proof a:hover, .symptom-shortcuts a:hover { color: var(--red-text); }
+.symptom-shortcuts h3 { font-size: clamp(19px, 1.65vw, 23px); font-weight: 600; }
+.symptom-shortcuts p { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.symptom-shortcuts ul { list-style: none; display: grid; gap: 8px; padding: 0; margin: 16px 0 0; }
+.symptom-shortcuts button {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  width: 100%; min-height: 54px; height: 100%; padding: 10px 12px; border-radius: var(--radius);
+  background: var(--surface-2); border: 1px solid var(--line); text-align: left;
+  font-size: clamp(15px, 1.18vw, 16px); font-weight: 500; line-height: 1.3;
+}
+.symptom-shortcuts button > svg:first-child { color: var(--red-text); width: 24px; height: 24px; }
+.symptom-shortcuts button > svg:last-child { color: var(--muted); }
+.symptom-shortcuts button:is(:focus-visible, :active) { border-color: var(--red-text); background: var(--red-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .symptom-shortcuts button:hover { background: var(--red-soft); border-color: var(--red-text); }
+  .symptom-shortcuts button:hover > svg:last-child { color: var(--red-text); }
+}
+@media (min-width: 620px) {
+  .symptom-shortcuts ul { grid-template-columns: 1.1fr 1fr; }
+}
+@media (min-width: 1040px) {
+  .home-page .services { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); column-gap: clamp(28px, 4vw, 64px); }
+  .services .section-heading { align-self: end; }
+  .services .finder-search { align-self: start; margin-bottom: 0; }
+  .services .symptom-shortcuts { grid-column: 2; grid-row: 1 / 3; margin-bottom: 0; }
+  .services .service-grid { grid-column: 1 / -1; margin-top: 12px; }
+}
 .workshop-notes { display: grid; gap: 8px; padding: 0; list-style: none; }
 .workshop-notes li { display: flex; gap: 8px; }
 .workshop-notes svg { flex: none; color: var(--red-text); }
@@ -602,8 +623,4 @@ input[aria-invalid=true] { border-color: #ff7a73 !important; }
   .home-proof a { gap: 5px; }
   .home-proof a svg { width: 13px; }
   .home-page > .services { padding-top: 28px; }
-}
-@media (max-width: 359px) {
-  .symptom-shortcuts ul { gap: 0 10px; }
-  .symptom-shortcuts a { font-size: 13px; }
 }

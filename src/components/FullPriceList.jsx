@@ -4,6 +4,7 @@ import { directionBySlug, rowsOf, works } from '../seo.js';
 import { serviceCatalog, symptomRoutes } from '../data/service-catalog.js';
 import { matchingService, normalize, queryTerms, matchesTerms, workId } from '../catalog-search.js';
 import { RepairPicker } from './RepairPicker.jsx';
+import { electricalMatch } from '../data/repair-picker.js';
 import '../price-page.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -90,7 +91,8 @@ export function ServiceCatalog({ onSelect }) {
   }
 
   const terms = queryTerms(query);
-  const symptom = symptomRoutes.find(({ pattern }) => pattern.test(normalize(query)));
+  const normalized = normalize(query);
+  const symptom = electricalMatch(normalized) || symptomRoutes.find(({ pattern }) => pattern.test(normalized));
   const sections = catalogSections.map(section => ({
     ...section, services: section.services.map(direction => symptom
       ? direction.slug === symptom.slug ? { direction, symptom } : null
@@ -131,7 +133,7 @@ export function ServiceCatalog({ onSelect }) {
             <a className="text-link catalog-full-price" href={`${url}#direction-prices`}>Все работы по услуге <ArrowRight size={16} aria-hidden="true" /></a>
           </li>;
           return <li key={direction.id} id={direction.id}>
-            <a className="catalog-service" href={url}>
+            <a className="catalog-service" href={suggestion?.anchor ? `${url}#${suggestion.anchor}` : url}>
               <CatalogThumbnail direction={direction} />
               <div className="catalog-service-copy">
                 <h3>{suggestion?.next || direction.catalogTitle}</h3>
@@ -193,6 +195,14 @@ export function DirectionPrices({ direction, onSelect, contact, messengers }) {
     <div className="direction-body">
       <div className="direction-content">
         <RepairPicker direction={direction} onSelect={onSelect} priceList={priceList} />
+        {direction.detailPhoto && <section className="wiring-check">
+          <img src={`${BASE}assets/${direction.detailPhoto.file}`} alt={direction.detailPhoto.alt}
+            loading="lazy" decoding="async" width={960} height={640} />
+          <div>
+            <h2>{direction.heading}</h2>
+            <p>{direction.text}</p>
+          </div>
+        </section>}
         <section id="direction-prices">
           <h2>{direction.priceHeading || 'Работы и цены'}</h2>
           <p>{direction.priceNote || 'Точную стоимость согласуем перед ремонтом.'}</p>
@@ -203,7 +213,7 @@ export function DirectionPrices({ direction, onSelect, contact, messengers }) {
           <p className="price-instruction">Нажмите на работу, чтобы уточнить цену для вашей машины.</p>
           <DirectionPriceList direction={direction} onSelect={onSelect} priceList={priceList} />
         </section>
-        {direction.heading && direction.text && <section>
+        {!direction.detailPhoto && direction.heading && direction.text && <section>
           <h2>{direction.heading}</h2>
           <p>{direction.text}</p>
           {workLink && <a className="text-link" href={`${BASE}${directionBySlug(workLink.slug).path}#${workLink.anchor}`}>

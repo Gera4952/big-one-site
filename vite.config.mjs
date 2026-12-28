@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { serviceAreas } from "./src/data/search-metadata.js";
 
 const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -19,7 +20,7 @@ function structuredData() {
         email: "thebigonegarage@bk.ru",
         priceRange: "₽₽",
         address: { "@type": "PostalAddress", streetAddress: "9-я улица Соколиной Горы, 8, стр. 11", postalCode: "105275", addressLocality: "Москва", addressCountry: "RU" },
-        areaServed: "Москва, Соколиная Гора",
+        areaServed: serviceAreas,
         hasMap: "https://yandex.ru/maps/org/the_big_one_garage/152908357603/",
       };
       if (site.hours?.length) data.openingHoursSpecification = site.hours.map(rule => ({ "@type": "OpeningHoursSpecification", dayOfWeek: rule.days.map(day => DAY[day]), opens: rule.open, closes: rule.close }));
@@ -35,9 +36,9 @@ function structuredData() {
       // Ownership codes from Yandex Webmaster and Google Search Console, when set in site.json.
       const verification = [["yandex-verification", site.yandexVerification], ["google-site-verification", site.googleVerification]]
         .filter(([, content]) => content).map(([name, content]) => ({ tag: "meta", attrs: { name, content }, injectTo: "head" }));
-      // Yandex Metrika: the official counter code, first in <head> of every page (site.json → metrikaId).
+      // Leave charset and static preview metadata ahead of analytics scripts.
       const metrika = Number(site.metrikaId) ? [
-        { tag: "script", attrs: { type: "text/javascript" }, injectTo: "head-prepend", children: `
+        { tag: "script", attrs: { type: "text/javascript" }, injectTo: "head", children: `
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();

@@ -73,10 +73,10 @@ dialog { overscroll-behavior-y: contain; }
   .featured-services a:hover .work-thumb img, .service-card:hover .service-thumb img { transform: scale(1.09); }
   .catalog-service:hover img { transform: scale(1.045); }
   .service-card::before, .header nav a::after, .price-work::before { transition: transform .27s var(--ease-out); }
-  :is(.photo-action,.guide-work,.price-work,.catalog-works a,.button,.home-proof a,.symptom-shortcuts a) > svg:last-child,
+  :is(.photo-action,.guide-work,.price-work,.catalog-works a,.button,.home-proof a,.symptom-shortcuts button) > svg:last-child,
   .featured-services h2 svg { transition: transform .24s var(--ease-out); }
-  :is(.button.primary,.guide-work,.price-work):hover > svg:last-child, .featured-services a:hover h2 svg { transform: translate(2px,-2px); }
-  :is(.photo-action,.catalog-works a,.home-proof a,.symptom-shortcuts a):hover > svg:last-child { transform: translateX(3px); }
+  :is(.button.primary,.guide-work,.price-work,.symptom-shortcuts button):hover > svg:last-child, .featured-services a:hover h2 svg { transform: translate(2px,-2px); }
+  :is(.photo-action,.catalog-works a,.home-proof a):hover > svg:last-child { transform: translateX(3px); }
 }
 @keyframes rise-in { from { opacity: .65; transform: translateY(10px); } }
 @keyframes accent-in { from { transform: scaleX(0); } }
