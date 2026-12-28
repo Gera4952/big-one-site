@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Big One Garage · Аудит страниц услуг и поисковые запросы</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#212222;--dim:#605e58;--line:#dcdad4;--red:#a32820;--paper:#f6f5f1}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1140px,92%);margin:auto}
+header{background:#202020;color:#fff;padding:28px 0 35px}
+.brand,.legend,nav,.tools,summary{display:flex;align-items:center;gap:15px}
+.brand,.legend{justify-content:space-between}
+.brand{color:#d1d1cd;font-size:14px}
+.brand strong{color:#fff;border-left:5px solid #f04c41;padding-left:10px;letter-spacing:.06em}
+.stats{display:flex;align-items:center;flex-wrap:wrap;gap:15px;font-size:clamp(16px,1.8vw,21px);margin:0;color:#ebeae8}
+i{height:5px;width:5px;border-radius:50%;background:#fd5547}
+h1,h2,h3,h4,h5{line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.042em;margin:39px 0 13px}
+h2{font-size:clamp(23px,2.5vw,29px);letter-spacing:-.025em}
+h3{color:var(--red);font-size:14px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:17px}
+h4{font-size:20px;margin:24px 0 8px}
+h5{font-size:17px;margin:22px 0 6px}
+p{margin:10px 0 14px}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#601008}
+.dateline,small,.legend,.num,.count,footer,.previous,.source{color:var(--dim);font-size:14px}
+.dateline{padding:25px 0 22px;font-variant-numeric:tabular-nums}
+.overview,.split{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.overview p{margin-top:15px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 8px;font-size:20px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:9px;font-size:22px;color:var(--red)}
+summary:hover{color:var(--red)}
+details[open]>summary:after{content:"−"}
+.method{border-top:1px solid var(--line);margin-top:15px}
+.method summary{font-size:16px;justify-content:space-between;padding:12px 0}
+.note{max-width:850px;padding:0 0 24px}
+.note h3{margin:22px 0 7px}
+.note li{margin:7px 0}
+#services{margin-top:36px;scroll-margin:20px}
+.tools{margin:19px 0 10px;flex-wrap:wrap;gap:8px}
+input,button{font:inherit;font-size:15px;padding:11px 14px;color:inherit;border:1px solid #bbb9b5;border-radius:8px}
+input{flex:1;min-width:200px;background:#fff}
+button{cursor:pointer;background:transparent;font-weight:600}
+#csv{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover,#csv:hover{background:var(--red);border-color:var(--red);color:#fff}
+.legend{margin:10px 0 18px;font-size:13px;flex-wrap:wrap;gap:4px}
+.entry{scroll-margin-top:10px}
+.entry[open]{background:#fff;border-top:3px solid var(--red);margin:0 0 12px}
+.entry[open] summary{padding:20px 28px;border-bottom:1px solid var(--line)}
+.num,.count{font-variant-numeric:tabular-nums;flex-shrink:0}
+.count{margin-left:auto}
+.content{padding:22px 30px 28px}
+nav{font-size:15px;flex-wrap:wrap;gap:6px 19px}
+.issue{max-width:850px;font-size:17px;margin-top:16px}
+.split{grid-template-columns:34fr 66fr;border-top:1px solid var(--line);margin:24px 0;padding:30px 0 0}
+.copy{border-left:1px solid var(--line);padding-left:7%}
+ul{list-style:none;padding:0;margin:0 0 19px}
+.key{padding:5px 0;border-bottom:1px solid #eeede7;font-size:15px}
+.key:first-child{font-weight:650}
+.meta{margin-bottom:16px}
+small{font-size:13px;letter-spacing:.016em}
+.previous{margin:3px 0}
+.next{font-weight:550}
+.space{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+.prices{margin:10px 0 25px;font-size:15px;background:var(--paper);padding:6px 15px;border-radius:8px}
+.prices div{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
+.prices div+div{border-top:1px solid var(--line)}
+.prices dd{white-space:nowrap;margin:0;font-weight:600}
+footer{padding:30px 0 54px}
+@media(max-width:760px){
+.wrap{width:91%}
+.brand{flex-wrap:wrap;font-size:12px;gap:8px}
+.stats{gap:3px 12px;display:grid}
+i{display:none}
+h1{margin-top:26px}
+.overview,.split{display:block}
+.overview h2{margin-top:16px}
+.copy{border:none;padding:0;margin-top:28px}
+.entry[open] summary,summary{padding:16px 10px;gap:8px;font-size:17px}
+summary:after{margin:0}
+.count,.num{font-size:12px}
+.content{padding:16px}
+input{flex-basis:100%;min-width:0;font-size:16px}
+button{font-size:14px;padding:10px}
+.prices{padding:5px 10px;font-size:14px}
+.prices div{flex-wrap:wrap;gap:2px 10px}
+.dateline{padding-bottom:0}
+}
+@media print{
+header{background:white;color:black;padding:0}
+.brand,.brand strong,.stats{color:#212121}
+.wrap{width:100%}
+button,.tools,.back,summary:after,.legend,nav{display:none}
+body{font-size:11pt;background:white}
+.entry{break-before:page}
+.entry::details-content,.method::details-content{display:block;content-visibility:visible}
+.copy,.split{display:block;border:none;padding:0}
+h2,h3,h4,h5,summary{break-after:avoid}
+.prices,p,li{break-inside:avoid}
+}
+</style>
+</head>
+<body><header><div class="wrap"><div class="brand"><strong>BIG ONE GARAGE</strong><span>Москва · Соколиная Гора</span></div>
+<h1>SEO-аудит страниц услуг</h1>
+<p class="stats">19 услуг <i></i> 152 поисковые фразы <i></i> 34 запроса по сварке</p>
+</div></header>
+<main class="wrap">
+<div class="dateline">28 декабря 2026 года &nbsp; / &nbsp; Опубликовано на <a href="https://bigonegarage.ru/" target="_blank" rel="noopener noreferrer">bigonegarage.ru</a> &nbsp; / &nbsp; Версия <a href="https://github.com/Gera4952/big-one-site/commit/0f3d72a719ea4677aa26587ba6c09cda24a07d81" target="_blank" rel="noopener noreferrer">0f3d72a</a></div>
+<div class="overview">
+<div><h2>В первую очередь — сварка кузова</h2>
+<p>По запросу «переварить пороги» клиент может искать цену небольшой вставки или замены сразу двух порогов. В описании для поиска уточнили, что <b>от 2 500 ₽</b> стоит сварка небольшого участка. В прайсе и ответах показаны отдельные цены за один и два наружных порога.</p>
+<p>Сохранили одну страницу с четырьмя разделами и восемью ответами. Из покраски добавили переход к ремонту арок, из антикора — к ремонту пола. Запрос «сварка глушителя» закрепили за выхлопной системой.</p>
+</div>
+<div><h2>Что показала проверка</h2>
+<p>Все 19 адресов услуг из <a href="https://bigonegarage.ru/sitemap.xml" target="_blank" rel="noopener noreferrer">карты сайта</a> вернули HTTP 200 без перенаправлений. У каждой страницы есть один H1 и ссылка canonical на собственный адрес. <a href="https://bigonegarage.ru/robots.txt" target="_blank" rel="noopener noreferrer">Правила robots.txt</a> открывают раздел для обхода.</p>
+<p>На 13 страницах стоял общий заголовок «Работы и цены». Теперь у каждого прайса свой заголовок. В блоках смежных услуг появились ссылки на трансмиссию, выхлоп и охлаждение. Все 357 названий работ и расценки сохранены.</p>
+</div></div>
+<details class="method"><summary><b>Как подбирались запросы и как оценить результат</b></summary>
+<div class="note">
+<h3>Границы анализа</h3>
+<p>Сравнили версии всех 19 страниц до и после публикации. На основном домене содержимое каждой страницы совпало с проверенной сборкой. Доступность адреса ещё не подтверждает его индексацию. Списки ниже составлены по прайсу, формулировкам в московской выдаче и вопросам о работах. Первая строка каждой группы задаёт её тему. Частотность, позиции и переходы не измерялись.</p>
+<h3>Почему у сварки семь групп запросов</h3>
+<p>В выдаче встречаются и <a href="https://niikor.ru/svarka" target="_blank" rel="noopener noreferrer">общая страница кузовной сварки</a>, и отдельные страницы про <a href="https://www.qmotors.ru/service/argonnaja_svarka/svarka-porogov/" target="_blank" rel="noopener noreferrer">пороги</a>, <a href="https://kuzovnoff.ru/uslugi/remont-dnishcha/" target="_blank" rel="noopener noreferrer">днище</a> и <a href="https://afto-kuzov.ru/uslugi/kuzovnoj-remont/arok" target="_blank" rel="noopener noreferrer">арки</a>. Для Big One Garage выделили общие запросы, четыре раздела прайса, отдельную группу про поддомкратники внутри порогов и оценку по фото. На старте оставили один адрес. Отдельную страницу стоит рассмотреть, если по конкретной детали будут показы и появятся собственные примеры ремонта с фото и сметами.</p>
+<h3>Что изменилось для поиска</h3>
+<p>Все 19 Title и Description уже были уникальными. Уточнили вид работы и район, в описания добавили цену конкретной операции. Длина Title в новой версии составляет 45–60 знаков, Description — 133–151. Это параметры сборки. Вид результата зависит от запроса, о чём Яндекс пишет в рекомендациях по <a href="https://yandex.ru/support/webmaster/ru/search-results/title" target="_blank" rel="noopener noreferrer">заголовкам</a> и <a href="https://yandex.ru/support/webmaster/ru/indexing-options/description.html" target="_blank" rel="noopener noreferrer">описаниям</a>. При подготовке текста ориентировались на <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=ru" target="_blank" rel="noopener noreferrer">рекомендации Google о полезном контенте</a>. В текст вошли условия ремонта и расчёта стоимости. Все варианты запросов можно скачать отдельно.</p>
+<h3>Контроль после публикации</h3>
+<ol>
+<li>Зафиксировать дату обновления. В <a href="https://wordstat.yandex.ru/" target="_blank" rel="noopener noreferrer">Вордстате</a> выбрать Москву, проверить спрос отдельно по каждой группе. Учитывать пересечения запросов.</li>
+<li>В Яндекс Вебмастере и Google Search Console проверить индексацию, отправить на переобход в первую очередь сварку, покраску и антикор.</li>
+<li>Сопоставить 28 дней после переобхода с предыдущими 28 днями. По каждому адресу сравнить показы, клики, CTR и позиции по запросам. В Метрике проверить заявки из поиска и клики по телефону, если настроены цели. Для шиномонтажа учесть сезонность.</li>
+<li>При росте показов без кликов проверить текст результата поиска и соответствие цены запросу. Если кликов больше, а обращений нет, проверить путь от прайса до консультации на телефоне.</li></ol>
+</div></details>
+<section id="services"><h2>Карта запросов и тексты</h2>
+<div class="tools"><input type="search" id="query" aria-label="Поиск по услугам и запросам" placeholder="Поиск по услуге или фразе"><button id="toggle">Раскрыть все</button><button id="csv">Все запросы · CSV ↓</button></div>
+<div class="legend"><span id="result" aria-live="polite">Показано 19 из 19</span><span>В каждом разделе первая фраза выделена как основная.</span></div>
+<details class="entry" id="svarochnye-raboty" open>
+<summary><span class="num">01</span><b>Сварка кузова</b><span class="count">34 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">В заголовке страницы перечислялись пороги, днище и арки. Теперь в нём есть общий запрос «сварка кузова автомобиля», а каждая деталь раскрыта в своём разделе. В ответах отдельно указаны цены за один и два порога, обычную и сложную переварку пола.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Вся страница</h4><ul><li class="key">сварка кузова автомобиля в Москве</li>
+<li class="key">сварочные работы по кузову автомобиля</li>
+<li class="key">кузовная сварка Соколиная Гора</li>
+<li class="key">сварка авто ВАО</li>
+<li class="key">цены на сварку кузова автомобиля</li>
+<li class="key">ремонт сквозной коррозии кузова</li></ul></section>
+<section><h4><a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi" target="_blank" rel="noopener noreferrer">Пороги ↗</a></h4><ul><li class="key">замена порогов автомобиля Москва</li>
+<li class="key">переварка порогов цена</li>
+<li class="key">сварка порога автомобиля</li>
+<li class="key">заварить дырку в пороге</li>
+<li class="key">замена обоих порогов стоимость</li>
+<li class="key">ремонт гнилых порогов</li>
+<li class="key">замена усилителя порога</li>
+<li class="key">переварить пороги со своими деталями</li></ul></section>
+<section><h4><a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi" target="_blank" rel="noopener noreferrer">Поддомкратники ↗</a></h4><ul><li class="key">ремонт поддомкратников Москва</li>
+<li class="key">восстановление площадки под домкрат</li>
+<li class="key">домкрат продавил порог ремонт</li>
+<li class="key">сварка поддомкратника цена</li></ul></section>
+<section><h4><a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche" target="_blank" rel="noopener noreferrer">Днище и пол ↗</a></h4><ul><li class="key">сварка днища автомобиля Москва</li>
+<li class="key">переварка днища автомобиля цена</li>
+<li class="key">ремонт пола автомобиля от коррозии</li>
+<li class="key">заварить дыру в днище авто</li>
+<li class="key">замена передней части пола автомобиля</li>
+<li class="key">сколько стоит переварить пол целиком</li></ul></section>
+<section><h4><a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#arki" target="_blank" rel="noopener noreferrer">Задние арки ↗</a></h4><ul><li class="key">ремонт задних арок автомобиля Москва</li>
+<li class="key">переварка арок цена</li>
+<li class="key">замена задней арки крыла</li>
+<li class="key">сварка колёсных арок</li>
+<li class="key">сгнила кромка задней арки что делать</li></ul></section>
+<section><h4><a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#podramnik" target="_blank" rel="noopener noreferrer">Подрамник ↗</a></h4><ul><li class="key">усиление снятого подрамника</li>
+<li class="key">усиление переднего подрамника Москва</li>
+<li class="key">усиление заднего подрамника цена</li></ul></section>
+<section><h4><a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#photo-estimate" target="_blank" rel="noopener noreferrer">Оценка ↗</a></h4><ul><li class="key">оценка сварки порогов по фото</li>
+<li class="key">расчёт стоимости кузовной сварки по фото</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 3.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html" target="_blank" rel="noopener noreferrer">«Выхлопная система»</a>, <a href="https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html" target="_blank" rel="noopener noreferrer">«Покраска автомобиля»</a>, <a href="https://bigonegarage.ru/uslugi/antikor.html" target="_blank" rel="noopener noreferrer">«Антикор днища»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Сварка кузова» на <a href="https://niikor.ru/svarka" target="_blank" rel="noopener noreferrer">niikor.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 50 зн.</small>
+<div class="previous">Было · Сварка порогов, днища и арок авто в Москве | Big One Garage</div><div class="next">Сварка кузова автомобиля в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 148 зн.</small>
+<div class="previous">Было · Кузовная сварка на Соколиной Горе в Москве. Ремонт поддомкратников, замена порогов, сварка днища и задних арок. Цены за участок и деталь, оценка по фото.</div><div class="next">Сварка небольшого участка порога от 2 500 ₽ в Москве на Соколиной Горе. Замена порогов, ремонт поддомкратников, днища и задних арок. Оценка по фото.</div></section>
+<section class="meta">
+<small>H1 · 24 зн.</small>
+<div class="previous">Было · Сварка порогов, днища и арок</div><div class="next">Сварка кузова автомобиля</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Сварка кузова автомобиля</h4><p>Варим пороги, днище и задние арки, восстанавливаем поддомкратники. При сквозной коррозии осмотрим кузов на подъёмнике и покажем, где хватит вставки, а где нужно менять деталь целиком.</p>
+<h4>Цены на сварку кузова</h4><p>Стоимость сварочных работ зависит от размера повреждения и состояния металла под наружной панелью. В прайсе отдельно указаны цены за участок, одну сторону и замену детали целиком.</p>
+<h5>Сварка и замена порогов, ремонт поддомкратников</h5><p>Небольшое отверстие в наружном пороге можно заварить, если вокруг сохранился прочный металл. Когда ржавчина тянется от передней двери до задней арки, оцениваем замену порога целиком. Если просела площадка под домкрат, проверим усилитель внутри порога.</p>
+<dl class="prices"><div><dt>Сварка небольшого участка порога</dt><dd>от 2 500 ₽</dd></div>
+<div><dt>Восстановление одного поддомкратника</dt><dd>от 4 000 ₽</dd></div>
+<div><dt>Замена усилителя порога с одной стороны</dt><dd>от 5 000 ₽</dd></div>
+<div><dt>Замена одного наружного порога</dt><dd>от 15 000 ₽</dd></div>
+<div><dt>Замена обоих наружных порогов</dt><dd>от 30 000 ₽</dd></div></dl>
+<h5>Сварка днища и переварка пола</h5><p>Проверим пол со стороны салона и снизу на подъёмнике. При локальной коррозии вырежем прогнивший участок, подгоним вставку по форме днища и обработаем швы после сварки. Если повреждения уходят под сиденья или обшивку, оценим объём разборки.</p>
+<dl class="prices"><div><dt>Сварка участка днища до 20 × 20 см</dt><dd>от 4 000 ₽</dd></div>
+<div><dt>Замена передней или задней части пола</dt><dd>от 15 000 ₽</dd></div>
+<div><dt>Переварка пола целиком</dt><dd>от 20 000 ₽</dd></div>
+<div><dt>Переварка пола со сложной разборкой</dt><dd>от 25 000 ₽</dd></div></dl>
+<h5>Ремонт и замена задних арок</h5><p>Для сварки задней арки важна длина повреждённой кромки. Если прогнил участок у порога, проверим стык и вварим вставку по изгибу крыла. Если ржавчина прошла по всей дуге, обсудим замену наружной арки.</p>
+<dl class="prices"><div><dt>Переварка участка арки длиной 10–20 см</dt><dd>от 12 000 ₽</dd></div>
+<div><dt>Замена задней арки с одной стороны</dt><dd>от 15 000 ₽</dd></div></dl>
+<h5>Усиление снятого подрамника</h5><p>Принимаем снятые передние и задние подрамники легковых машин. Сначала осмотрим металл и скажем, возможно ли усиление. Ремонт точек крепления на кузове в цену не входит.</p>
+<dl class="prices"><div><dt>Усиление одного снятого подрамника</dt><dd>от 8 000 ₽</dd></div></dl>
+<h4>Оценка по фото</h4><p>Сфотографируйте деталь целиком, затем ржавчину крупным планом. Если повреждение дошло до соседней детали, покажите стык. Укажите модель, год выпуска и сторону кузова.</p>
+<h4>Почему после зачистки может измениться смета</h4><p>У порога бывает целая наружная стенка и проржавевший шов снизу. Сначала осматриваем кромки, стыки с полом и места крепления. Если после зачистки видны новые повреждения, покажем их и согласуем дополнительные работы до начала сварки.</p>
+
+<h5>Сколько стоит переварить пороги с двух сторон?</h5><p>Замена обоих наружных порогов стоит от 30 000 ₽, одного порога — от 15 000 ₽. Если с одной стороны сохранился прочный металл, посчитаем замену одного порога и локальный ремонт второго. Усилители и поддомкратники оценим отдельно.</p>
+<h5>Можно ли восстановить только место под домкрат?</h5><p>Да, если повреждена сама площадка и сохранился металл вокруг неё. Когда домкрат продавил порог, нужно осмотреть и внутренний усилитель. По одной вмятине снаружи объём работ определить трудно.</p>
+<h5>Сколько стоит заварить отверстие в днище?</h5><p>Сварка участка до 20 × 20 см стоит от 4 000 ₽. Размер вставки определяем по границе прочного металла. После зачистки участок ремонта может оказаться больше видимого отверстия.</p>
+<h5>Когда нужна полная переварка днища?</h5><p>Если прогнила только передняя или задняя часть пола, можно заменить её отдельно. Когда повреждены обе части и швы между ними, оценим переварку пола целиком. Она стоит от 20 000 ₽, а при сложной разборке салона — от 25 000 ₽.</p>
+<h5>Что делать, если на задней арке вздулась краска?</h5><p>После зачистки станет видно, осталась ли под краской прочная кромка. При поверхностной ржавчине может хватить подкраски. Если металл прогнил насквозь, сначала восстанавливаем форму арки.</p>
+<h5>Можно приехать со своими порогами или арками?</h5><p>Пришлите фото или артикул ремонтной детали, модель и год выпуска автомобиля. На осмотре проверим, перекрывает ли деталь повреждённый участок и что сохранилось под ней.</p>
+<h5>Входят ли покраска и антикор в цену сварки?</h5><p>В прайсе отдельно указаны сварочные работы. Объём окраски детали и антикоррозийной обработки днища согласуем при осмотре. Уточните при записи, какой результат нужен после сварки.</p>
+<h5>Какие документы вы выдаёте после ремонта?</h5><p>Оформляем заказ-наряд и даём гарантию на сварочные работы. Оплатить ремонт можно картой или наличными.</p>
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="pokraska-avtomobilya" >
+<summary><span class="num">02</span><b>Покраска автомобиля</b><span class="count">8 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Посетителю приходится искать разницу между локальной окраской, ценой за деталь и окраской с проёмами.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">покраска автомобиля Москва</li>
+<li class="key">локальная покраска бампера цена</li>
+<li class="key">покраска крыла автомобиля</li>
+<li class="key">сколько стоит покрасить дверь машины</li>
+<li class="key">покраска авто целиком ВАО</li>
+<li class="key">подкраска арки от ржавчины</li>
+<li class="key">покраска авто Соколиная Гора</li>
+<li class="key">оценка покраски по фото</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 1.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html" target="_blank" rel="noopener noreferrer">«Сварка кузова»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Покраска автомобиля» на <a href="https://kuzovport.ru/pokraska-avto-vao/" target="_blank" rel="noopener noreferrer">kuzovport.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 45 зн.</small>
+<div class="previous">Было · Покраска автомобиля в Москве на Соколиной Горе | Big One Garage</div><div class="next">Покраска автомобиля в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 148 зн.</small>
+<div class="previous">Было · Локальная покраска бампера, окраска двери, крыла или всего кузова в Big One Garage. Цены за деталь и за машину без проёмов. Предварительная оценка по фото.</div><div class="next">Локальная покраска бампера от 4 500 ₽ на Соколиной Горе. Сравните цены на окраску двери, крыла и всего кузова. Пришлите фото повреждения для оценки.</div></section>
+<section class="meta">
+<small>H1 · 19 зн.</small>
+<div class="next">Покраска автомобиля <small>без изменений</small></div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Покраска автомобиля</h4><p>Красим бамперы, двери и крылья, берём машины на полную покраску кузова. Пришлите фото царапины вместе с краем детали. Так проще оценить, можно ли ограничиться локальной окраской.</p>
+<h4>Цены на покраску деталей и всего кузова</h4><p>На цену влияют площадь ремонта и состояние поверхности. Для полной окраски отдельно считаем подготовку кузова и каждый дверной проём.</p>
+<h5>Локальная покраска и ремонт деталей</h5><p>Притёртость на углу бампера часто можно убрать, сохранив заводскую краску на остальной поверхности.</p>
+
+<h5>Полная покраска автомобиля</h5><p>Базовая цена включает окраску кузова снаружи. Если сохраняете цвет машины, а покрытие в проёмах целое, их можно оставить как есть. При смене цвета обсудим проёмы и внутренние кромки.</p>
+
+<h4>Оценка по фото</h4><p>При дневном свете снимите деталь целиком и повреждение крупно. Укажите модель и год выпуска. Для полной покраски напишите, хотите ли поменять цвет.</p>
+<h4>Если ржавчина появилась на стыке крыла и порога</h4><p>Под краской может быть повреждён и соседний элемент. Осмотрим обе кромки. Если сохранился прочный металл, обсудим зачистку и подкраску. Для сквозного отверстия сначала оценим сварку.</p>
+<a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#arki" target="_blank" rel="noopener noreferrer">Цены на ремонт и замену задних арок</a>
+<h5>Как выбираете между локальной покраской и окраской всей детали?</h5><p>Смотрим на размер повреждения и его положение относительно кромки или изгиба. На небольшом участке можно сохранить больше заводской краски. Если повреждений несколько, сравним оба варианта по цене.</p>
+<h5>Что входит в подготовку к покраске?</h5><p>Проверяем, где отслаивается старое покрытие, зачищаем повреждённые участки и при необходимости наносим грунт. Объём подготовки определяем отдельно для каждой детали.</p>
+<h5>Можно покрасить арку, если появилась ржавчина?</h5><p>Сначала очистим кромку и проверим металл. Поверхностную ржавчину можно убрать перед окраской. Если под краской обнаружится отверстие, понадобится сварка. Её согласуем отдельно.</p>
+<h5>Есть ли гарантия на покраску?</h5><p>Да, на малярные работы даём гарантию. Оформляем заказ-наряд и выдаём документы. Оплату принимаем наличными и картой.</p>
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="antikor" >
+<summary><span class="num">03</span><b>Антикор днища</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/antikor.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/antikor.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Цена дана за днище. Важно объяснить границу между защитой металла и ремонтом сквозной коррозии.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">антикор днища автомобиля Москва</li>
+<li class="key">антикоррозийная обработка днища цена</li>
+<li class="key">антикор авто Соколиная Гора</li>
+<li class="key">обработка днища от коррозии ВАО</li>
+<li class="key">антикор днища после сварки</li>
+<li class="key">можно ли обработать ржавое днище</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 2.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html" target="_blank" rel="noopener noreferrer">«Сварка кузова»</a>, <a href="https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html" target="_blank" rel="noopener noreferrer">«Покраска автомобиля»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Антикор днища» на <a href="https://avtokortop.ru/price/" target="_blank" rel="noopener noreferrer">avtokortop.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 50 зн.</small>
+<div class="previous">Было · Антикор днища автомобиля на Соколиной Горе | Big One Garage</div><div class="next">Антикор днища автомобиля в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 143 зн.</small>
+<div class="previous">Было · Антикоррозийная обработка днища автомобиля на Соколиной Горе. Перед нанесением антикора проверяем состояние металла и старого покрытия.</div><div class="next">Антикоррозийная обработка днища от 27 000 ₽ на Соколиной Горе. Проверим старое покрытие и швы, оценим подготовку металла и согласуем стоимость.</div></section>
+<section class="meta">
+<small>H1 · 31 зн.</small>
+<div class="next">Антикоррозийная обработка днища <small>без изменений</small></div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Антикоррозийная обработка днища</h4><p>Перед нанесением антикора осматриваем днище на подъёмнике. Проверяем швы пола и стыки с порогами, отмечаем места, где старое покрытие отходит от металла.</p>
+<h4>Стоимость антикоррозийной обработки днища</h4><p>Для предварительного расчёта назовите модель автомобиля и год выпуска. Скажите, когда в последний раз обрабатывали днище и варили ли пол или пороги.</p>
+
+
+<h4>Можно ли нанести антикор на ржавое днище?</h4><p>Сначала определим, где достаточно подготовить поверхность, а где металл уже прогнил насквозь. Если нужны сварочные работы, отдельно согласуем ремонт пола. Защитное покрытие нанесём после восстановления металла.</p>
+<a href="https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche" target="_blank" rel="noopener noreferrer">Цены на сварку днища и замену пола</a>
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="tehnicheskoe-obsluzhivanie" >
+<summary><span class="num">04</span><b>Техническое обслуживание</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Цена относится к ТО. Для расчёта отдельной замены масла нужны данные двигателя и состав работ.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">техническое обслуживание автомобиля Москва</li>
+<li class="key">ТО автомобиля Соколиная Гора</li>
+<li class="key">замена масла в двигателе ВАО</li>
+<li class="key">замена масла и масляного фильтра цена</li>
+<li class="key">плановое ТО по пробегу</li>
+<li class="key">первое ТО после покупки авто с пробегом</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 2.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/remont-dvigatelya.html" target="_blank" rel="noopener noreferrer">«Двигатель»</a>, <a href="https://bigonegarage.ru/uslugi/remont-transmissii.html" target="_blank" rel="noopener noreferrer">«Трансмиссия»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Техническое обслуживание» на <a href="https://autoremont.org/autoservice/moskva/garage-motorservice/price/" target="_blank" rel="noopener noreferrer">autoremont.org</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 52 зн.</small>
+<div class="previous">Было · Замена масла в двигателе и ТО на Соколиной Горе | Big One Garage</div><div class="next">ТО и замена масла на Соколиной Горе | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 140 зн.</small>
+<div class="previous">Было · Техническое обслуживание автомобиля на Соколиной Горе в Москве. Меняем моторное масло и фильтры. Состав и стоимость ТО уточним по двигателю, пробегу и регламенту.</div><div class="next">Техническое обслуживание автомобиля от 2 000 ₽ в Москве. Замена масла и фильтров, осмотр тормозов. Уточним состав ТО по двигателю и пробегу.</div></section>
+<section class="meta">
+<small>H1 · 35 зн.</small>
+<div class="next">Техническое обслуживание автомобиля <small>без изменений</small></div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Техническое обслуживание автомобиля</h4><p>На плановом ТО меняем моторное масло и фильтры, осматриваем тормозную систему. Какие ещё расходники пора заменить, проверим по пробегу и регламенту вашей модели.</p>
+<h4>Стоимость ТО и замены масла в двигателе</h4><p>Цена указана за базовое обслуживание. Для расчёта назовите модель, объём двигателя и пробег. Если нужно только заменить масло и масляный фильтр, уточните это при записи.</p>
+
+
+<h4>Что делать, если история обслуживания неизвестна</h4><p>После покупки машины с пробегом полезны даже старые заказ-наряды. По датам и пробегу проверим, какие работы уже выполнены. Если документов нет, согласуем, что осмотреть на первом ТО и что отложить до следующего визита.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="diagnostika-avtomobilya" >
+<summary><span class="num">05</span><b>Диагностика автомобиля</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Поиск по Check Engine и по стуку ведёт к разным проверкам. На странице важно помочь выбрать первую.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">диагностика автомобиля Соколиная Гора</li>
+<li class="key">компьютерная диагностика авто Москва</li>
+<li class="key">диагностика Check Engine ВАО</li>
+<li class="key">считывание ошибок автомобиля цена</li>
+<li class="key">загорелся чек диагностика двигателя</li>
+<li class="key">найти причину вибрации автомобиля</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 8.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/remont-dvigatelya.html" target="_blank" rel="noopener noreferrer">«Двигатель»</a>, <a href="https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html" target="_blank" rel="noopener noreferrer">«Выхлопная система»</a>, <a href="https://bigonegarage.ru/uslugi/remont-podveski.html" target="_blank" rel="noopener noreferrer">«Подвеска»</a>, <a href="https://bigonegarage.ru/uslugi/remont-tormozov.html" target="_blank" rel="noopener noreferrer">«Тормозная система»</a>, <a href="https://bigonegarage.ru/uslugi/remont-transmissii.html" target="_blank" rel="noopener noreferrer">«Трансмиссия»</a>, <a href="https://bigonegarage.ru/uslugi/toplivnaya-sistema.html" target="_blank" rel="noopener noreferrer">«Топливная система»</a>, <a href="https://bigonegarage.ru/uslugi/avtoelektrika.html" target="_blank" rel="noopener noreferrer">«Автоэлектрика»</a>, <a href="https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html" target="_blank" rel="noopener noreferrer">«Техническое обслуживание»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Диагностика автомобиля» на <a href="https://www.entusiast-auto.ru/service/diagnostics/" target="_blank" rel="noopener noreferrer">entusiast-auto.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 57 зн.</small>
+<div class="previous">Было · Компьютерная диагностика авто на Соколиной Горе | Big One Garage</div><div class="next">Диагностика автомобиля на Соколиной Горе | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 141 зн.</small>
+<div class="previous">Было · Диагностика автомобиля на Соколиной Горе в Москве. Считываем ошибки Check Engine и проверяем причину сбоя. Стоимость диагностики указана на странице.</div><div class="next">Диагностика автомобиля от 1 500 ₽ в Москве. Считываем ошибки при Check Engine, ищем причину вибрации или стука. Как подготовиться к проверке.</div></section>
+<section class="meta">
+<small>H1 · 22 зн.</small>
+<div class="next">Диагностика автомобиля <small>без изменений</small></div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Диагностика автомобиля</h4><p>Если загорелся Check Engine, начнём с компьютерной диагностики автомобиля. При стуке на неровностях или вибрации на скорости сначала уточним, когда они появляются, и осмотрим нужный узел.</p>
+<h4>Сколько стоит диагностика автомобиля</h4><p>Опишите, что изменилось в работе машины. Уточним, нужна ли проверка электроники, двигателя или ходовой, и согласуем стоимость выбранной проверки.</p>
+
+
+<h4>Зачем проверять двигатель после считывания ошибок</h4><p>Код пропусков зажигания может указать на конкретный цилиндр. Чтобы выяснить, что вызвало сбой, проверяем зажигание и подачу топлива. По результатам объясним, какой ремонт нужен.</p>
+
+<h5>Как показать неисправность, если она пропадает?</h5><p>Сохраните фото сообщения на панели или запись звука. Запомните, был ли двигатель прогрет и возникла ли проблема при разгоне, торможении или на холостом ходу.</p>
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="shinomontazh" >
+<summary><span class="num">06</span><b>Шиномонтаж и балансировка</b><span class="count">8 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/shinomontazh.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/shinomontazh.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">В прайсе 119 строк. Комплект на дисках, шиномонтаж четырёх колёс и ремонт одного колеса легко перепутать.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">шиномонтаж Соколиная Гора</li>
+<li class="key">шиномонтаж с балансировкой 4 колёс цена</li>
+<li class="key">шиномонтаж R16 Москва</li>
+<li class="key">сезонная замена шин ВАО</li>
+<li class="key">замена комплекта колёс на дисках</li>
+<li class="key">балансировка одного колеса</li>
+<li class="key">ремонт прокола шины</li>
+<li class="key">шиномонтаж кроссовера</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 2.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/remont-podveski.html" target="_blank" rel="noopener noreferrer">«Подвеска»</a>, <a href="https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html" target="_blank" rel="noopener noreferrer">«Рулевое управление»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Шиномонтаж и балансировка» на <a href="https://porezoff.ru/locations/vyezdnoy-shinomontazh-sokolinaya-gora/" target="_blank" rel="noopener noreferrer">porezoff.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 54 зн.</small>
+<div class="previous">Было · Шиномонтаж и балансировка на Соколиной Горе | Big One Garage</div><div class="next">Шиномонтаж на Соколиной Горе в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 137 зн.</small>
+<div class="previous">Было · Сезонная замена шин, балансировка и ремонт проколов на Соколиной Горе. В прайсе есть цены по размерам колёс и типам автомобилей.</div><div class="next">Шиномонтаж с балансировкой 4 колёс для легковых авто от 3 500 ₽. Цены по диаметру диска для легковых машин, кроссоверов и микроавтобусов.</div></section>
+<section class="meta">
+<small>H1 · 31 зн.</small>
+<div class="previous">Было · Шиномонтаж и балансировка</div><div class="next">Шиномонтаж и балансировка колёс</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Шиномонтаж и балансировка колёс</h4><p>Меняем сезонные шины, балансируем колёса и устраняем проколы. Для легковых машин и кроссоверов действуют разные цены даже при одинаковом размере колёс.</p>
+<h4>Цены на шиномонтаж и балансировку</h4><p>Введите в поиск размер с боковины шины, например R16. Выберите тип автомобиля и проверьте, за сколько колёс указана цена.</p>
+
+
+<h4>Какой комплект шин вы привезёте?</h4><p>Если зимние шины уже стоят на отдельном комплекте дисков, смотрите строку «Замена готового комплекта». Если оба сезона используете одни и те же диски, выбирайте шиномонтаж четырёх колёс с балансировкой.</p>
+
+<h5>Как узнать цену ремонта одного колеса?</h5><p>В конце прайса есть раздел «Ремонт колёс». Для предварительной оценки укажите размер шины и место повреждения. Если колесо спускает без видимого прокола, сообщите об этом при записи.</p>
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="remont-podveski" >
+<summary><span class="num">07</span><b>Подвеска</b><span class="count">7 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/remont-podveski.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/remont-podveski.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Короткое название узла слабо объясняет услугу. Есть отдельные расценки на работу со снятыми деталями.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">ремонт подвески Москва</li>
+<li class="key">диагностика ходовой Соколиная Гора</li>
+<li class="key">диагностика подвески цена</li>
+<li class="key">замена передних амортизаторов</li>
+<li class="key">замена сайлентблоков рычага</li>
+<li class="key">стук на кочках проверка подвески</li>
+<li class="key">ремонт ходовой ВАО</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 5.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/shinomontazh.html" target="_blank" rel="noopener noreferrer">«Шиномонтаж и балансировка»</a>, <a href="https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html" target="_blank" rel="noopener noreferrer">«Рулевое управление»</a>, <a href="https://bigonegarage.ru/uslugi/remont-tormozov.html" target="_blank" rel="noopener noreferrer">«Тормозная система»</a>, <a href="https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html" target="_blank" rel="noopener noreferrer">«Диагностика автомобиля»</a>, <a href="https://bigonegarage.ru/uslugi/antikor.html" target="_blank" rel="noopener noreferrer">«Антикор днища»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Подвеска» на <a href="https://sto8.ru/uslugi/diagnostika/diagnostika-podveski/" target="_blank" rel="noopener noreferrer">sto8.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 55 зн.</small>
+<div class="previous">Было · Диагностика и ремонт подвески на Соколиной Горе | Big One Garage</div><div class="next">Диагностика и ремонт подвески в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 143 зн.</small>
+<div class="previous">Было · Диагностика ходовой и ремонт подвески на Соколиной Горе. Проверяем машину при стуке на кочках или гуле на скорости. Цены на диагностику и замену деталей в прайсе.</div><div class="next">Диагностика подвески от 1 500 ₽ на Соколиной Горе. Проверим ходовую при стуке на кочках. Цены на замену амортизаторов, рычагов и сайлентблоков.</div></section>
+<section class="meta">
+<small>H1 · 29 зн.</small>
+<div class="previous">Было · Подвеска</div><div class="next">Диагностика и ремонт подвески</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Диагностика и ремонт подвески</h4><p>Если на кочках появился стук или машину раскачивает, проверим ходовую на подъёмнике. Покажем, у какого рычага, шарнира или амортизатора заметен износ.</p>
+<h4>Цены на диагностику ходовой и замену деталей</h4><p>Уточните, с какой стороны слышен стук. В прайсе замена передних и задних амортизаторов указана отдельно. Для некоторых работ нужно дополнительно снять рычаг или балку.</p>
+
+
+<h4>Почему отличаются цены на замену сайлентблоков</h4><p>Посмотрите, есть ли у выбранной работы пометка «на снятом рычаге». В этой строке указана стоимость замены сайлентблоков на уже снятой детали. Если автомобиль собран, при расчёте учтём снятие и установку рычага.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="remont-tormozov" >
+<summary><span class="num">08</span><b>Тормозная система</b><span class="count">7 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/remont-tormozov.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/remont-tormozov.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Стартовая цена относится к проверке. Для подбора работ по колодкам нужно различать оси и тип тормозов.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">замена тормозных колодок Москва</li>
+<li class="key">ремонт тормозной системы Соколиная Гора</li>
+<li class="key">замена передних тормозных дисков</li>
+<li class="key">замена задних барабанных колодок</li>
+<li class="key">диагностика тормозов цена</li>
+<li class="key">замена суппорта ВАО</li>
+<li class="key">скрежет при торможении диагностика</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 2.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/shinomontazh.html" target="_blank" rel="noopener noreferrer">«Шиномонтаж и балансировка»</a>, <a href="https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html" target="_blank" rel="noopener noreferrer">«Техническое обслуживание»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Тормозная система» на <a href="https://carservice.ru/uslugi/tormoznaya-sistema/" target="_blank" rel="noopener noreferrer">carservice.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 59 зн.</small>
+<div class="previous">Было · Замена тормозных колодок и дисков на Соколиной Горе | Big One Garage</div><div class="next">Замена тормозных колодок и дисков в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 139 зн.</small>
+<div class="previous">Было · Проверка и ремонт тормозной системы на Соколиной Горе. В прайсе есть цены на замену передних и задних колодок, дисков и работы с суппортами.</div><div class="next">Диагностика тормозной системы от 500 ₽ на Соколиной Горе. Цены на замену передних и задних колодок, тормозных дисков, суппортов и жидкости.</div></section>
+<section class="meta">
+<small>H1 · 32 зн.</small>
+<div class="previous">Было · Тормозная система</div><div class="next">Замена колодок и ремонт тормозов</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Замена колодок и ремонт тормозов</h4><p>Меняем тормозные колодки, диски, суппорты и тормозные трубки. Если при торможении слышен скрежет или появилась вибрация, сначала проверим состояние тормозов.</p>
+<h4>Цены на диагностику и ремонт тормозной системы</h4><p>Для расчёта замены колодок уточните ось и модель автомобиля. На задней оси могут стоять дисковые или барабанные тормоза. В прайсе это разные работы.</p>
+
+
+<h4>Нужно ли менять тормозные диски вместе с колодками?</h4><p>При осмотре измеряем толщину диска и сравниваем её с допустимой для этой детали. Если колодки износились неравномерно, дополнительно проверяем направляющие и суппорт. После проверки обсудим, какие детали потребуются.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="remont-dvigatelya" >
+<summary><span class="num">09</span><b>Двигатель</b><span class="count">7 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/remont-dvigatelya.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/remont-dvigatelya.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Название «Двигатель» не раскрывает ремонт. В прайсе есть отдельные работы по ремню и цепи ГРМ.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">ремонт двигателя Москва</li>
+<li class="key">замена ремня ГРМ цена</li>
+<li class="key">замена цепи ГРМ ВАО</li>
+<li class="key">замер компрессии двигателя</li>
+<li class="key">замена прокладки ГБЦ</li>
+<li class="key">замена прокладки клапанной крышки</li>
+<li class="key">осмотр двигателя Соколиная Гора</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Число входящих ссылок из блока «Смежные услуги» выросло с 3 до 4.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html" target="_blank" rel="noopener noreferrer">«Отопление и охлаждение»</a>, <a href="https://bigonegarage.ru/uslugi/toplivnaya-sistema.html" target="_blank" rel="noopener noreferrer">«Топливная система»</a>, <a href="https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html" target="_blank" rel="noopener noreferrer">«Техническое обслуживание»</a>, <a href="https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html" target="_blank" rel="noopener noreferrer">«Диагностика автомобиля»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Двигатель» на <a href="https://www.qmotors.ru/service/maintenance/grm/zamena-tsepi-grm/" target="_blank" rel="noopener noreferrer">qmotors.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 55 зн.</small>
+<div class="previous">Было · Ремонт двигателя и замена ГРМ на Соколиной Горе | Big One Garage</div><div class="next">Ремонт двигателя и замена ГРМ в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 140 зн.</small>
+<div class="previous">Было · Ремонт двигателя на Соколиной Горе. В прайсе есть замер компрессии, замена ремня и цепи ГРМ, работы с прокладками и головкой блока цилиндров.</div><div class="next">Осмотр двигателя от 1 000 ₽ на Соколиной Горе. Замер компрессии, замена прокладок, ремня и цепи ГРМ. В прайсе можно сравнить цены на работы.</div></section>
+<section class="meta">
+<small>H1 · 16 зн.</small>
+<div class="previous">Было · Двигатель</div><div class="next">Ремонт двигателя</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Ремонт двигателя</h4><p>Проверяем двигатель при неровной работе, расходе масла и течах. Измеряем компрессию, меняем прокладки, ремень или цепь ГРМ. Для расчёта важна модификация мотора.</p>
+<h4>Цены на ремонт двигателя и замену ГРМ</h4><p>В прайсе отдельно указаны осмотр, замер компрессии и работы с головкой блока цилиндров. Если есть заключение по диагностике, пришлите его мастеру.</p>
+
+
+<h4>Как уточнить стоимость замены ремня или цепи ГРМ</h4><p>У одной модели автомобиля могут быть двигатели с разными приводами ГРМ. Назовите год выпуска, объём и код двигателя, если он известен. Уточним, нужен ли натяжитель и какие детали придётся снять для доступа к приводу.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="avtoelektrika" >
+<summary><span class="num">10</span><b>Автоэлектрика</b><span class="count">7 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/avtoelektrika.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/avtoelektrika.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Минимальная цена дана за осмотр освещения, хотя посетители также ищут ремонт стартера и проводки.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">автоэлектрик Соколиная Гора</li>
+<li class="key">ремонт электропроводки автомобиля Москва</li>
+<li class="key">ремонт стартера ВАО</li>
+<li class="key">замена генератора автомобиля</li>
+<li class="key">не крутит стартер автоэлектрик</li>
+<li class="key">разряжается аккумулятор диагностика</li>
+<li class="key">регулировка света фар цена</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 4.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html" target="_blank" rel="noopener noreferrer">«Отопление и охлаждение»</a>, <a href="https://bigonegarage.ru/uslugi/toplivnaya-sistema.html" target="_blank" rel="noopener noreferrer">«Топливная система»</a>, <a href="https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html" target="_blank" rel="noopener noreferrer">«Диагностика автомобиля»</a>, <a href="https://bigonegarage.ru/uslugi/avtozvuk.html" target="_blank" rel="noopener noreferrer">«Установка автозвука»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Автоэлектрика» на <a href="https://ddcar.ru/branches/avtoservis-na-semenovskiy-pereulok/" target="_blank" rel="noopener noreferrer">ddcar.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 56 зн.</small>
+<div class="previous">Было · Автоэлектрик и диагностика электрики на Соколиной Горе | Big One Garage</div><div class="next">Автоэлектрик на Соколиной Горе в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 133 зн.</small>
+<div class="previous">Было · Диагностика автоэлектрики на Соколиной Горе. Проверяем проводку, цепи зарядки, стартер и генератор, если машина не заводится или разряжается аккумулятор.</div><div class="next">Автоэлектрик на Соколиной Горе. Ремонт проводки и стартера, проверка зарядки, замена генератора. Осмотр наружного освещения от 500 ₽.</div></section>
+<section class="meta">
+<small>H1 · 20 зн.</small>
+<div class="previous">Было · Автоэлектрика</div><div class="next">Услуги автоэлектрика</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Услуги автоэлектрика</h4><p>Если стартер не крутит или аккумулятор быстро разряжается, проверим цепи питания и зарядки. Ремонтируем электропроводку и стартеры, меняем генераторы, устраняем неисправности освещения.</p>
+<h4>Цены на услуги автоэлектрика</h4><p>В прайсе отдельно указаны осмотр света, замена ламп и регулировка фар. Для поиска неисправности проводки сначала уточним, какие устройства перестали работать.</p>
+
+
+<h4>Как показать электрику неисправность, которая пропадает</h4><p>Если стеклоочистители останавливаются только после дождя или свет гаснет при открытии двери, опишите этот момент. Фото сообщения на панели или короткое видео помогут выбрать цепь для проверки, даже если в сервисе всё заработает.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="rulevoe-upravlenie" >
+<summary><span class="num">11</span><b>Рулевое управление</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Отсутствовал текст о разнице между двумя строками замены рейки. Переборка рейки в прайсе не заявлена.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">ремонт рулевого управления Москва</li>
+<li class="key">замена рулевой рейки цена</li>
+<li class="key">замена рулевой тяги ВАО</li>
+<li class="key">замена рулевого наконечника Соколиная Гора</li>
+<li class="key">замена насоса ГУР</li>
+<li class="key">люфт руля диагностика</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 1.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/remont-podveski.html" target="_blank" rel="noopener noreferrer">«Подвеска»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Рулевое управление» на <a href="https://boschavtoservis.ru/remont-rulevogo-upravleniya/" target="_blank" rel="noopener noreferrer">boschavtoservis.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 52 зн.</small>
+<div class="previous">Было · Ремонт рулевого управления на Соколиной Горе | Big One Garage</div><div class="next">Замена рулевой рейки и тяг в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 145 зн.</small>
+<div class="previous">Было · Диагностика рулевого управления при стуке или люфте. В прайсе Big One Garage есть работы с рулевой рейкой, тягами, наконечниками и гидроусилителем.</div><div class="next">Замена рулевого наконечника от 1 200 ₽ на Соколиной Горе. Проверка рулевого управления при стуке и люфте. Цены на замену рейки, тяг и насоса ГУР.</div></section>
+<section class="meta">
+<small>H1 · 26 зн.</small>
+<div class="previous">Было · Рулевое управление</div><div class="next">Ремонт рулевого управления</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Ремонт рулевого управления</h4><p>При стуке в руле или люфте проверяем рулевую рейку, тяги и наконечники. Если руль стал тугим, на машинах с гидроусилителем также осмотрим насос и проверим, нет ли течи.</p>
+<h4>Цены на замену рулевой рейки, тяг и наконечников</h4><p>Для расчёта назовите модель автомобиля и уточните, с какой стороны слышен стук. Если уже проходили диагностику, пришлите список рекомендованных работ.</p>
+
+
+<h4>Почему в прайсе две цены на замену рулевой рейки?</h4><p>На одних автомобилях к креплениям рейки можно добраться снизу, на других для доступа нужно снять подрамник. По модели и году выпуска уточним, какой вариант подходит вашей машине.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="remont-transmissii" >
+<summary><span class="num">12</span><b>Трансмиссия</b><span class="count">7 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/remont-transmissii.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/remont-transmissii.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Общее название не показывает сцепление и КПП. Для АКПП важно не обещать полную замену масла по цене доливки.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">ремонт трансмиссии Москва</li>
+<li class="key">замена сцепления цена</li>
+<li class="key">ремонт КПП ВАО</li>
+<li class="key">замена масла в МКПП Соколиная Гора</li>
+<li class="key">замена рабочего цилиндра сцепления</li>
+<li class="key">замена привода автомобиля</li>
+<li class="key">машина дёргается при трогании диагностика</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Число входящих ссылок из блока «Смежные услуги» выросло с 0 до 1.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html" target="_blank" rel="noopener noreferrer">«Техническое обслуживание»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Трансмиссия» на <a href="https://service-vao.ru/services/remont-mkpp/" target="_blank" rel="noopener noreferrer">service-vao.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 55 зн.</small>
+<div class="previous">Было · Ремонт трансмиссии и сцепления на Соколиной Горе | Big One Garage</div><div class="next">Замена сцепления и ремонт КПП в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 141 зн.</small>
+<div class="previous">Было · Работы со сцеплением, коробкой передач и приводами на Соколиной Горе. Посмотрите прайс, если передачи включаются с усилием или машина трогается рывками.</div><div class="next">Осмотр трансмиссии от 1 000 ₽ на Соколиной Горе. Замена сцепления, приводов и масла в МКПП. Сравните цены на ремонт коробки и замену в сборе.</div></section>
+<section class="meta">
+<small>H1 · 37 зн.</small>
+<div class="previous">Было · Трансмиссия</div><div class="next">Ремонт трансмиссии и замена сцепления</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Ремонт трансмиссии и замена сцепления</h4><p>Проверяем сцепление, коробку передач и приводы. Когда машина трогается рывками, полезно знать, на какой передаче это происходит и меняется ли поведение после прогрева.</p>
+<h4>Цены на ремонт КПП и замену сцепления</h4><p>Для расчёта назовите модель, год выпуска и тип коробки. Замена сцепления в сборе и замена главного или рабочего цилиндра указаны отдельно.</p>
+
+
+<h4>Что входит в обслуживание коробки передач?</h4><p>Для механической коробки в прайсе указана замена масла. Для автоматической есть отдельная строка за проверку уровня и доливку. При шуме или затруднённом переключении сначала согласуем осмотр трансмиссии.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="otoplenie-i-ohlazhdenie" >
+<summary><span class="num">13</span><b>Отопление и охлаждение</b><span class="count">7 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Два разных радиатора и варианты разборки нужно различить до выбора цены. Не было входящих ссылок из смежных услуг.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">ремонт печки автомобиля Москва</li>
+<li class="key">замена радиатора печки цена</li>
+<li class="key">ремонт системы охлаждения ВАО</li>
+<li class="key">замена радиатора охлаждения</li>
+<li class="key">замена помпы и термостата</li>
+<li class="key">не греет печка автосервис</li>
+<li class="key">поиск утечки антифриза Соколиная Гора</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Число входящих ссылок из блока «Смежные услуги» выросло с 0 до 1.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/remont-dvigatelya.html" target="_blank" rel="noopener noreferrer">«Двигатель»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Отопление и охлаждение» на <a href="https://filcity.ru/remont-pechki" target="_blank" rel="noopener noreferrer">filcity.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 59 зн.</small>
+<div class="previous">Было · Ремонт печки и системы охлаждения на Соколиной Горе | Big One Garage</div><div class="next">Ремонт печки и системы охлаждения в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 149 зн.</small>
+<div class="previous">Было · Диагностика отопления и охлаждения на Соколиной Горе. Ищем утечки антифриза, меняем радиаторы, термостаты, помпы и патрубки.</div><div class="next">Осмотр системы охлаждения от 500 ₽ на Соколиной Горе. Ищем утечку антифриза, проверяем отопитель. Цены на замену радиатора печки, помпы и термостата.</div></section>
+<section class="meta">
+<small>H1 · 33 зн.</small>
+<div class="previous">Было · Отопление и охлаждение</div><div class="next">Ремонт печки и системы охлаждения</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Ремонт печки и системы охлаждения</h4><p>Печка слабо дует или поток воздуха сильный, но холодный? В первом случае начнём с вентилятора отопителя. Во втором проверим, как прогревается двигатель и поступает ли тепло к радиатору печки.</p>
+<h4>Цены на замену радиаторов, помпы и термостата</h4><p>Если уходит антифриз, уточните, как быстро падает его уровень. Осмотрим радиатор охлаждения, патрубки, расширительный бачок и помпу.</p>
+
+
+<h4>От чего зависит цена замены радиатора печки?</h4><p>Чтобы добраться до отопителя, на части автомобилей нужно снять переднюю панель салона. В прайсе есть оба варианта. Для замены основного радиатора охлаждения отдельно указаны работы со снятием бампера и без него.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="vyhlopnaya-sistema" >
+<summary><span class="num">14</span><b>Выхлопная система</b><span class="count">7 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Запрос о сварке глушителя относится к выхлопу. Входящих ссылок из других направлений не было.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">ремонт глушителя Москва</li>
+<li class="key">замена гофры глушителя ВАО</li>
+<li class="key">сварка глушителя Соколиная Гора</li>
+<li class="key">заварить глушитель цена</li>
+<li class="key">замена резонатора</li>
+<li class="key">ремонт выхлопной системы</li>
+<li class="key">замена приёмной трубы</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Число входящих ссылок из блока «Смежные услуги» выросло с 0 до 1.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/remont-dvigatelya.html" target="_blank" rel="noopener noreferrer">«Двигатель»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Выхлопная система» на <a href="https://www.entusiast-auto.ru/service/muffler/" target="_blank" rel="noopener noreferrer">entusiast-auto.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 57 зн.</small>
+<div class="previous">Было · Ремонт глушителя и замена гофры на Соколиной Горе | Big One Garage</div><div class="next">Ремонт глушителя и замена гофры в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 143 зн.</small>
+<div class="previous">Было · Ремонт выхлопной системы на Соколиной Горе. Замена гофры, глушителя, резонатора и креплений. Цены на работы в прайсе.</div><div class="next">Сварка глушителя, замена гофры, резонатора и приёмной трубы на Соколиной Горе. Замена хомута глушителя от 1 000 ₽. Выбор ремонта после осмотра.</div></section>
+<section class="meta">
+<small>H1 · 24 зн.</small>
+<div class="previous">Было · Выхлопная система</div><div class="next">Ремонт выхлопной системы</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Ремонт выхлопной системы</h4><p>Если выхлоп стал громче или под машиной появился дребезг, проверим гофру, резонатор, глушитель и крепления. По месту повреждения определим, можно ли заварить участок трубы.</p>
+<h4>Цены на сварку глушителя и замену гофры</h4><p>Гофра в таблице также называется виброкомпенсатором. Для средней части выхлопа смотрите замену резонатора, для задней части выбирайте глушитель.</p>
+
+
+<h4>Когда можно заварить глушитель?</h4><p>При небольшом отверстии осматриваем края повреждения. Если вокруг сохранился прочный металл, обсудим сварку. Когда корпус прогнил в нескольких местах, сравним стоимость ремонта с заменой секции.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="toplivnaya-sistema" >
+<summary><span class="num">15</span><b>Топливная система</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/toplivnaya-sistema.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/toplivnaya-sistema.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Старый текст обсуждал покупку бензонасоса. В прайсе указаны другие работы, в том числе замена датчика и промывка бака.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">диагностика топливной системы Москва</li>
+<li class="key">промывка топливного бака цена</li>
+<li class="key">замена датчика уровня топлива</li>
+<li class="key">замена топливной трубки ВАО</li>
+<li class="key">замена лямбда-зонда Соколиная Гора</li>
+<li class="key">неверно показывает уровень топлива</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 1.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/remont-dvigatelya.html" target="_blank" rel="noopener noreferrer">«Двигатель»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Топливная система» на <a href="https://garagesao.ru/uslugi/toplivnaya-sistema/remont-toplivnogo-baka/" target="_blank" rel="noopener noreferrer">garagesao.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 55 зн.</small>
+<div class="previous">Было · Диагностика топливной системы на Соколиной Горе | Big One Garage</div><div class="next">Диагностика топливной системы в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 148 зн.</small>
+<div class="previous">Было · Осмотр топливной системы на Соколиной Горе. В прайсе есть промывка топливного бака и замена датчика уровня топлива.</div><div class="next">Осмотр топливной системы от 2 000 ₽ на Соколиной Горе. Промывка топливного бака, замена датчика уровня топлива, лямбда-зонда и топливной магистрали.</div></section>
+<section class="meta">
+<small>H1 · 29 зн.</small>
+<div class="previous">Было · Топливная система</div><div class="next">Диагностика топливной системы</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Диагностика топливной системы</h4><p>Осматриваем топливную систему при трудном запуске и перебоях в работе двигателя. Промываем бак, меняем датчик уровня топлива и магистральную трубку.</p>
+<h4>Стоимость осмотра, промывки бака и замены датчиков</h4><p>Уточните, когда проявилась неисправность и связана ли она с последней заправкой. Если уже считывали ошибки, сообщите код мастеру.</p>
+
+
+<h4>Что проверить, если указатель уровня топлива ошибается?</h4><p>Расскажите, как ведёт себя стрелка после заправки. Она может оставаться на нуле, застывать на одном делении или менять показания в пути. Перед заменой датчика проверим его подключение.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="peretyazhka-salona" >
+<summary><span class="num">16</span><b>Перетяжка салона</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/peretyazhka-salona.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/peretyazhka-salona.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Названия работ повторяются для трёх классов авто. Важно указать, как выбрать нужный раздел.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">перетяжка руля Москва</li>
+<li class="key">перетяжка салона авто Соколиная Гора</li>
+<li class="key">перетяжка потолка автомобиля цена</li>
+<li class="key">перетяжка передних сидений</li>
+<li class="key">перетяжка дверных карт ВАО</li>
+<li class="key">перетяжка подлокотника автомобиля</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 2.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/shumoizolyatsiya.html" target="_blank" rel="noopener noreferrer">«Шумоизоляция автомобиля»</a>, <a href="https://bigonegarage.ru/uslugi/himchistka-salona.html" target="_blank" rel="noopener noreferrer">«Химчистка салона»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Перетяжка салона» на <a href="https://dop-studio.ru/peretyazhka-salona-avtomobilya" target="_blank" rel="noopener noreferrer">dop-studio.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 60 зн.</small>
+<div class="previous">Было · Перетяжка руля и салона авто на Соколиной Горе | Big One Garage</div><div class="next">Перетяжка руля и салона автомобиля в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 147 зн.</small>
+<div class="previous">Было · Перетяжка руля, сидений, потолка и дверных вставок на Соколиной Горе. Можно восстановить одну деталь или обсудить отделку нескольких элементов.</div><div class="next">Перетяжка руля от 4 000 ₽ на Соколиной Горе. Цены на перетяжку потолка, сидений и дверных карт по классу автомобиля. Как подобрать материал и цвет.</div></section>
+<section class="meta">
+<small>H1 · 34 зн.</small>
+<div class="previous">Было · Перетяжка салона</div><div class="next">Перетяжка руля и салона автомобиля</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Перетяжка руля и салона автомобиля</h4><p>Перетягиваем руль, подлокотник, сиденья, потолок и дверные карты. Если износилась одна часть салона, например боковина водительского кресла, оценим её отдельно.</p>
+<h4>Цены на перетяжку салона по классу автомобиля</h4><p>Одна и та же деталь встречается в нескольких разделах прайса. Сначала выберите класс машины. Если сомневаетесь, назовите мастеру модель и год выпуска.</p>
+
+
+<h4>Как оценить перетяжку сиденья или потолка</h4><p>Сделайте один общий снимок и второй крупным планом. На кресле важно увидеть состояние швов и форму боковой поддержки. Если провис потолок, покажите, отошла ли ткань у края, рядом с плафоном или по всей площади.</p>
+
+<h5>Как подобрать цвет к остальному салону?</h5><p>Лучше посмотреть материал в машине при дневном свете. Если пока можете прислать только фото, снимите и повреждённую деталь, и соседние элементы отделки.</p>
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="shumoizolyatsiya" >
+<summary><span class="num">17</span><b>Шумоизоляция автомобиля</b><span class="count">5 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/shumoizolyatsiya.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/shumoizolyatsiya.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">В прайсе одна позиция. Цена за четыре двери могла восприниматься как стоимость шумоизоляции всей машины.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">шумоизоляция дверей автомобиля Москва</li>
+<li class="key">шумоизоляция 4 дверей цена</li>
+<li class="key">шумоизоляция дверей под акустику</li>
+<li class="key">дребезжит обшивка двери автомобиля</li>
+<li class="key">шумоизоляция авто Соколиная Гора</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 3.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/peretyazhka-salona.html" target="_blank" rel="noopener noreferrer">«Перетяжка салона»</a>, <a href="https://bigonegarage.ru/uslugi/avtozvuk.html" target="_blank" rel="noopener noreferrer">«Установка автозвука»</a>, <a href="https://bigonegarage.ru/uslugi/himchistka-salona.html" target="_blank" rel="noopener noreferrer">«Химчистка салона»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Шумоизоляция автомобиля» на <a href="https://hp-detailing.ru/uslugi/shumoizolyatsiya-dverey" target="_blank" rel="noopener noreferrer">hp-detailing.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 56 зн.</small>
+<div class="previous">Было · Шумоизоляция автомобиля и дверей на Соколиной Горе | Big One Garage</div><div class="next">Шумоизоляция дверей автомобиля в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 146 зн.</small>
+<div class="previous">Было · Шумоизоляция автомобиля на Соколиной Горе. Подберём зоны обработки с учётом того, откуда слышен шум. В прайсе есть шумоизоляция четырёх дверей.</div><div class="next">Шумоизоляция четырёх дверей автомобиля от 6 000 ₽ на Соколиной Горе. Обсудим дребезг обшивки, доступ к динамикам и стоимость обработки других зон.</div></section>
+<section class="meta">
+<small>H1 · 30 зн.</small>
+<div class="previous">Было · Шумоизоляция автомобиля</div><div class="next">Шумоизоляция дверей автомобиля</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Шумоизоляция дверей автомобиля</h4><p>Делаем шумоизоляцию четырёх дверей. Если обшивка дребезжит на кочках или при включённой музыке, проверим крепления дверных карт и динамиков.</p>
+<h4>Стоимость шумоизоляции четырёх дверей</h4><p>Цена указана за четыре двери. Если беспокоит шум шин или дождя по крыше, обсудим, какие ещё зоны стоит обработать и сколько это будет стоить.</p>
+
+
+<h4>Можно ли совместить шумоизоляцию и замену динамиков?</h4><p>Да, для обеих работ нужен доступ под обшивку дверей. Если планируете установить новую акустику, заранее сообщите модель динамиков. Согласуем порядок работ и посчитаем установку отдельно.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="avtozvuk" >
+<summary><span class="num">18</span><b>Установка автозвука</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/avtozvuk.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/avtozvuk.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Одна общая цена на автозвук требует пояснения, как рассчитать монтаж конкретного комплекта.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">установка автозвука Москва</li>
+<li class="key">установка магнитолы Соколиная Гора</li>
+<li class="key">замена штатной магнитолы цена</li>
+<li class="key">установка динамиков в двери</li>
+<li class="key">подключение усилителя в авто ВАО</li>
+<li class="key">установка автомобильной акустики</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 2.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/avtoelektrika.html" target="_blank" rel="noopener noreferrer">«Автоэлектрика»</a>, <a href="https://bigonegarage.ru/uslugi/shumoizolyatsiya.html" target="_blank" rel="noopener noreferrer">«Шумоизоляция автомобиля»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Установка автозвука» на <a href="https://izmaylovo-avto.ru/uslugi/jelektrika-avto/avtozvuk-ustanovka-audiosistem-akustiki-avto/" target="_blank" rel="noopener noreferrer">izmaylovo-avto.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 57 зн.</small>
+<div class="previous">Было · Установка автозвука и магнитолы на Соколиной Горе | Big One Garage</div><div class="next">Установка автозвука и магнитолы в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 151 зн.</small>
+<div class="previous">Было · Установка магнитол, динамиков и усилителей на Соколиной Горе. Замена штатного оборудования и монтаж автозвука из выбранных компонентов.</div><div class="next">Установка автозвука от 7 500 ₽ на Соколиной Горе. Меняем магнитолы, подключаем динамики и усилители. Для расчёта пришлите модель машины и оборудования.</div></section>
+<section class="meta">
+<small>H1 · 19 зн.</small>
+<div class="next">Установка автозвука <small>без изменений</small></div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Установка автозвука</h4><p>Меняем штатные магнитолы, устанавливаем динамики и усилители. Можно начать с замены передней акустики или обсудить установку всего комплекта.</p>
+<h4>Сколько стоит установка автозвука</h4><p>Для расчёта укажите, какие компоненты хотите оставить. На цену влияют доступ к местам установки, переходники и прокладка проводки.</p>
+
+
+<h4>Если магнитола или колонки уже куплены</h4><p>Пришлите фото центральной консоли, маркировку устройств и год выпуска автомобиля. По этим данным уточним, подойдёт ли магнитола к штатному месту и что понадобится для подключения динамиков.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details>
+<details class="entry" id="himchistka-salona" >
+<summary><span class="num">19</span><b>Химчистка салона</b><span class="count">6 фраз</span></summary>
+<div class="content">
+<nav><a href="https://bigonegarage.ru/uslugi/himchistka-salona.html" target="_blank" rel="noopener noreferrer">Открыть страницу на сайте ↗</a> <a href="https://bigonegarage.ru/uslugi/himchistka-salona.html#direction-prices" target="_blank" rel="noopener noreferrer">К ценам ↗</a></nav>
+<p class="issue">Краткий текст не объяснял, что сообщить для расчёта и как сушка влияет на срок выдачи.</p>
+<div class="split"><div>
+<h3>Поисковые запросы</h3>
+<section><h4>Основной запрос и варианты</h4><ul><li class="key">химчистка салона автомобиля Москва</li>
+<li class="key">химчистка авто Соколиная Гора</li>
+<li class="key">химчистка сидений автомобиля цена</li>
+<li class="key">чистка обивки салона ВАО</li>
+<li class="key">пятна на сиденье автомобиля химчистка</li>
+<li class="key">сколько сохнет салон после химчистки</li></ul></section>
+<button class="save">Скачать фразы услуги · TXT</button>
+<h3 class="space">Связи между услугами</h3>
+<p>Входящих ссылок из блока «Смежные услуги» — 1.</p>
+<p>Сюда ведут <a href="https://bigonegarage.ru/uslugi/peretyazhka-salona.html" target="_blank" rel="noopener noreferrer">«Перетяжка салона»</a>.</p>
+<p class="source">Пример из московской выдачи по теме «Химчистка салона» на <a href="https://da-drycleaning.ru/uslugi/himchistka-salona-avtomobilya" target="_blank" rel="noopener noreferrer">da-drycleaning.ru</a>. Цены взяты из прайса Big One Garage.</p>
+</div><div class="copy">
+<h3>Заголовки и описание</h3>
+<section class="meta">
+<small>Title · 53 зн.</small>
+<div class="previous">Было · Химчистка салона автомобиля на Соколиной Горе | Big One Garage</div><div class="next">Химчистка салона автомобиля в Москве | Big One Garage</div></section>
+<section class="meta">
+<small>Description · 145 зн.</small>
+<div class="previous">Было · Химчистка авто на Соколиной Горе. Чистим обивку и поверхности салона. Посмотрите цену и сообщите при записи, какие загрязнения нужно убрать.</div><div class="next">Химчистка салона автомобиля от 16 000 ₽ на Соколиной Горе. Чистим сиденья и обивку. Обсудим старые пятна, следы напитков и время на сушку салона.</div></section>
+<section class="meta">
+<small>H1 · 27 зн.</small>
+<div class="previous">Было · Химчистка салона</div><div class="next">Химчистка салона автомобиля</div></section>
+<h3 class="space">Текст страницы</h3>
+<h4>Химчистка салона автомобиля</h4><p>Чистим сиденья и обивку салона. При записи сообщите, где остались пятна от напитков, шерсть или следы грязи. Для оценки пригодятся фотографии обивки при дневном свете.</p>
+<h4>Стоимость химчистки салона</h4><p>Назовите модель машины, количество рядов сидений и материал обивки. Если уже пытались вывести пятно, расскажите, чем его обрабатывали.</p>
+
+
+<h4>Когда можно забрать машину после химчистки?</h4><p>При записи учтём и чистку, и сушку. Если жидкость впиталась в сиденье, на просушку может понадобиться больше времени. Согласуем время выдачи после осмотра салона.</p>
+
+
+</div></div>
+<a href="#services" class="back">↑ К списку услуг</a></div>
+</details></section>
+<footer>Big One Garage · Тексты и цены зафиксированы на дату публикации. Отчёт и выгрузки доступны офлайн.</footer>
+</main>
+<script>const rows=[["Сварка кузова","Вся страница","сварка кузова автомобиля в Москве","https://bigonegarage.ru/uslugi/svarochnye-raboty.html"],["Сварка кузова","Вся страница","сварочные работы по кузову автомобиля","https://bigonegarage.ru/uslugi/svarochnye-raboty.html"],["Сварка кузова","Вся страница","кузовная сварка Соколиная Гора","https://bigonegarage.ru/uslugi/svarochnye-raboty.html"],["Сварка кузова","Вся страница","сварка авто ВАО","https://bigonegarage.ru/uslugi/svarochnye-raboty.html"],["Сварка кузова","Вся страница","цены на сварку кузова автомобиля","https://bigonegarage.ru/uslugi/svarochnye-raboty.html"],["Сварка кузова","Вся страница","ремонт сквозной коррозии кузова","https://bigonegarage.ru/uslugi/svarochnye-raboty.html"],["Сварка кузова","Пороги","замена порогов автомобиля Москва","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Пороги","переварка порогов цена","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Пороги","сварка порога автомобиля","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Пороги","заварить дырку в пороге","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Пороги","замена обоих порогов стоимость","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Пороги","ремонт гнилых порогов","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Пороги","замена усилителя порога","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Пороги","переварить пороги со своими деталями","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Поддомкратники","ремонт поддомкратников Москва","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Поддомкратники","восстановление площадки под домкрат","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Поддомкратники","домкрат продавил порог ремонт","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Поддомкратники","сварка поддомкратника цена","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#porogi"],["Сварка кузова","Днище и пол","сварка днища автомобиля Москва","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche"],["Сварка кузова","Днище и пол","переварка днища автомобиля цена","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche"],["Сварка кузова","Днище и пол","ремонт пола автомобиля от коррозии","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche"],["Сварка кузова","Днище и пол","заварить дыру в днище авто","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche"],["Сварка кузова","Днище и пол","замена передней части пола автомобиля","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche"],["Сварка кузова","Днище и пол","сколько стоит переварить пол целиком","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#dnishche"],["Сварка кузова","Задние арки","ремонт задних арок автомобиля Москва","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#arki"],["Сварка кузова","Задние арки","переварка арок цена","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#arki"],["Сварка кузова","Задние арки","замена задней арки крыла","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#arki"],["Сварка кузова","Задние арки","сварка колёсных арок","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#arki"],["Сварка кузова","Задние арки","сгнила кромка задней арки что делать","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#arki"],["Сварка кузова","Подрамник","усиление снятого подрамника","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#podramnik"],["Сварка кузова","Подрамник","усиление переднего подрамника Москва","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#podramnik"],["Сварка кузова","Подрамник","усиление заднего подрамника цена","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#podramnik"],["Сварка кузова","Оценка","оценка сварки порогов по фото","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#photo-estimate"],["Сварка кузова","Оценка","расчёт стоимости кузовной сварки по фото","https://bigonegarage.ru/uslugi/svarochnye-raboty.html#photo-estimate"],["Покраска автомобиля","Основной запрос и варианты","покраска автомобиля Москва","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Покраска автомобиля","Основной запрос и варианты","локальная покраска бампера цена","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Покраска автомобиля","Основной запрос и варианты","покраска крыла автомобиля","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Покраска автомобиля","Основной запрос и варианты","сколько стоит покрасить дверь машины","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Покраска автомобиля","Основной запрос и варианты","покраска авто целиком ВАО","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Покраска автомобиля","Основной запрос и варианты","подкраска арки от ржавчины","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Покраска автомобиля","Основной запрос и варианты","покраска авто Соколиная Гора","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Покраска автомобиля","Основной запрос и варианты","оценка покраски по фото","https://bigonegarage.ru/uslugi/pokraska-avtomobilya.html"],["Антикор днища","Основной запрос и варианты","антикор днища автомобиля Москва","https://bigonegarage.ru/uslugi/antikor.html"],["Антикор днища","Основной запрос и варианты","антикоррозийная обработка днища цена","https://bigonegarage.ru/uslugi/antikor.html"],["Антикор днища","Основной запрос и варианты","антикор авто Соколиная Гора","https://bigonegarage.ru/uslugi/antikor.html"],["Антикор днища","Основной запрос и варианты","обработка днища от коррозии ВАО","https://bigonegarage.ru/uslugi/antikor.html"],["Антикор днища","Основной запрос и варианты","антикор днища после сварки","https://bigonegarage.ru/uslugi/antikor.html"],["Антикор днища","Основной запрос и варианты","можно ли обработать ржавое днище","https://bigonegarage.ru/uslugi/antikor.html"],["Техническое обслуживание","Основной запрос и варианты","техническое обслуживание автомобиля Москва","https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html"],["Техническое обслуживание","Основной запрос и варианты","ТО автомобиля Соколиная Гора","https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html"],["Техническое обслуживание","Основной запрос и варианты","замена масла в двигателе ВАО","https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html"],["Техническое обслуживание","Основной запрос и варианты","замена масла и масляного фильтра цена","https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html"],["Техническое обслуживание","Основной запрос и варианты","плановое ТО по пробегу","https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html"],["Техническое обслуживание","Основной запрос и варианты","первое ТО после покупки авто с пробегом","https://bigonegarage.ru/uslugi/tehnicheskoe-obsluzhivanie.html"],["Диагностика автомобиля","Основной запрос и варианты","диагностика автомобиля Соколиная Гора","https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html"],["Диагностика автомобиля","Основной запрос и варианты","компьютерная диагностика авто Москва","https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html"],["Диагностика автомобиля","Основной запрос и варианты","диагностика Check Engine ВАО","https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html"],["Диагностика автомобиля","Основной запрос и варианты","считывание ошибок автомобиля цена","https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html"],["Диагностика автомобиля","Основной запрос и варианты","загорелся чек диагностика двигателя","https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html"],["Диагностика автомобиля","Основной запрос и варианты","найти причину вибрации автомобиля","https://bigonegarage.ru/uslugi/diagnostika-avtomobilya.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","шиномонтаж Соколиная Гора","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","шиномонтаж с балансировкой 4 колёс цена","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","шиномонтаж R16 Москва","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","сезонная замена шин ВАО","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","замена комплекта колёс на дисках","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","балансировка одного колеса","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","ремонт прокола шины","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Шиномонтаж и балансировка","Основной запрос и варианты","шиномонтаж кроссовера","https://bigonegarage.ru/uslugi/shinomontazh.html"],["Подвеска","Основной запрос и варианты","ремонт подвески Москва","https://bigonegarage.ru/uslugi/remont-podveski.html"],["Подвеска","Основной запрос и варианты","диагностика ходовой Соколиная Гора","https://bigonegarage.ru/uslugi/remont-podveski.html"],["Подвеска","Основной запрос и варианты","диагностика подвески цена","https://bigonegarage.ru/uslugi/remont-podveski.html"],["Подвеска","Основной запрос и варианты","замена передних амортизаторов","https://bigonegarage.ru/uslugi/remont-podveski.html"],["Подвеска","Основной запрос и варианты","замена сайлентблоков рычага","https://bigonegarage.ru/uslugi/remont-podveski.html"],["Подвеска","Основной запрос и варианты","стук на кочках проверка подвески","https://bigonegarage.ru/uslugi/remont-podveski.html"],["Подвеска","Основной запрос и варианты","ремонт ходовой ВАО","https://bigonegarage.ru/uslugi/remont-podveski.html"],["Тормозная система","Основной запрос и варианты","замена тормозных колодок Москва","https://bigonegarage.ru/uslugi/remont-tormozov.html"],["Тормозная система","Основной запрос и варианты","ремонт тормозной системы Соколиная Гора","https://bigonegarage.ru/uslugi/remont-tormozov.html"],["Тормозная система","Основной запрос и варианты","замена передних тормозных дисков","https://bigonegarage.ru/uslugi/remont-tormozov.html"],["Тормозная система","Основной запрос и варианты","замена задних барабанных колодок","https://bigonegarage.ru/uslugi/remont-tormozov.html"],["Тормозная система","Основной запрос и варианты","диагностика тормозов цена","https://bigonegarage.ru/uslugi/remont-tormozov.html"],["Тормозная система","Основной запрос и варианты","замена суппорта ВАО","https://bigonegarage.ru/uslugi/remont-tormozov.html"],["Тормозная система","Основной запрос и варианты","скрежет при торможении диагностика","https://bigonegarage.ru/uslugi/remont-tormozov.html"],["Двигатель","Основной запрос и варианты","ремонт двигателя Москва","https://bigonegarage.ru/uslugi/remont-dvigatelya.html"],["Двигатель","Основной запрос и варианты","замена ремня ГРМ цена","https://bigonegarage.ru/uslugi/remont-dvigatelya.html"],["Двигатель","Основной запрос и варианты","замена цепи ГРМ ВАО","https://bigonegarage.ru/uslugi/remont-dvigatelya.html"],["Двигатель","Основной запрос и варианты","замер компрессии двигателя","https://bigonegarage.ru/uslugi/remont-dvigatelya.html"],["Двигатель","Основной запрос и варианты","замена прокладки ГБЦ","https://bigonegarage.ru/uslugi/remont-dvigatelya.html"],["Двигатель","Основной запрос и варианты","замена прокладки клапанной крышки","https://bigonegarage.ru/uslugi/remont-dvigatelya.html"],["Двигатель","Основной запрос и варианты","осмотр двигателя Соколиная Гора","https://bigonegarage.ru/uslugi/remont-dvigatelya.html"],["Автоэлектрика","Основной запрос и варианты","автоэлектрик Соколиная Гора","https://bigonegarage.ru/uslugi/avtoelektrika.html"],["Автоэлектрика","Основной запрос и варианты","ремонт электропроводки автомобиля Москва","https://bigonegarage.ru/uslugi/avtoelektrika.html"],["Автоэлектрика","Основной запрос и варианты","ремонт стартера ВАО","https://bigonegarage.ru/uslugi/avtoelektrika.html"],["Автоэлектрика","Основной запрос и варианты","замена генератора автомобиля","https://bigonegarage.ru/uslugi/avtoelektrika.html"],["Автоэлектрика","Основной запрос и варианты","не крутит стартер автоэлектрик","https://bigonegarage.ru/uslugi/avtoelektrika.html"],["Автоэлектрика","Основной запрос и варианты","разряжается аккумулятор диагностика","https://bigonegarage.ru/uslugi/avtoelektrika.html"],["Автоэлектрика","Основной запрос и варианты","регулировка света фар цена","https://bigonegarage.ru/uslugi/avtoelektrika.html"],["Рулевое управление","Основной запрос и варианты","ремонт рулевого управления Москва","https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html"],["Рулевое управление","Основной запрос и варианты","замена рулевой рейки цена","https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html"],["Рулевое управление","Основной запрос и варианты","замена рулевой тяги ВАО","https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html"],["Рулевое управление","Основной запрос и варианты","замена рулевого наконечника Соколиная Гора","https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html"],["Рулевое управление","Основной запрос и варианты","замена насоса ГУР","https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html"],["Рулевое управление","Основной запрос и варианты","люфт руля диагностика","https://bigonegarage.ru/uslugi/rulevoe-upravlenie.html"],["Трансмиссия","Основной запрос и варианты","ремонт трансмиссии Москва","https://bigonegarage.ru/uslugi/remont-transmissii.html"],["Трансмиссия","Основной запрос и варианты","замена сцепления цена","https://bigonegarage.ru/uslugi/remont-transmissii.html"],["Трансмиссия","Основной запрос и варианты","ремонт КПП ВАО","https://bigonegarage.ru/uslugi/remont-transmissii.html"],["Трансмиссия","Основной запрос и варианты","замена масла в МКПП Соколиная Гора","https://bigonegarage.ru/uslugi/remont-transmissii.html"],["Трансмиссия","Основной запрос и варианты","замена рабочего цилиндра сцепления","https://bigonegarage.ru/uslugi/remont-transmissii.html"],["Трансмиссия","Основной запрос и варианты","замена привода автомобиля","https://bigonegarage.ru/uslugi/remont-transmissii.html"],["Трансмиссия","Основной запрос и варианты","машина дёргается при трогании диагностика","https://bigonegarage.ru/uslugi/remont-transmissii.html"],["Отопление и охлаждение","Основной запрос и варианты","ремонт печки автомобиля Москва","https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html"],["Отопление и охлаждение","Основной запрос и варианты","замена радиатора печки цена","https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html"],["Отопление и охлаждение","Основной запрос и варианты","ремонт системы охлаждения ВАО","https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html"],["Отопление и охлаждение","Основной запрос и варианты","замена радиатора охлаждения","https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html"],["Отопление и охлаждение","Основной запрос и варианты","замена помпы и термостата","https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html"],["Отопление и охлаждение","Основной запрос и варианты","не греет печка автосервис","https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html"],["Отопление и охлаждение","Основной запрос и варианты","поиск утечки антифриза Соколиная Гора","https://bigonegarage.ru/uslugi/otoplenie-i-ohlazhdenie.html"],["Выхлопная система","Основной запрос и варианты","ремонт глушителя Москва","https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html"],["Выхлопная система","Основной запрос и варианты","замена гофры глушителя ВАО","https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html"],["Выхлопная система","Основной запрос и варианты","сварка глушителя Соколиная Гора","https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html"],["Выхлопная система","Основной запрос и варианты","заварить глушитель цена","https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html"],["Выхлопная система","Основной запрос и варианты","замена резонатора","https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html"],["Выхлопная система","Основной запрос и варианты","ремонт выхлопной системы","https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html"],["Выхлопная система","Основной запрос и варианты","замена приёмной трубы","https://bigonegarage.ru/uslugi/vyhlopnaya-sistema.html"],["Топливная система","Основной запрос и варианты","диагностика топливной системы Москва","https://bigonegarage.ru/uslugi/toplivnaya-sistema.html"],["Топливная система","Основной запрос и варианты","промывка топливного бака цена","https://bigonegarage.ru/uslugi/toplivnaya-sistema.html"],["Топливная система","Основной запрос и варианты","замена датчика уровня топлива","https://bigonegarage.ru/uslugi/toplivnaya-sistema.html"],["Топливная система","Основной запрос и варианты","замена топливной трубки ВАО","https://bigonegarage.ru/uslugi/toplivnaya-sistema.html"],["Топливная система","Основной запрос и варианты","замена лямбда-зонда Соколиная Гора","https://bigonegarage.ru/uslugi/toplivnaya-sistema.html"],["Топливная система","Основной запрос и варианты","неверно показывает уровень топлива","https://bigonegarage.ru/uslugi/toplivnaya-sistema.html"],["Перетяжка салона","Основной запрос и варианты","перетяжка руля Москва","https://bigonegarage.ru/uslugi/peretyazhka-salona.html"],["Перетяжка салона","Основной запрос и варианты","перетяжка салона авто Соколиная Гора","https://bigonegarage.ru/uslugi/peretyazhka-salona.html"],["Перетяжка салона","Основной запрос и варианты","перетяжка потолка автомобиля цена","https://bigonegarage.ru/uslugi/peretyazhka-salona.html"],["Перетяжка салона","Основной запрос и варианты","перетяжка передних сидений","https://bigonegarage.ru/uslugi/peretyazhka-salona.html"],["Перетяжка салона","Основной запрос и варианты","перетяжка дверных карт ВАО","https://bigonegarage.ru/uslugi/peretyazhka-salona.html"],["Перетяжка салона","Основной запрос и варианты","перетяжка подлокотника автомобиля","https://bigonegarage.ru/uslugi/peretyazhka-salona.html"],["Шумоизоляция автомобиля","Основной запрос и варианты","шумоизоляция дверей автомобиля Москва","https://bigonegarage.ru/uslugi/shumoizolyatsiya.html"],["Шумоизоляция автомобиля","Основной запрос и варианты","шумоизоляция 4 дверей цена","https://bigonegarage.ru/uslugi/shumoizolyatsiya.html"],["Шумоизоляция автомобиля","Основной запрос и варианты","шумоизоляция дверей под акустику","https://bigonegarage.ru/uslugi/shumoizolyatsiya.html"],["Шумоизоляция автомобиля","Основной запрос и варианты","дребезжит обшивка двери автомобиля","https://bigonegarage.ru/uslugi/shumoizolyatsiya.html"],["Шумоизоляция автомобиля","Основной запрос и варианты","шумоизоляция авто Соколиная Гора","https://bigonegarage.ru/uslugi/shumoizolyatsiya.html"],["Установка автозвука","Основной запрос и варианты","установка автозвука Москва","https://bigonegarage.ru/uslugi/avtozvuk.html"],["Установка автозвука","Основной запрос и варианты","установка магнитолы Соколиная Гора","https://bigonegarage.ru/uslugi/avtozvuk.html"],["Установка автозвука","Основной запрос и варианты","замена штатной магнитолы цена","https://bigonegarage.ru/uslugi/avtozvuk.html"],["Установка автозвука","Основной запрос и варианты","установка динамиков в двери","https://bigonegarage.ru/uslugi/avtozvuk.html"],["Установка автозвука","Основной запрос и варианты","подключение усилителя в авто ВАО","https://bigonegarage.ru/uslugi/avtozvuk.html"],["Установка автозвука","Основной запрос и варианты","установка автомобильной акустики","https://bigonegarage.ru/uslugi/avtozvuk.html"],["Химчистка салона","Основной запрос и варианты","химчистка салона автомобиля Москва","https://bigonegarage.ru/uslugi/himchistka-salona.html"],["Химчистка салона","Основной запрос и варианты","химчистка авто Соколиная Гора","https://bigonegarage.ru/uslugi/himchistka-salona.html"],["Химчистка салона","Основной запрос и варианты","химчистка сидений автомобиля цена","https://bigonegarage.ru/uslugi/himchistka-salona.html"],["Химчистка салона","Основной запрос и варианты","чистка обивки салона ВАО","https://bigonegarage.ru/uslugi/himchistka-salona.html"],["Химчистка салона","Основной запрос и варианты","пятна на сиденье автомобиля химчистка","https://bigonegarage.ru/uslugi/himchistka-salona.html"],["Химчистка салона","Основной запрос и варианты","сколько сохнет салон после химчистки","https://bigonegarage.ru/uslugi/himchistka-salona.html"]];
+const el=id=>document.getElementById(id);
+const all=[...document.querySelectorAll('.entry')];
+const visible=()=>all.filter(d=>!d.hidden);
+const norm=s=>s.toLowerCase().replaceAll('ё','е').trim();
+const btn=el('toggle');
+const title=()=>{btn.textContent=visible().every(d=>d.open)?'Свернуть все':'Раскрыть все';btn.disabled=visible().length===0};
+function filter(){
+  const words=norm(el('query').value).split(/\s+/);
+  all.forEach((d,i)=>{
+    const content=norm([...d.querySelectorAll('summary,.key,h4')].map(n=>n.textContent).join(' '));
+    d.hidden=!words.every(w=>content.includes(w));
+    d.open=words[0]?!d.hidden:i===0;
+  });
+  el('result').textContent=visible().length?'Показано '+visible().length+' из '+all.length:'Ничего не найдено. Измените запрос.';
+  title();
+}
+el('query').oninput=filter;
+btn.onclick=()=>{const open=visible().some(d=>!d.open);visible().forEach(d=>d.open=open);title()};
+function save(text,name,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+all.forEach(d=>{
+ d.addEventListener('toggle',title);
+ d.querySelector('.save').onclick=()=>save([...d.querySelectorAll('.key')].map(n=>n.textContent).join('\n'),d.id+'.txt','text/plain');
+});
+el('csv').onclick=()=>{
+ const data=[['Услуга','Группа запросов','Фраза','Целевой адрес'],...rows];
+ save('\ufeff'+data.map(r=>r.map(c=>'"'+c.replaceAll('"','""')+'"').join(';')).join('\r\n'),'big-one-garage-seo.csv','text/csv');
+};
+let opened;
+window.onbeforeprint=()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)};
+window.onafterprint=()=>opened?.forEach(d=>d.open=false);
+filter();
+
+</script>
+</body></html>
