@@ -4,6 +4,7 @@
    description, canonical address and structured data; then writes sitemap.xml and robots.txt.
    Every address comes from site.json → siteUrl, so moving to another domain is one edit there. */
 import { searchMetadata } from '../src/data/search-metadata.js';
+import { cards } from './share-cards.mjs';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { personalDataPages } from '../src/personal-data.js';
@@ -33,16 +34,35 @@ const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').r
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 const amount = (price) => Number(String(price).replace(/\D/g, '')) || 0;
 
-function page({ file, route, title, description, preview, ld = [], noindex = false }) {
+// Keep the complete preview before the inline CSS, available without running JavaScript.
+function shareTags(file, url, title, description) {
+  const slug = path.basename(file, '.html');
+  const card = cards[slug];
+  const imagePath = `assets/share/${slug}.jpg`;
+  if (!card?.alt || !existsSync(path.join(client, imagePath))) {
+    throw new Error(`Missing preview for ${file}. Check scripts/share-cards.mjs and export the covers.`);
+  }
+  const image = siteUrl + imagePath;
+  const alt = `${card.heading.replace(/\n/g, ' ')}. ${card.alt}`;
+  const tags = {
+    'og:type': 'website', 'og:site_name': 'Big One Garage', 'og:locale': 'ru_RU',
+    'og:url': url, 'og:title': title, 'og:description': description,
+    'og:image': image, 'og:image:type': 'image/jpeg', 'og:image:width': '1200',
+    'og:image:height': '630', 'og:image:alt': alt,
+    'twitter:card': 'summary_large_image', 'twitter:title': title,
+    'twitter:description': description, 'twitter:image': image, 'twitter:image:alt': alt,
+  };
+  return Object.entries(tags).map(([key, value]) =>
+    `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escape(value)}">`
+  ).join('\n    ');
+}
+
+function page({ file, route, title, description, ld = [], noindex = false }) {
   const url = siteUrl + file.replace(/(^|\/)index\.html$/, '');
   let html = template
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>\n    ${shareTags(file, url, title, description)}`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + escape(description))
-    .replace(/(<meta property="og:title" content=")[^"]*/, (_, start) => start + escape(title))
-    .replace(/(<meta property="og:description" content=")[^"]*/, (_, start) => start + escape(description))
     .replace(/(<link rel="canonical" href=")[^"]*/, (_, start) => start + escape(url))
-    .replace(/(<meta property="og:url" content=")[^"]*/, (_, start) => start + escape(url))
-    .replace(/(<meta property="og:image" content=")[^"]*/, (tag, start) => preview ? start + escape(siteUrl + 'assets/' + preview) : tag)
     .replace('</head>', () => `${noindex ? '<meta name="robots" content="noindex, follow">' : ''}${ld.map(jsonLd).join('')}</head>`);
   const body = render(base + route);
   if (body.length < 2000) throw new Error(`Prerender of ${file} produced almost no content`);
@@ -62,7 +82,7 @@ const serviceData = (direction) => ({
   url: siteUrl + direction.path,
   name: direction.h1,
   description: direction.lead,
-  ...(direction.photo?.file && { image: siteUrl + 'assets/' + direction.photo.file }),
+  image: siteUrl + 'assets/' + cards[direction.slug].file,
   provider: { '@id': siteUrl + '#garage' },
   areaServed: { '@type': 'City', name: 'Москва' },
   hasOfferCatalog: {
@@ -98,18 +118,22 @@ for (const direction of directions) {
     return `от ${direction.from.toLocaleString('ru-RU').replace(/\s/g, ' ')} ₽`;
   });
   urls.push(page({
-    file: direction.path, route: direction.path, preview: direction.preview,
+    file: direction.path, route: direction.path,
     title: `${metadata.title} | Big One Garage`, description,
     ld: [breadcrumbs([['Главная', siteUrl], ['Все услуги', siteUrl + 'prices.html'], [direction.name, siteUrl + direction.path]]),
       serviceData(direction), ...(direction.questions ? [faqData(direction.questions)] : [])],
   }));
 }
 
-for (const { path: route, title } of Object.values(personalDataPages)) {
+const legalDescriptions = {
+  privacy: 'Какие данные получает Big One Garage при записи на ремонт, для чего они нужны, как долго хранятся и куда обратиться с вопросами.',
+  consent: 'Какие данные вы передаёте при отправке заявки в автосервис, как их использует ООО «БигВан» и как отозвать согласие.',
+};
+for (const [key, { path: route, title }] of Object.entries(personalDataPages)) {
   // Keep legal documents crawlable so search engines can read their noindex directive.
   page({
     file: route, route, title: `${title} | The Big One Garage`,
-    description: `${title} посетителей сайта автосервиса The Big One Garage.`,
+    description: legalDescriptions[key],
     noindex: true,
   });
 }
@@ -121,6 +145,9 @@ if (base === '/') copyFileSync(path.join(root, 'deploy', 'apache.htaccess'), pat
 const notFound = path.join(client, '404.html');
 if (existsSync(notFound)) {
   let html = readFileSync(notFound, 'utf8').replaceAll('/big-site/', base);
+  const description = 'По этой ссылке нет страницы. Перейдите на главную Big One Garage или откройте каталог услуг и цен автосервиса.';
+  html = html.replace(/<title>([^<]+)<\/title>/, (tag, title) =>
+    `${tag}\n<meta name="description" content="${escape(description)}">\n${shareTags('404.html', siteUrl + '404.html', title, description)}`);
   // The same Metrika counter as on the other pages, so visits to missing addresses are counted too.
   const counter = template.match(/<script type="text\/javascript">[\s\S]*?mc\.yandex\.ru\/metrika[\s\S]*?<\/script>/)?.[0];
   if (counter && !html.includes('mc.yandex.ru/metrika')) html = html.replace('<head>', () => `<head>\n${counter}`);

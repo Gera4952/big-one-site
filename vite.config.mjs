@@ -51,15 +51,9 @@ function structuredData() {
       return [
         ...metrika,
         ...verification,
-        { tag: "link", attrs: { rel: "canonical", href: url }, injectTo: "head" },
+        { tag: "link", attrs: { rel: "canonical", href: url }, injectTo: "head-prepend" },
         { tag: "link", attrs: { rel: "icon", type: "image/png", sizes: "120x120", href: `${base}favicon-120.png` }, injectTo: "head" },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:url", content: url }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:image", content: data.image }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:image:width", content: "1200" }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:image:height", content: "630" }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:locale", content: "ru_RU" }, injectTo: "head" },
-        { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" }, injectTo: "head" },
         { tag: "script", attrs: { type: "application/ld+json" }, children: JSON.stringify(data), injectTo: "head" },
       ];
     },

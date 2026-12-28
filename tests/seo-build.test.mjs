@@ -46,6 +46,50 @@ test('each sitemap address has its own complete, indexable HTML document', async
   }
 });
 
+test('each page has a complete static link preview before CSS and a distinct 1200 × 630 JPEG', async () => {
+  const urls = [...(await read('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  const origin = urls[0];
+  const files = urls.map(url => url.slice(origin.length) || 'index.html');
+  files.push('privacy.html', 'personal-data-consent.html', '404.html');
+  const images = [], titles = new Set(), descriptions = new Set();
+  for (const file of files) {
+    const head = (await read(file)).split('</head>')[0];
+    const tags = [...head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)];
+    const meta = key => {
+      const values = tags.filter(([, name]) => name === key);
+      assert.equal(values.length, 1, `${file}: ${key}`);
+      assert.ok(values[0].index < head.indexOf('<style>'), `${file}: late ${key}`);
+      return values[0][2];
+    };
+    const title = meta('og:title'), description = meta('og:description');
+    assert.ok(!titles.has(title) && !descriptions.has(description), file);
+    titles.add(title);
+    descriptions.add(description);
+    assert.equal(title, head.match(/<title>([^<]+)<\/title>/)?.[1]);
+    assert.equal(description, meta('description'));
+    assert.doesNotMatch(description, /undefined|\{price\}/);
+    assert.equal(meta('og:url'), new URL(file === 'index.html' ? '' : file, origin).href);
+    assert.equal(meta('og:locale'), 'ru_RU');
+    assert.equal(meta('og:site_name'), 'Big One Garage');
+    assert.equal(meta('og:type'), 'website');
+    assert.equal(meta('twitter:card'), 'summary_large_image');
+    for (const name of ['title', 'description', 'image', 'image:alt']) {
+      assert.equal(meta('twitter:' + name), meta('og:' + name), file);
+    }
+    const asset = 'assets/share/' + path.basename(file, '.html') + '.jpg';
+    assert.equal(meta('og:image'), new URL(asset, origin).href);
+    assert.equal(meta('og:image:type'), 'image/jpeg');
+    assert.equal(meta('og:image:width'), '1200');
+    assert.equal(meta('og:image:height'), '630');
+    const jpeg = await readFile(path.join(root, asset));
+    assert.equal(jpeg.readUInt16BE(0), 0xffd8, asset);
+    const frame = jpeg.toString('latin1').search(/\xff[\xc0\xc2]/);
+    assert.ok(frame > 0 && jpeg.readUInt16BE(frame + 5) === 630 && jpeg.readUInt16BE(frame + 7) === 1200, asset);
+    assert.ok(!images.some(other => other.equals(jpeg)), asset);
+    images.push(jpeg);
+  }
+});
+
 test('home service rows have six different lazy thumbnails and link to their prices', async () => {
   const html = await read('index.html');
   const cards = [...html.matchAll(/<a class="service-card" href="\/(uslugi\/[^"]+)"[^>]*>(.*?)<\/a>/gs)];

@@ -46,3 +46,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 - Keep the home hero about the full range of repairs and maintenance. Use «Кузовные работы» for the interactive body part selector on the home page because it covers both welding and painting. Preserve its interactions.
 - Include a small, relevant photo from the catalog in each home service row to help visitors find the right service.
+- Generate static Open Graph and Twitter Card metadata for every page. Use a distinct 1200 × 630 cover, page title and description, with service prices drawn from the price list.
