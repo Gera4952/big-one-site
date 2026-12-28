@@ -21,9 +21,9 @@ function StartingPrice({ direction }) {
   </p>;
 }
 
-export function CatalogThumbnail({ direction }) {
+export function CatalogThumbnail({ direction, loading = 'lazy' }) {
   const file = direction.photo?.thumb || direction.photo?.file || (direction.image && `service-${direction.image}.webp`);
-  if (file) return <img src={`${BASE}assets/${file}`} width={96} height={72} alt="" loading="lazy" decoding="async" />;
+  if (file) return <img src={`${BASE}assets/${file}`} width={96} height={72} alt="" loading={loading} decoding="async" />;
   const Icon = direction.slug === 'pokraska-avtomobilya' ? PaintBucket : CarProfile;
   return <span className="catalog-symbol" aria-hidden="true"><Icon size={34} weight="light" /></span>;
 }

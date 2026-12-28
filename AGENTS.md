@@ -16,9 +16,9 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Local-only delivery; user publishes through Git. Initial base path /big-site/, configurable to /.
 - Leads go to the service email thebigonegarage@bk.ru via server SMTP, never simulated success.
 - Reviews use Yandex organization 152908357603 with original-source link. Show a dark carousel of attributed review summaries on the home page, with three cards on desktop and a link to all Yandex Maps reviews.
-- On the home page, highlight «Сварка кузова» and «Покраска автомобиля» with direct links and prices from services.json. Welding starts at 2 500 ₽ for a small sill patch. Other bodywork prices follow the owner's Avito listings.
+- On the home page, highlight «Сварка кузова» and «Техническое обслуживание» directly below the hero. Place «Покраска автомобиля» in the regular «Услуги и цены» list and keep it in the interactive bodywork guide. Show the basic maintenance price and a short description from the catalog.
 - Use real photographs only for new content. Prefer the owner's workshop stills in the home page links, service catalog, service pages and share previews. Keep the workshop photo in «Как проходит ремонт». The current paint page shows work at the bumper and wheel arch. Replace that picture when a photo of the actual paintwork is available.
-- The home page uses the owner's welding footage as a muted, looping background. Keep the pause control, the still poster for reduced motion or data saving, and the two price examples for each featured service.
+- The home page uses the owner's welding footage as a muted, looping background. Keep the pause control, the still poster for reduced motion or data saving, and both welding price examples from services.json. Welding starts at 2 500 ₽ for a small sill patch. Other bodywork prices follow the owner's Avito listings.
 
 - Emphasize service for all vehicle makes, models and years; use symptom-based entry points and plain-language explanations before the detailed price list.
 

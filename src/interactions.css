@@ -20,7 +20,7 @@ dialog { overscroll-behavior-y: contain; }
 :is(a,button,summary) { touch-action: manipulation; }
 .catalog-grid a { scroll-margin-top: 72px; }
 .price-work strong, .catalog-works strong, .home-service-price strong { font-variant-numeric: tabular-nums; }
-.body-services a, .catalog-service, .service-card, .price-work { position: relative; }
+.featured-services a, .catalog-service, .service-card, .price-work { position: relative; }
 .service-card::before, .header nav a::after {
   content: ''; position: absolute; pointer-events: none; left: 0; right: 0; bottom: -1px; height: 2px;
   background: #ef594a; transform: scaleX(0); transform-origin: left;
@@ -33,8 +33,8 @@ dialog { overscroll-behavior-y: contain; }
 .price-work::before {
   content: ''; position: absolute; width: 3px; left: 0; inset-block: 0; transform: scaleY(0); background: var(--red-text);
 }
-:is(.body-services a,.catalog-service,.price-work,.photo-action,.part-options button):active { background-color: #45312d; }
-:is(.body-services a,.catalog-service,.price-work):focus-visible { background-color: var(--surface-2); }
+:is(.featured-services a,.catalog-service,.price-work,.photo-action,.part-options button):active { background-color: #45312d; }
+:is(.featured-services a,.catalog-service,.price-work):focus-visible { background-color: var(--surface-2); }
 .service-card:focus-visible::before, .header nav a:focus-visible::after,
 .price-work:focus-visible::before { transform: none; }
 .review-progress { align-self: center; flex: 1; height: 2px; border-radius: 2px; background: var(--line); margin-right: 12px; }
@@ -45,7 +45,7 @@ dialog { overscroll-behavior-y: contain; }
   .price-work:hover svg, .catalog-works a:hover svg, .bodywork-faq summary:hover { color: var(--red-text); }
   .icon-button:hover:not([aria-disabled=true]) { color: white; background-color: #353631; }
   .consultation-phone:hover, .contact-phone:hover, .header-phone:hover, .guide-work:hover svg { color: var(--red-text); }
-  .catalog-service:hover, .body-services a:hover { box-shadow: inset 0 0 0 1px #ed7d684f; }
+  .catalog-service:hover, .featured-services a:hover { box-shadow: inset 0 0 0 1px #ed7d684f; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-location::before { animation: accent-in .5s var(--ease-out); transform-origin: left; }
@@ -61,21 +61,21 @@ dialog { overscroll-behavior-y: contain; }
   .consultation-request button[aria-expanded=true] svg { transform: rotate(180deg); }
   dialog[open]:not(.dialog-fallback) { animation: panel-in .28s var(--ease-out); }
   dialog[open]::backdrop { animation: dim-in .24s ease-out; }
-  :is(.body-services a,.catalog-service,.photo-action,.messenger,.icon-button):active { transform: scale(.98); }
+  :is(.featured-services a,.catalog-service,.photo-action,.messenger,.icon-button):active { transform: scale(.98); }
   .in-view { animation: rise-in .48s var(--ease-out); }
   .car-figure.in-view .part-point[aria-pressed=true]::before { animation: locate-part .65s .15s var(--ease-out); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .body-services a, .catalog-service, .photo-action, .messenger, .icon-button { transition: transform .25s var(--ease-out), background-color .18s, border-color .18s; }
-  .body-services a:hover, .catalog-service:hover, .button:hover:not(:disabled), .photo-action:hover, .messenger:hover { transform: translateY(-2px); }
-  :is(.body-services a,.catalog-service,.button,.photo-action,.messenger):hover:active:not(:disabled) { transform: scale(.985); }
+  .featured-services a, .catalog-service, .photo-action, .messenger, .icon-button { transition: transform .25s var(--ease-out), background-color .18s, border-color .18s; }
+  .featured-services a:hover, .catalog-service:hover, .button:hover:not(:disabled), .photo-action:hover, .messenger:hover { transform: translateY(-2px); }
+  :is(.featured-services a,.catalog-service,.button,.photo-action,.messenger):hover:active:not(:disabled) { transform: scale(.985); }
   .work-thumb img, .service-thumb img, .catalog-service img { transition: transform .52s var(--ease-out); }
-  .body-services a:hover .work-thumb img, .service-card:hover .service-thumb img { transform: scale(1.09); }
+  .featured-services a:hover .work-thumb img, .service-card:hover .service-thumb img { transform: scale(1.09); }
   .catalog-service:hover img { transform: scale(1.045); }
   .service-card::before, .header nav a::after, .price-work::before { transition: transform .27s var(--ease-out); }
   :is(.photo-action,.guide-work,.price-work,.catalog-works a,.button,.home-proof a,.symptom-shortcuts a) > svg:last-child,
-  .body-services h2 svg { transition: transform .24s var(--ease-out); }
-  :is(.button.primary,.guide-work,.price-work):hover > svg:last-child, .body-services a:hover h2 svg { transform: translate(2px,-2px); }
+  .featured-services h2 svg { transition: transform .24s var(--ease-out); }
+  :is(.button.primary,.guide-work,.price-work):hover > svg:last-child, .featured-services a:hover h2 svg { transform: translate(2px,-2px); }
   :is(.photo-action,.catalog-works a,.home-proof a,.symptom-shortcuts a):hover > svg:last-child { transform: translateX(3px); }
 }
 @keyframes rise-in { from { opacity: .65; transform: translateY(10px); } }

@@ -166,10 +166,32 @@ test('service metadata matches visible starting prices, headings and incoming se
   assert.deepEqual(linked, new Set(routes));
 });
 
+test('home highlights welding and maintenance, with painting in the service list', async () => {
+  const home = (await read('index.html')).replaceAll('<!-- -->', '').replace(/\s+/g, ' ');
+  const featured = home.match(/<nav class="featured-services".*?<\/nav>/)?.[0];
+  assert.ok(featured);
+  const links = [...featured.matchAll(/<a href="\/uslugi\/([^"]+)\.html">(.*?)<\/a>/g)];
+  assert.deepEqual(links.map(match => match[1]), ['svarochnye-raboty', 'tehnicheskoe-obsluzhivanie']);
+  const maintenance = links[1][2];
+  assert.match(maintenance, /service-maintenance\.webp/);
+  assert.match(maintenance, /<h2>Техническое обслуживание/);
+  assert.match(maintenance, /Базовое ТО<strong>от 2 000 ₽<\/strong>/);
+  assert.match(maintenance, /Замена масла и фильтров/);
+  const services = home.match(/<div class="service-grid">.*?<\/section>/)?.[0];
+  assert.ok(services);
+  assert.doesNotMatch(services, /tehnicheskoe-obsluzhivanie|svarochnye-raboty/);
+  assert.equal(services.match(/href="\/uslugi\/pokraska-avtomobilya\.html"/g)?.length, 1);
+  for (const [, slug, card] of links) {
+    const prices = [...card.matchAll(/<strong>([^<]+)<\/strong>/g)];
+    assert.equal(prices.length, slug === 'svarochnye-raboty' ? 2 : 1);
+    const page = (await read(`uslugi/${slug}.html`)).replace(/\s+/g, ' ');
+    for (const [, price] of prices) assert.ok(page.includes(`<strong>${price}</strong>`), slug);
+  }
+});
+
 test('bodywork prices, questions and links agree across the home page, catalog and search markup', async () => {
   const clean = text => text.replaceAll('<!-- -->', '').replace(/\s+/g, ' ');
-  const home = clean(await read('index.html')).match(/<nav class="body-services".*?<\/nav>/)?.[0];
-  assert.ok(home);
+  const home = clean(await read('index.html'));
   const catalog = clean(await read('prices.html'));
   const sitemap = await read('sitemap.xml');
   for (const { route, start, count, faqCount } of bodywork) {
@@ -179,9 +201,6 @@ test('bodywork prices, questions and links agree across the home page, catalog a
     assert.ok(sitemap.includes(`/${route}</loc>`));
     const examples = home.split(link)[1].split('</a>')[0];
     assert.ok(examples.includes(`<strong>${start}</strong>`));
-    const prices = [...examples.matchAll(/<strong>([^<]+)<\/strong>/g)];
-    assert.equal(prices.length, 2);
-    for (const [, price] of prices) assert.ok(content.includes(`<strong>${price}</strong>`));
     const startingPrice = `class="service-starting-price"><strong>${start}</strong>`;
     assert.ok(catalog.split(link)[1].split('</a>')[0].includes(startingPrice));
     assert.ok(content.includes(startingPrice));

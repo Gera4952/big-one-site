@@ -23,8 +23,9 @@ const mapWidget = 'https://yandex.ru/map-widget/v1/org/the_big_one_garage/152908
 const trustIcons = { shield: ShieldCheck, eye: Eye, handshake: Handshake, card: CreditCard, chat: ChatCircleDots, star: Star, list: ListChecks, wrench: Wrench, clock: Clock };
 const photoCredits = directions.filter(({ photo }) => photo?.credit);
 const bodyServices = ['svarochnye-raboty', 'pokraska-avtomobilya'].map(directionBySlug);
+const featuredServices = ['svarochnye-raboty', 'tehnicheskoe-obsluzhivanie'].map(directionBySlug);
 const canSendPhoto = Boolean(whatsappUrl || telegramUrl || maxUrl);
-const mainServices = ['modal-412248', 'modal-412250', 'modal-412249', 'modal-412318', 'modal-412321', 'modal-412324'].map(directionById);
+const mainServices = ['body-paint', 'modal-412250', 'modal-412249', 'modal-412318', 'modal-412321', 'modal-412324'].map(directionById);
 const visits = ['Сегодня', 'Завтра', 'На этой неделе', 'Пока только узнать цену'];
 const leadLabel = (...parts) => parts.filter(Boolean).join(' · ');
 const ratingText = site.rating ? `${Number(site.rating.value).toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}` : null;
@@ -68,16 +69,21 @@ function Brand() {
   return <a className="brand" href={BASE}><img src={`${BASE}assets/big-one-garage-logo.webp`} alt="The Big One Garage" width={299} height={170} /></a>;
 }
 
-function BodyServices() {
-  return <nav className="body-services" aria-label="Кузовные работы">
-    {bodyServices.map(direction =>
-      <a key={direction.slug} href={BASE + direction.path}>
-        {direction.photo?.thumb && <div className="work-thumb"><img src={`${BASE}assets/${direction.photo.thumb}`} width={160} height={120} alt="" decoding="async" /></div>}
+function FeaturedServices() {
+  return <nav className="featured-services" aria-label="Основные услуги">
+    {featuredServices.map(direction => {
+      const examples = rowsOf(direction).filter(row => row.homeLabel);
+      return <a key={direction.slug} href={BASE + direction.path}>
+        <div className="work-thumb"><CatalogThumbnail direction={direction} loading="eager" /></div>
         <h2>{direction.catalogTitle}<ArrowUpRight size={22} aria-hidden="true" /></h2>
-        {rowsOf(direction).filter(row => row.homeLabel).map(row =>
+        {examples.length ? examples.map(row =>
           <span key={row.name}>{row.homeLabel}<strong>{row.price}</strong></span>
-        )}
-      </a>)}
+        ) : <>
+          <span>{direction.priceFor}<strong>от {direction.from.toLocaleString('ru-RU')} ₽</strong></span>
+          <span>{direction.catalogDescription}</span>
+        </>}
+      </a>;
+    })}
   </nav>;
 }
 
@@ -441,7 +447,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         </div>
         {canSendPhoto && <a className="photo-action" href="#photo-estimate"><Camera size={19} aria-hidden="true" />Оценить по фото<ArrowRight size={16} aria-hidden="true" /></a>}
       </section>
-      <div className="featured-work wrap"><BodyServices /></div>
+      <div className="featured-work wrap"><FeaturedServices /></div>
 
       <nav className="home-proof wrap" id="trust" aria-label="Мастерская и отзывы">
         <a href="#about">Фото мастерской <ArrowRight size={16} aria-hidden="true" /></a>
