@@ -29,7 +29,7 @@ export function hoursText() {
     const days = [...rule.days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
     const order = days.map(d => (d + 6) % 7);
     const continuous = order.every((d, i) => i === 0 || d === order[i - 1] + 1);
-    const label = days.length > 2 && continuous ? `${DAY_SHORT[days[0]]}–${DAY_SHORT[days.at(-1)]}` : days.map(d => DAY_SHORT[d]).join(', ');
+    const label = days.length > 2 && continuous ? `${DAY_SHORT[days[0]]}–${DAY_SHORT[days[days.length - 1]]}` : days.map(d => DAY_SHORT[d]).join(', ');
     return `${label} ${rule.open}–${rule.close}`;
   }).join(' · ');
 }
@@ -37,7 +37,11 @@ export function hoursText() {
 /* { open: true, text: "Открыто до 20:00" } or { open: false, text: "Откроемся завтра в 10:00" } */
 export function openStatus(date = new Date()) {
   if (!site.hours?.length) return null;
-  const { day, time } = moscowNow(date);
+  // Some WebViews have no time zone database or formatToParts. Leave the static hours visible.
+  let clock;
+  try { clock = moscowNow(date); } catch { return null; }
+  const { day, time } = clock;
+  if (day < 0 || !Number.isFinite(time)) return null;
   const today = hoursFor(day);
   if (today && time >= minutes(today.open) && time < minutes(today.close)) return { open: true, text: `Сейчас открыто, до ${today.close}` };
   if (today && time < minutes(today.open)) return { open: false, text: `Откроемся сегодня в ${today.open}` };

@@ -69,8 +69,8 @@ dialog { overscroll-behavior-y: contain; }
   .body-services a, .catalog-service, .photo-action, .messenger, .icon-button { transition: transform .25s var(--ease-out), background-color .18s, border-color .18s; }
   .body-services a:hover, .catalog-service:hover, .button:hover:not(:disabled), .photo-action:hover, .messenger:hover { transform: translateY(-2px); }
   :is(.body-services a,.catalog-service,.button,.photo-action,.messenger):hover:active:not(:disabled) { transform: scale(.985); }
-  .work-thumb img, .catalog-service img { transition: transform .52s var(--ease-out); }
-  .body-services a:hover .work-thumb img { transform: scale(1.09); }
+  .work-thumb img, .service-thumb img, .catalog-service img { transition: transform .52s var(--ease-out); }
+  .body-services a:hover .work-thumb img, .service-card:hover .service-thumb img { transform: scale(1.09); }
   .catalog-service:hover img { transform: scale(1.045); }
   .service-card::before, .header nav a::after, .price-work::before { transition: transform .27s var(--ease-out); }
   :is(.photo-action,.guide-work,.price-work,.catalog-works a,.button,.home-proof a,.symptom-shortcuts a) > svg:last-child,

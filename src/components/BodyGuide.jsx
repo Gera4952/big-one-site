@@ -63,7 +63,7 @@ export function BodyGuide({ Messengers }) {
   return <section className="body-guide section" id="photo-estimate" aria-labelledby="guide-heading">
     <div className="wrap guide-layout">
       <div>
-        <h2 id="guide-heading">Сварочные работы</h2>
+        <h2 id="guide-heading">Кузовные работы</h2>
         <p>Выберите деталь, чтобы увидеть цены на сварку или покраску.</p>
         <PartSelector areas={areas} area={area} pick={pick} label="Деталь кузова" />
       </div>

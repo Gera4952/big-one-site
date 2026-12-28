@@ -1,4 +1,4 @@
-export const normalize = (text) => text.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/(^|\s)[rр]\s*(?=\d)/g, '$1r');
+export const normalize = (text) => text.toLocaleLowerCase('ru').replace(/ё/g, 'е').replace(/(^|\s)[rр]\s*(?=\d)/g, '$1r');
 // Common inflections and alternate spellings used in customer requests.
 const searchForms = [
   [/^колод(?:ка|ки|ок|ку|ками|ках|кам)$/, 'колодки'],

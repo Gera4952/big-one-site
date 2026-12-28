@@ -12,7 +12,7 @@ export function WorkshopVideo() {
   function play() {
     const clip = video.current;
     clip.muted = true;
-    clip.play().catch(error => {
+    clip.play()?.catch(error => {
       // A browser can require a tap even for a muted clip.
       if (error.name === 'NotAllowedError') manual.current = false;
       else if (error.name !== 'AbortError') setFailed(true);
@@ -21,11 +21,11 @@ export function WorkshopVideo() {
 
   useEffect(() => {
     const clip = video.current;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     const connection = navigator.connection;
     let visible = !window.IntersectionObserver;
     function sync() {
-      const enabled = manual.current ?? !(motion.matches || connection?.saveData);
+      const enabled = manual.current ?? Boolean(motion && !motion.matches && !connection?.saveData);
       if (visible && !document.hidden && enabled) play();
       else clip.pause();
     }
@@ -39,13 +39,15 @@ export function WorkshopVideo() {
     });
     observer?.observe(clip);
     document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', preferencesChanged);
-    connection?.addEventListener('change', preferencesChanged);
+    if (motion?.addEventListener) motion.addEventListener('change', preferencesChanged);
+    else motion?.addListener?.(preferencesChanged);
+    connection?.addEventListener?.('change', preferencesChanged);
     if (!observer) sync();
     return () => {
       observer?.disconnect();
-      motion.removeEventListener('change', preferencesChanged);
-      connection?.removeEventListener('change', preferencesChanged);
+      if (motion?.removeEventListener) motion.removeEventListener('change', preferencesChanged);
+      else motion?.removeListener?.(preferencesChanged);
+      connection?.removeEventListener?.('change', preferencesChanged);
       document.removeEventListener('visibilitychange', sync);
       clip.pause();
     };

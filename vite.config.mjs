@@ -70,6 +70,7 @@ export default defineConfig({
   base: process.env.SITE_BASE_PATH || "/big-site/",
   build: {
     outDir: "dist/client",
+    target: "es2019",
   },
   optimizeDeps: {
     include: ["react", "react-dom/client"],

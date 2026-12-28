@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useId } from 'react';
 import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, TelegramLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench, Camera } from '@phosphor-icons/react';
-import { ServiceCatalog, DirectionPrices } from './components/FullPriceList.jsx';
+import { ServiceCatalog, DirectionPrices, CatalogThumbnail } from './components/FullPriceList.jsx';
 import { WorkshopVideo } from './components/WorkshopVideo.jsx';
 import { BodyGuide } from './components/BodyGuide.jsx';
 import { symptomRoutes } from './data/service-catalog.js';
@@ -191,8 +191,8 @@ function useLead(service, selectedWork) {
     const missing = ['name', 'make', 'model', 'message'].find(name => !fields[name]);
     if (missing) { setError('Заполните обязательные поля.'); form.elements[missing].focus(); return; }
     if (captchaSiteKey && !captchaToken) { setError('Дождитесь завершения проверки безопасности.'); return; }
-    const carName = [fields.make, fields.model].map(part => part.replaceAll('·', ' ')).join(' ');
-    const car = fields.plate ? `${carName} · ${fields.plate.replaceAll('·', '').toUpperCase()}` : carName;
+    const carName = [fields.make, fields.model].map(part => part.replace(/·/g, ' ')).join(' ');
+    const car = fields.plate ? `${carName} · ${fields.plate.replace(/·/g, '').toUpperCase()}` : carName;
     key.current ??= requestId();
     setStatus('sending'); setError('');
     const params = new URLSearchParams(location.search); const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 20000);
@@ -314,10 +314,12 @@ function Reviews() {
     }
     updateEdges();
     list.addEventListener('scroll', updateEdges, { passive: true });
-    const resize = new ResizeObserver(updateEdges);
-    resize.observe(list);
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(updateEdges) : null;
+    if (resize) resize.observe(list);
+    else window.addEventListener('resize', updateEdges);
     return () => {
-      resize.disconnect();
+      if (resize) resize.disconnect();
+      else window.removeEventListener('resize', updateEdges);
       list.removeEventListener('scroll', updateEdges);
     };
   }, []);
@@ -365,7 +367,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
   const menuButton = useRef(null);
   // Only animate sections as they enter from below. No JS or reduced motion leaves everything visible.
   useEffect(() => {
-    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.IntersectionObserver || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -461,6 +463,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         </div>
         <div className="service-grid">{mainServices.map(direction => {
           return <a className="service-card" key={direction.id} href={BASE + direction.path}>
+            <div className="service-thumb"><CatalogThumbnail direction={direction} /></div>
             <div className="service-card-copy"><h3>{direction.catalogTitle}</h3><p>{direction.catalogDescription}</p>
               <p className="home-service-price"><strong>{direction.from ? `от ${direction.from.toLocaleString('ru-RU')} ₽` : 'После осмотра'}</strong>{direction.priceFor && <span>{direction.priceFor}</span>}</p>
               <ArrowRight size={18} aria-hidden="true" />

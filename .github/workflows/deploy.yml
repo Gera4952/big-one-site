@@ -42,6 +42,7 @@ jobs:
           test -s dist/client/prices.html
           test -f dist/client/.htaccess
           npm run test:seo
+          node --test tests/catalog-search.test.mjs tests/repair-picker.test.mjs
 
       - name: Configure SSH
         env:
@@ -59,8 +60,10 @@ jobs:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
-          rsync -az \
-            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes" \
-            dist/client/ \
-            "$SSH_USER@$SSH_HOST:/home/u551974/bigonegarage.ru/www/"
+          # A new HTML document must never point at a bundle still being uploaded.
+          # Keep previous hashed files for visitors with already-open pages.
+          export RSYNC_RSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes"
+          destination="$SSH_USER@$SSH_HOST:/home/u551974/bigonegarage.ru/www/"
+          rsync -az dist/client/assets/ "${destination}assets/"
+          rsync -az --exclude='/assets/' dist/client/ "$destination"
 

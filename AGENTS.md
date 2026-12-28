@@ -44,4 +44,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 - 2026-12-28: The owner wants a more distinctive, helpful site with animation and hover effects. Keep interactions useful on touch screens and keyboards, retain reduced-motion support and make the path from a repair question to an estimate clear.
 
-- Keep the home hero about the full range of repairs and maintenance. Use «Сварочные работы» as the heading of the interactive body part selector and preserve its interactions.
+- Keep the home hero about the full range of repairs and maintenance. Use «Кузовные работы» for the interactive body part selector on the home page because it covers both welding and painting. Preserve its interactions.
+- Include a small, relevant photo from the catalog in each home service row to help visitors find the right service.

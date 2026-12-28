@@ -19,6 +19,10 @@ test('each sitemap address has its own complete, indexable HTML document', async
   for (const url of urls) {
     assert.ok(url.startsWith(origin), url);
     const html = await read(url.slice(origin.length) || 'index.html');
+    assert.match(html, /<style>[^<]*\.header-inner\b/, url);
+    assert.doesNotMatch(html, /<link rel="stylesheet"/, url);
+    const bundle = html.match(/<script type="module"[^>]+src="\/(assets\/index-[\w-]+\.js)"/)?.[1];
+    assert.ok(bundle && (await readFile(path.join(root, bundle))).length, url);
     const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     for (const token of [/<!doctype\b/gi, /<html(?:\s|>)/gi, /<head(?:\s|>)/gi, /<h1(?:\s|>)/gi, /<\/html>/gi]) {
       assert.equal([...markup.matchAll(token)].length, 1, `${url}: ${token}`);
@@ -42,6 +46,21 @@ test('each sitemap address has its own complete, indexable HTML document', async
   }
 });
 
+test('home service rows have six different lazy thumbnails and link to their prices', async () => {
+  const html = await read('index.html');
+  const cards = [...html.matchAll(/<a class="service-card" href="\/(uslugi\/[^"]+)"[^>]*>(.*?)<\/a>/gs)];
+  assert.equal(cards.length, 6);
+  const photos = new Set();
+  for (const [, route, card] of cards) {
+    const file = card.match(/<img src="\/(assets\/[^"]+\.webp)"[^>]*loading="lazy"/)?.[1];
+    assert.ok(file && !photos.has(file), route);
+    photos.add(file);
+    assert.ok((await readFile(path.join(root, file))).length, route);
+    assert.match(card, /class="home-service-price"/, route);
+    assert.match(await read(route), /id="direction-prices"/, route);
+  }
+});
+
 test('the home page has a silent workshop loop, poster and separate mobile video', async () => {
   const home = await read('index.html');
   const video = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
@@ -62,6 +81,7 @@ test('the home page has a silent workshop loop, poster and separate mobile video
 
 test('bodywork pages use workshop photos, lighter thumbnails and their own share images', async () => {
   const home = await read('index.html');
+  assert.match(home, /<h2 id="guide-heading">Кузовные работы<\/h2>/);
   const catalog = await read('prices.html');
   const site = home.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const previews = new Set();

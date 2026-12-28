@@ -19,7 +19,14 @@ const base = process.env.SITE_BASE_PATH || '/big-site/';
 // SITE_URL overrides site.json for one build (e.g. the html pack for another domain).
 const siteUrl = (process.env.SITE_URL || site.siteUrl || '').replace(/\/?$/, '/');
 if (!/^https?:\/\//.test(siteUrl)) throw new Error('site.json → siteUrl must be an absolute address, e.g. https://example.ru/');
-const template = readFileSync(path.join(client, 'index.html'), 'utf8');
+// A stalled stylesheet request otherwise blocks painting even the prerendered phone and prices.
+// Vite emits absolute font/image URLs using the configured base.
+const template = readFileSync(path.join(client, 'index.html'), 'utf8')
+  .replace(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/g, (_, href) => {
+    if (!href.startsWith(base + 'assets/')) throw new Error('Unexpected stylesheet: ' + href);
+    const css = readFileSync(path.join(client, href.slice(base.length)), 'utf8');
+    return `<style>${css}</style>`;
+  });
 if (!template.includes('<div id="root"></div>')) throw new Error('index.html has no empty <div id="root"></div> to fill');
 
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
