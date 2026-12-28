@@ -98,6 +98,11 @@ test('service pages have crawlable content, linked prices and a consultation but
   for (const route of routes) {
     const html = await read(route);
     assert.match(html, /class="direction-lead"/, route);
+    const picker = html.match(/<section id="podbor"[\s\S]+?<\/section>/)?.[0];
+    assert.ok(picker && html.indexOf(picker) < html.indexOf('id="direction-prices"'), route);
+    assert.match(picker, /href="#direction-prices"/, route);
+    assert.match(picker, /aria-pressed="true"/, route);
+    assert.match(picker, /class="picker-quote"/, route);
     assert.match(html, /class="service-starting-price"><strong>от /, route);
     const photo = html.match(/<figure class="direction-photo"><img src="\/(assets\/[^"]+\.webp)"/);
     if (bodywork.some(item => item.route === route)) assert.match(html, /id="photo-estimate"/, route);

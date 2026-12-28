@@ -61,7 +61,8 @@ export function startAnalytics() {
     ['a[href*="yandex.ru/maps"]:not([href*="/reviews/"])', 'route_click'],
     ['a[href*="yandex.ru/maps"][href*="/reviews/"]', 'reviews_click'],
     ['a[href$="#photo-estimate"]', 'photo_guide_open'],
-    ['.body-guide .messenger, .photo-estimate .messenger, .consultation .messenger[href*="?text="]', 'photo_chat_click'],
+    ['.body-guide .messenger, .photo-estimate .messenger, .photo-chat .messenger', 'photo_chat_click'],
+    ['.picker-quote', 'picker_question'],
     ['.price-work', 'price_question'],
   ];
   document.addEventListener('click', event => {

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Camera, CarProfile, CaretDown, MapPin, Magnif
 import { directionBySlug, rowsOf, works } from '../seo.js';
 import { serviceCatalog, symptomRoutes } from '../data/service-catalog.js';
 import { matchingService, normalize, queryTerms, matchesTerms, workId } from '../catalog-search.js';
+import { RepairPicker } from './RepairPicker.jsx';
 import '../price-page.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -191,6 +192,7 @@ export function DirectionPrices({ direction, onSelect, contact, messengers }) {
     </header>
     <div className="direction-body">
       <div className="direction-content">
+        <RepairPicker direction={direction} onSelect={onSelect} priceList={priceList} />
         <section id="direction-prices">
           <h2>{direction.priceHeading || 'Работы и цены'}</h2>
           <p>{direction.priceNote || 'Точную стоимость согласуем перед ремонтом.'}</p>

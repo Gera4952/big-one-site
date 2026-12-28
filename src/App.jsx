@@ -254,12 +254,14 @@ function Consultation({ service, selectedWork }) {
   const [formState, setFormState] = useState('unopened');
   const showForm = formState === 'open';
   const guide = canSendPhoto && bodyServices.find(item => item.name === service || service.startsWith(item.name + ' — '))?.photoGuide;
+  const draft = guide ? `Здравствуйте! Подскажите, пожалуйста, стоимость по фото. Интересует услуга «${service}».`
+    : selectedWork ? `Здравствуйте! Хочу уточнить стоимость и время визита. ${service}.` : '';
   return <div className="consultation">
     {!showForm && <>{selectedWork && <p className="selected-service">{service}</p>}<p className="consultation-intro">{guide
       ? `Для предварительной оценки отправьте фото в мессенджер. ${guide}`
       : 'Расскажите, что случилось с машиной. Обсудим работу и стоимость — записываться сразу не обязательно.'}</p>
     <a className="consultation-phone" href={phone}><Phone size={22} /><span>{phoneLabel}<small>{hoursText()}</small></span><ArrowUpRight size={19} /></a>
-    <Messengers draft={guide ? `Здравствуйте! Подскажите, пожалуйста, стоимость по фото. Интересует услуга «${service}».` : ''} /></>}
+    <Messengers className={guide ? 'photo-chat' : ''} draft={draft} /></>}
     <div className={`consultation-request${showForm ? ' is-form' : ''}`}>
       <button className="text-link" type="button" aria-expanded={showForm} aria-controls="consultation-form" onClick={() => setFormState(showForm ? 'hidden' : 'open')}>{showForm ? 'Вернуться к телефону и мессенджерам' : 'Удобнее, чтобы мы перезвонили?'}<CaretDown size={18} /></button>
       <div id="consultation-form" hidden={!showForm}>{formState !== 'unopened' && <LeadForm service={service} selectedWork={selectedWork} />}</div>
