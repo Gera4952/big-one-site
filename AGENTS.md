@@ -43,3 +43,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Use short names for repair categories throughout the site: «Двигатель», «Трансмиссия», «Подвеска», «Тормозная система», «Рулевое управление», «Выхлопная система», «Топливная система», «Отопление и охлаждение». Keep longer repair phrases as catalog search aliases and in SEO metadata where relevant.
 
 - 2026-12-28: The owner wants a more distinctive, helpful site with animation and hover effects. Keep interactions useful on touch screens and keyboards, retain reduced-motion support and make the path from a repair question to an estimate clear.
+
+- Keep the home hero about the full range of repairs and maintenance. Use «Сварочные работы» as the heading of the interactive body part selector and preserve its interactions.

@@ -427,8 +427,8 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
         <div className="hero-copy wrap">
           {site.rating && <a className="hero-rating" href="#reviews"><Star size={18} weight="fill" /><b>{ratingText}</b><span>{site.rating.count} {reviewWord(site.rating.count)} на Яндекс Картах</span></a>}
           <p className="hero-location">Автосервис на Соколиной Горе</p>
-          <h1>Ремонт авто <br />и сварка кузова</h1>
-          <p className="hero-intro">Варим пороги и днище, красим кузов, обслуживаем авто любых марок. Согласуем цену до начала работ.</p>
+          <h1>Комплексный ремонт <br />автомобилей</h1>
+          <p className="hero-intro">Диагностика, ТО, ремонт двигателя, подвески и кузова для авто любых марок. Цену согласуем до начала работ.</p>
           <div className="hero-actions">
             <button className="button primary" onClick={() => ask('', true)}>Консультация<ArrowUpRight size={20} /></button>
             <a className="button secondary" href={`${BASE}prices.html`}>Услуги и цены</a>

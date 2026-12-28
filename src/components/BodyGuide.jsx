@@ -130,8 +130,8 @@ export function BodyGuide({ Messengers }) {
   return <section className="body-guide section" id="photo-estimate" aria-labelledby="guide-heading">
     <div className="wrap guide-layout">
       <div>
-        <h2 id="guide-heading">Оценка ремонта по фото</h2>
-        <p>Выберите деталь на схеме или под ней.</p>
+        <h2 id="guide-heading">Сварочные работы</h2>
+        <p>Выберите деталь, чтобы увидеть цены на сварку или покраску.</p>
         <BodyDrawing area={area} preview={preview} controls={controls} />
         <div className="part-options" role="group" aria-label="Деталь кузова">
           {areas.map(zone => <button type="button" key={zone.id} {...controls(zone)}>{zone.label}</button>)}
