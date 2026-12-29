@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { site, whatsappUrl, maxUrl, vkUrl } from "./src/site.js";
 import { serviceAreas } from "./src/data/search-metadata.js";
 
 const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -11,7 +11,6 @@ function structuredData() {
   return {
     name: "structured-data",
     transformIndexHtml() {
-      const site = JSON.parse(readFileSync(new URL("./src/data/site.json", import.meta.url), "utf8"));
       const data = {
         "@context": "https://schema.org",
         "@type": "AutoRepair",
@@ -24,8 +23,7 @@ function structuredData() {
         hasMap: "https://yandex.ru/maps/org/the_big_one_garage/152908357603/",
       };
       if (site.hours?.length) data.openingHoursSpecification = site.hours.map(rule => ({ "@type": "OpeningHoursSpecification", dayOfWeek: rule.days.map(day => DAY[day]), opens: rule.open, closes: rule.close }));
-      const telegramPhone = String(site.telegramPhone || "").replace(/\D/g, "");
-      const profiles = [site.whatsapp && `https://wa.me/${String(site.whatsapp).replace(/\D/g, "")}`, /^[1-9]\d{6,14}$/.test(telegramPhone) && `https://t.me/+${telegramPhone}`, site.vk && `https://vk.com/${site.vk}`].filter(Boolean);
+      const profiles = [whatsappUrl, maxUrl, vkUrl].filter(Boolean);
       if (site.rating) data.aggregateRating = { "@type": "AggregateRating", ratingValue: site.rating.value, reviewCount: site.rating.count };
       // Absolute addresses for link previews and search engines; site.siteUrl changes with the domain.
       const url = (process.env.SITE_URL || site.siteUrl || "https://envacrm.ru/big-site/").replace(/\/?$/, "/");

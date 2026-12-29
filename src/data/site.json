@@ -1,6 +1,6 @@
 {
   "_help": "Данные сайта, которые меняет владелец. Пустое значение (null или []) — блок на сайте не показывается. Время — по Москве.",
-  "_sources": "Часы работы, WhatsApp, Telegram и VK взяты из карточки сервиса в 2ГИС (22.10.2026). Проверьте и поправьте, если что-то изменилось.",
+  "_sources": "Часы работы, WhatsApp и VK взяты из карточки сервиса в 2ГИС (22.10.2026). Проверьте и поправьте, если что-то изменилось.",
   "siteUrl": "https://bigonegarage.ru/",
   "_siteUrl_help": "Адрес сайта со слешем в конце, например https://example.ru/. Из него собираются canonical, sitemap.xml, robots.txt и разметка для поиска. При переезде на свой домен поменяйте здесь и соберите сайт с SITE_BASE_PATH=/ .",
   "leadsUrl": "https://big-one.envacrm.ru/api/leads/site",
@@ -49,8 +49,7 @@
   ],
   "whatsapp": "79160981891",
   "_whatsapp_example": "79160981891",
-  "telegramPhone": "79160981891",
-  "maxProfileUrl": null,
+  "maxProfileUrl": "https://max.ru/u/f9LHodD0cOJR2ddOogl0rKa7cM_I10XkxvJNO5o5QW0IQ3QnSjZylwRBpU4",
   "_maxProfileUrl_help": "Прямая ссылка из профиля MAX, например https://max.ru/u/…. Пустое значение скрывает ссылку.",
   "vk": "bigonegarage",
   "_vk_example": "bigonegarage",

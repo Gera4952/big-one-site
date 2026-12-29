@@ -2,8 +2,6 @@ import site from './data/site.json';
 
 export { site };
 export const whatsappUrl = site.whatsapp ? `https://wa.me/${String(site.whatsapp).replace(/\D/g, '')}` : null;
-const telegramPhone = String(site.telegramPhone || '').replace(/\D/g, '');
-export const telegramUrl = /^[1-9]\d{6,14}$/.test(telegramPhone) ? `https://t.me/+${telegramPhone}` : null;
 const maxProfile = String(site.maxProfileUrl || '').trim();
 export const maxUrl = /^https:\/\/max\.ru\/u\/[A-Za-z0-9_-]+\/?$/.test(maxProfile) ? maxProfile : null;
 export const vkUrl = site.vk ? `https://vk.com/${String(site.vk).replace(/^@/, '')}` : null;
@@ -61,7 +59,7 @@ export function startAnalytics() {
   const goals = [
     ['a[href^="tel:"]', 'phone_click'],
     ['a[href^="https://wa.me/"]', 'whatsapp_click'],
-    ['a[href^="https://t.me/"]', 'telegram_click'],
+    ['a[href^="https://max.ru/u/"]', 'max_click'],
     ['a[href*="yandex.ru/maps"]:not([href*="/reviews/"])', 'route_click'],
     ['a[href*="yandex.ru/maps"][href*="/reviews/"]', 'reviews_click'],
     ['a[href$="#photo-estimate"]', 'photo_guide_open'],

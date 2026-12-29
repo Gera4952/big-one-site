@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useId } from 'react';
-import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, TelegramLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench, Camera } from '@phosphor-icons/react';
+import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench, Camera } from '@phosphor-icons/react';
 import { ServiceCatalog, DirectionPrices, CatalogThumbnail } from './components/FullPriceList.jsx';
 import { WorkshopVideo } from './components/WorkshopVideo.jsx';
 import { BodyGuide } from './components/BodyGuide.jsx';
@@ -10,7 +10,7 @@ import { consentVersion, personalDataPages } from './personal-data.js';
 import { LeadCaptcha } from './components/LeadCaptcha.jsx';
 import { directionById, directionBySlug, directions, pageOf, rowsOf } from './seo.js';
 import { yandexReviews } from './data/yandex-reviews.js';
-import { site, whatsappUrl, telegramUrl, maxUrl, vkUrl, hoursText, openStatus } from './site.js';
+import { site, whatsappUrl, maxUrl, vkUrl, hoursText, openStatus } from './site.js';
 
 const BASE = import.meta.env.BASE_URL;
 const leadsUrl = import.meta.env.VITE_SITE_LEADS_URL || site.leadsUrl;
@@ -26,7 +26,7 @@ const photoCredits = directions.flatMap(({ id, catalogTitle, photo, detailPhoto 
   [photo, detailPhoto].filter(image => image?.credit).map(image => ({ id: id + image.file, catalogTitle, photo: image })));
 const bodyServices = ['svarochnye-raboty', 'pokraska-avtomobilya'].map(directionBySlug);
 const featuredServices = ['svarochnye-raboty', 'tehnicheskoe-obsluzhivanie'].map(directionBySlug);
-const canSendPhoto = Boolean(whatsappUrl || telegramUrl || maxUrl);
+const canSendPhoto = Boolean(whatsappUrl || maxUrl);
 const mainServices = ['body-paint', 'modal-412250', 'modal-412249', 'modal-412318', 'modal-412321', 'modal-412324'].map(directionById);
 const visits = ['Сегодня', 'Завтра', 'На этой неделе', 'Пока только узнать цену'];
 const leadLabel = (...parts) => parts.filter(Boolean).join(' · ');
@@ -94,7 +94,6 @@ function Messengers({ className = '', draft }) {
   const suffix = draft ? `?text=${encodeURIComponent(draft)}` : '';
   return <div className={`messengers ${className}`.trim()}>
     {whatsappUrl && <a className="messenger whatsapp" href={whatsappUrl + suffix} target="_blank" rel="noreferrer"><WhatsappLogo size={22} weight="fill" aria-hidden="true" />WhatsApp</a>}
-    {telegramUrl && <a className="messenger telegram" href={telegramUrl + suffix} target="_blank" rel="noreferrer"><TelegramLogo size={22} weight="fill" aria-hidden="true" />Telegram</a>}
     {maxUrl && <a className="messenger max" href={maxUrl} target="_blank" rel="noreferrer"><ChatCircleDots size={22} weight="fill" />MAX</a>}
   </div>;
 }
@@ -541,7 +540,7 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
       <div className="footer-brand"><Brand /></div>
       <div className="footer-col"><b>Контакты</b><a href={phone}>{phoneLabel}</a>{hoursText() && <span>{hoursText()}</span>}<a href={maps} target="_blank" rel="noreferrer">{address}</a><a href="mailto:thebigonegarage@bk.ru">thebigonegarage@bk.ru</a></div>
       <div className="footer-col"><b>Разделы</b><a href={`${BASE}prices.html`}>Все услуги</a><a href={BASE + directionBySlug('avtoelektrika').path}>Автоэлектрика</a>{nav.map(([hash, label]) => <a key={hash} href={`${home ? '' : BASE}${hash}`}>{label}</a>)}</div>
-      {(whatsappUrl || telegramUrl || maxUrl || vkUrl) && <div className="footer-col"><b>Мы на связи</b>{whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>}{telegramUrl && <a href={telegramUrl} target="_blank" rel="noreferrer">Telegram</a>}{maxUrl && <a href={maxUrl} target="_blank" rel="noreferrer">MAX</a>}{vkUrl && <a href={vkUrl} target="_blank" rel="noreferrer">ВКонтакте</a>}<a href={`${maps}reviews/`} target="_blank" rel="noreferrer">Отзывы на Яндекс Картах</a></div>}
+      {(whatsappUrl || maxUrl || vkUrl) && <div className="footer-col"><b>Мы на связи</b>{whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>}{maxUrl && <a href={maxUrl} target="_blank" rel="noreferrer">MAX</a>}{vkUrl && <a href={vkUrl} target="_blank" rel="noreferrer">ВКонтакте</a>}<a href={`${maps}reviews/`} target="_blank" rel="noreferrer">Отзывы на Яндекс Картах</a></div>}
       <div className="footer-legal">
         <span>© {new Date().getFullYear()} The Big One Garage</span>
         {Object.values(personalDataPages).map(({ path, title }) => <a key={path} href={BASE + path}>{title}</a>)}
