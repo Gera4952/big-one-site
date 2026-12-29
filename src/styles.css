@@ -343,8 +343,8 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); -webkit-backdrop-filter: blur(
 .open-status.is-open i { background: #3ccf63; }
 .messengers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 10px; }
 .messenger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 550; border: 1px solid var(--line-strong); }
-.messenger.whatsapp svg { color: #25d366; }
-.messenger.max svg { color: #739fff; }
+.messenger img, .footer-chat img { flex: none; }
+.footer-chat { gap: 8px; }
 .messenger:hover { background: var(--surface-2); }
 .hero-messengers { margin-top: 10px; }
 .contact-messengers { margin-bottom: 10px; }

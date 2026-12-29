@@ -49,3 +49,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Generate static Open Graph and Twitter Card metadata for every page. Use a distinct 1200 × 630 cover, page title and description, with service prices drawn from the price list.
 - Make the four home symptom buttons stand out. Each opens the same consultation dialog as the hero, with the selected symptom carried into the callback form.
 - Auto electrical service is a priority. Show plain-language symptoms and separately priced work. Keep Izmaylovo and Golyanovo alongside Sokolinaya Gora in search metadata only, with one workshop address.
+- Use the official full-color WhatsApp and MAX marks for messenger buttons and footer links. Keep the originals in public/assets/whatsapp.svg (https://static.whatsapp.net/rsrc.php/y1/r/FJbTMJqMap7.svg) and public/assets/max.svg (Max colored.svg from https://st.max.ru/brandbook/max-colored.zip).

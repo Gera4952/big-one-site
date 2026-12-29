@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useId } from 'react';
-import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, WhatsappLogo, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench, Camera } from '@phosphor-icons/react';
+import { ArrowUpRight, ArrowLeft, ArrowRight, Phone, MapPin, List, X, CheckCircle, CaretDown, MagnifyingGlass, ChatCircleDots, Star, Clock, ShieldCheck, Eye, Handshake, CreditCard, MapTrifold, ListChecks, Wrench, Camera } from '@phosphor-icons/react';
 import { ServiceCatalog, DirectionPrices, CatalogThumbnail } from './components/FullPriceList.jsx';
 import { WorkshopVideo } from './components/WorkshopVideo.jsx';
 import { BodyGuide } from './components/BodyGuide.jsx';
@@ -89,13 +89,19 @@ function FeaturedServices() {
   </nav>;
 }
 
-function Messengers({ className = '', draft }) {
+function Messengers({ className = '', draft, footer = false }) {
   if (!canSendPhoto) return null;
   const suffix = draft ? `?text=${encodeURIComponent(draft)}` : '';
-  return <div className={`messengers ${className}`.trim()}>
-    {whatsappUrl && <a className="messenger whatsapp" href={whatsappUrl + suffix} target="_blank" rel="noreferrer"><WhatsappLogo size={22} weight="fill" aria-hidden="true" />WhatsApp</a>}
-    {maxUrl && <a className="messenger max" href={maxUrl} target="_blank" rel="noreferrer"><ChatCircleDots size={22} weight="fill" />MAX</a>}
-  </div>;
+  const size = footer ? 20 : 24;
+  const links = <>
+    {whatsappUrl && <a className={footer ? 'footer-chat' : 'messenger whatsapp'} href={whatsappUrl + suffix} target="_blank" rel="noreferrer">
+      <img src={`${BASE}assets/whatsapp.svg`} width={size} height={size} alt="" />WhatsApp
+    </a>}
+    {maxUrl && <a className={footer ? 'footer-chat' : 'messenger max'} href={maxUrl} target="_blank" rel="noreferrer">
+      <img src={`${BASE}assets/max.svg`} width={size} height={size} alt="" />MAX
+    </a>}
+  </>;
+  return footer ? links : <div className={`messengers ${className}`.trim()}>{links}</div>;
 }
 
 function OpenStatus({ className = '' }) {
@@ -540,7 +546,12 @@ export function App({ path = typeof location === 'undefined' ? BASE : location.p
       <div className="footer-brand"><Brand /></div>
       <div className="footer-col"><b>Контакты</b><a href={phone}>{phoneLabel}</a>{hoursText() && <span>{hoursText()}</span>}<a href={maps} target="_blank" rel="noreferrer">{address}</a><a href="mailto:thebigonegarage@bk.ru">thebigonegarage@bk.ru</a></div>
       <div className="footer-col"><b>Разделы</b><a href={`${BASE}prices.html`}>Все услуги</a><a href={BASE + directionBySlug('avtoelektrika').path}>Автоэлектрика</a>{nav.map(([hash, label]) => <a key={hash} href={`${home ? '' : BASE}${hash}`}>{label}</a>)}</div>
-      {(whatsappUrl || maxUrl || vkUrl) && <div className="footer-col"><b>Мы на связи</b>{whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>}{maxUrl && <a href={maxUrl} target="_blank" rel="noreferrer">MAX</a>}{vkUrl && <a href={vkUrl} target="_blank" rel="noreferrer">ВКонтакте</a>}<a href={`${maps}reviews/`} target="_blank" rel="noreferrer">Отзывы на Яндекс Картах</a></div>}
+      {(canSendPhoto || vkUrl) && <div className="footer-col">
+        <b>Мы на связи</b>
+        <Messengers footer />
+        {vkUrl && <a href={vkUrl} target="_blank" rel="noreferrer">ВКонтакте</a>}
+        <a href={`${maps}reviews/`} target="_blank" rel="noreferrer">Отзывы на Яндекс Картах</a>
+      </div>}
       <div className="footer-legal">
         <span>© {new Date().getFullYear()} The Big One Garage</span>
         {Object.values(personalDataPages).map(({ path, title }) => <a key={path} href={BASE + path}>{title}</a>)}
